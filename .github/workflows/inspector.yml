@@ -1,0 +1,32 @@
+name: Course inspector
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: Rebuild and test inspector
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: git diff --exit-code -- docs/inspector/vendor
+      - run: npx playwright install --with-deps --only-shell chromium
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: elearnkit/elearning-parser-spec
+          ref: 06bec6f09071e92c5ee0666af46beee660a51104 # 0.4.0-draft.1
+          path: shared-spec
+          persist-credentials: false
+      - run: npm test
+        env:
+          PARSER_SPEC: shared-spec

@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { readFile, readdir } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, join, relative, sep } from 'node:path';
+import { test } from 'node:test';
+import { TextReader, Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js';
+import { chromium } from 'playwright';
+import { diagnostics } from '../docs/inspector/diagnostics.js';
+import { samples } from '../scripts/samples.mjs';
+
+test('diagnostics preserve locations and avoid repeating legacy codes', () => {
+  const legacy = { errors: ['BAD'], warnings: ['UNUSED'] };
+  const located = [
+    { code: 'BAD', severity: 'ERROR', location: 'course.au' },
+    { code: 'UNUSED', severity: 'WARNING', location: 'course.des' },
+  ];
+  assert.deepEqual(diagnostics(legacy), located.map(({ severity, code }) => ({ severity, code })));
+  assert.deepEqual(diagnostics({ ...legacy, diagnostics: located }), located);
+});
+
+async function packageZip(manifest) {
+  const zip = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false });
+  await zip.add('imsmanifest.xml', new TextReader(manifest));
+  return Buffer.from(await zip.close());
+}
+
+// For a local spec checkout, exercise every declared package using the same
+// input as visitors and compare the entire exported result.
+async function checkCorpus(spec, input, readResult, reset) {
+  const cases = await readdir(join(spec, 'cases'));
+  const names = cases.filter(name => name.endsWith('.json'));
+  assert.ok(names.length, 'Expected at least one shared case');
+  for (const name of names) {
+    const { expected } = JSON.parse(await readFile(join(spec, 'cases', name), 'utf8'));
+    const fixture = join(spec, 'fixtures', name.slice(0, -5));
+    const files = await readdir(fixture, { recursive: true, withFileTypes: true });
+    const writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false });
+    for (const file of files.filter(file => file.isFile())) {
+      const path = join(file.parentPath, file.name);
+      const entry = relative(fixture, path).split(sep).join('/');
+      await writer.add(entry, new Uint8ArrayReader(await readFile(path)));
+    }
+    await input.setInputFiles({
+      name: name.replace(/\.json$/, '.zip'),
+      mimeType: 'application/zip',
+      buffer: Buffer.from(await writer.close()),
+    });
+    assert.deepEqual(await readResult(), expected, name);
+    await reset();
+  }
+  console.log(names.length + ' shared ZIPs matched in offline Chromium');
+}
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+
+test('inspect, preview and export entirely in Chromium after loading the page', async t => {
+  const server = createServer(async (request, response) => {
+    const path = request.url.endsWith('/') ? request.url + 'index.html' : request.url;
+    if (!/^\/[a-z0-9/-]+\.(html|js|css|svg)$/.test(path)) return response.writeHead(404).end();
+    const data = await readFile('docs' + path);
+    response.writeHead(200, { 'Content-Type': types[extname(path)] }).end(data);
+  }).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto('http://127.0.0.1:' + server.address().port + '/');
+  await page.getByRole('link', { name: 'Inspect a course ZIP' }).click();
+  const input = page.getByLabel('Choose ZIP file');
+  await page.waitForSelector('#file:enabled');
+  const requests = [];
+  page.context().on('request', request => requests.push(request.url()));
+  await page.context().setOffline(true);
+
+  const reset = () => page.getByRole('button', { name: 'Inspect another ZIP' }).click();
+  const readResult = async () => {
+    await page.locator('#report').waitFor();
+    return JSON.parse(await page.locator('#raw').textContent());
+  };
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+  // A real ZIP selected using the native input, with escaped text, an orphan
+  // resource and an unresolved item reference.
+  const manifest = samples.SCORM_12['imsmanifest.xml']
+    .replace('Field notes in botany', '&lt;i&gt;L’été&lt;/i&gt;')
+    .replace('identifierref="test"', 'identifierref="absent"');
+  const zip = await packageZip(manifest);
+  await input.setInputFiles({ name: '植物.zip', mimeType: 'application/zip', buffer: zip });
+  const result = await readResult();
+  assert.equal(await page.locator('#title').textContent(), '<i>L’été</i>');
+  assert.equal(await page.locator('#title i').count(), 0);
+  assert.equal(result.launchUrl, 'lesson.html');
+  assert.match(await page.locator('#fields').textContent(), /lesson.html/);
+  assert.match(await page.locator('#issues').textContent(), /Error · SCORM12_MISSING_RESOURCE_REF/);
+  assert.match(await page.locator('#issues').textContent(), /Warning · ORPHANED_RESOURCE/);
+  assert.deepEqual(await page.locator('#issues code').allTextContents(), ['imsmanifest.xml', 'imsmanifest.xml']);
+  assert.match(await page.locator('#outline').textContent(), /Leaf identification.*Recognize leaf shapes/);
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const download = await downloading;
+  assert.equal(download.suggestedFilename(), 'elearnkit-inspection.json');
+  assert.deepEqual(JSON.parse(await readFile(await download.path(), 'utf8')), result);
+  await reset();
+  assert.equal(await page.locator('#raw').textContent(), '');
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  assert.ok(await fits());
+  for (const type of Object.keys(samples)) {
+    await page.locator('[data-sample="' + type + '"]').click();
+    const sample = await readResult();
+    assert.equal(sample.moduleType, type);
+    if (type === 'AICC') assert.equal(sample.launchUrl, 'chart.html');
+    assert.deepEqual(sample.errors, []);
+    assert.deepEqual(sample.warnings, []);
+    assert.ok(await page.locator('#outline li').count());
+    assert.ok(await fits(), type + ' fits the mobile viewport');
+    await reset();
+  }
+
+  const drop = async (name, bytes) => page.locator('#drop').evaluate((target, { name, bytes }) => {
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(new File([new Uint8Array(bytes)], name));
+    target.dispatchEvent(new DragEvent('drop', { dataTransfer, bubbles: true, cancelable: true }));
+  }, { name, bytes: [...bytes] });
+  await drop('wrong.txt', []);
+  assert.match(await page.getByRole('status').textContent(), /\.zip/);
+  await drop('valid.ZIP', zip);
+  assert.deepEqual(await readResult(), result);
+  await reset();
+  await drop('broken.zip', [1, 2, 3]);
+  assert.equal((await readResult()).error, 'PARSE');
+  assert.ok(await page.locator('#structure').isHidden());
+  await reset();
+  if (process.env.PARSER_SPEC) await checkCorpus(process.env.PARSER_SPEC, input, readResult, reset);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(requests, []);
+});

@@ -1,0 +1,17 @@
+{
+  "name": "elearnkit.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@elearnkit/elearning-parser": "https://codeload.github.com/elearnkit/elearning-parser-typescript/tar.gz/4eb9ee3ce23e527d68c85e826860a540ebb09620",
+    "@zip.js/zip.js": "2.27.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0"
+  }
+}

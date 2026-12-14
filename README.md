@@ -41,3 +41,10 @@ The browser test disconnects Chromium after page load and records attempted
 requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
+
+To compare every fixture from the shared 0.4.0-draft.1 specification with the
+browser report, point `PARSER_SPEC` at the root of that checkout.
+
+```sh
+PARSER_SPEC=../elearning-parser-spec npm test
+```

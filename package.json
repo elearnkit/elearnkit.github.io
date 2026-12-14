@@ -7,7 +7,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@elearnkit/elearning-parser": "https://codeload.github.com/elearnkit/elearning-parser-typescript/tar.gz/887167eba879786eb52fb01ae2c94b68239de37a",
+    "@elearnkit/elearning-parser": "https://codeload.github.com/elearnkit/elearning-parser-typescript/tar.gz/4eb9ee3ce23e527d68c85e826860a540ebb09620",
     "@zip.js/zip.js": "2.27.0"
   },
   "devDependencies": {

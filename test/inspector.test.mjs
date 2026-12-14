@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname } from 'node:path';
+import { extname, join, relative, sep } from 'node:path';
 import { test } from 'node:test';
-import { TextReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js';
+import { TextReader, Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js';
 import { chromium } from 'playwright';
 import { diagnostics } from '../docs/inspector/diagnostics.js';
 import { samples } from '../scripts/samples.mjs';
@@ -23,6 +23,33 @@ async function packageZip(manifest) {
   const zip = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false });
   await zip.add('imsmanifest.xml', new TextReader(manifest));
   return Buffer.from(await zip.close());
+}
+
+// For a local spec checkout, exercise every declared package using the same
+// input as visitors and compare the entire exported result.
+async function checkCorpus(spec, input, readResult, reset) {
+  const cases = await readdir(join(spec, 'cases'));
+  const names = cases.filter(name => name.endsWith('.json'));
+  assert.ok(names.length, 'Expected at least one shared case');
+  for (const name of names) {
+    const { expected } = JSON.parse(await readFile(join(spec, 'cases', name), 'utf8'));
+    const fixture = join(spec, 'fixtures', name.slice(0, -5));
+    const files = await readdir(fixture, { recursive: true, withFileTypes: true });
+    const writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false });
+    for (const file of files.filter(file => file.isFile())) {
+      const path = join(file.parentPath, file.name);
+      const entry = relative(fixture, path).split(sep).join('/');
+      await writer.add(entry, new Uint8ArrayReader(await readFile(path)));
+    }
+    await input.setInputFiles({
+      name: name.replace(/\.json$/, '.zip'),
+      mimeType: 'application/zip',
+      buffer: Buffer.from(await writer.close()),
+    });
+    assert.deepEqual(await readResult(), expected, name);
+    await reset();
+  }
+  console.log(names.length + ' shared ZIPs matched in offline Chromium');
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -74,6 +101,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.match(await page.locator('#fields').textContent(), /lesson.html/);
   assert.match(await page.locator('#issues').textContent(), /Error · SCORM12_MISSING_RESOURCE_REF/);
   assert.match(await page.locator('#issues').textContent(), /Warning · ORPHANED_RESOURCE/);
+  assert.deepEqual(await page.locator('#issues code').allTextContents(), ['imsmanifest.xml', 'imsmanifest.xml']);
   assert.match(await page.locator('#outline').textContent(), /Leaf identification.*Recognize leaf shapes/);
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
@@ -89,6 +117,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
     await page.locator('[data-sample="' + type + '"]').click();
     const sample = await readResult();
     assert.equal(sample.moduleType, type);
+    if (type === 'AICC') assert.equal(sample.launchUrl, 'chart.html');
     assert.deepEqual(sample.errors, []);
     assert.deepEqual(sample.warnings, []);
     assert.ok(await page.locator('#outline li').count());
@@ -109,6 +138,8 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   await drop('broken.zip', [1, 2, 3]);
   assert.equal((await readResult()).error, 'PARSE');
   assert.ok(await page.locator('#structure').isHidden());
+  await reset();
+  if (process.env.PARSER_SPEC) await checkCorpus(process.env.PARSER_SPEC, input, readResult, reset);
   assert.deepEqual(errors, []);
   assert.deepEqual(requests, []);
 });

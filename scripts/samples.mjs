@@ -39,7 +39,7 @@ export const samples = {
   SCORM_2004: scorm(false),
   AICC: {
     'stars.crs': '[Course]\nCourse_Title=Mapping the night sky\nCourse_ID=stars\nVersion=1.2',
-    'stars.au': 'System_ID,File_Name\nAU1,chart.html\nAU2,practice.html',
+    'stars.au': 'System_ID,File_Name\nAU2,practice.html\nAU1,chart.html',
     'stars.des': 'System_ID,Description\nAU1,Read a star chart.\nAU2,Find a constellation.',
     'stars.cst': 'Block,Member,Prerequisites\nROOT,AU1,\nROOT,AU2,AU1',
     'chart.html': page,

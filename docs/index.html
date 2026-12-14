@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eLearnKit · Open-source tools for learning platforms</title>
+  <meta name="description" content="Inspect eLearning packages in Java or TypeScript and run SCORM courses in the browser with eLearnKit’s open-source libraries.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg">
+</head>
+<body>
+  <header>
+    <strong><img src="mark.svg" alt="" width="36" height="36">eLearnKit</strong>
+    <a href="https://github.com/elearnkit">GitHub ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="label">Open-source developer tools</p>
+        <h1>Build a better<br>course import<span>.</span></h1>
+        <p>Inspect a package, check its manifest and find the launch URL before a course reaches your learners.</p>
+        <a class="button" href="#libraries">Explore libraries ↓</a>
+      </div>
+      <figure aria-label="Illustration of three stacked layers representing a course package">
+        <svg viewBox="0 0 400 350" aria-hidden="true" fill="none" stroke="#103d37" stroke-width="3" stroke-linejoin="round">
+          <path fill="#b1deca" d="M25 230l175-91 175 91v19l-175 91-175-91z"/>
+          <path fill="#168675" d="M200 321l175-91v19l-175 91z"/>
+          <path d="M25 230l175 91v19"/>
+          <path fill="#f6b451" d="M25 168l175-91 175 91v19l-175 91-175-91z"/>
+          <path fill="#fbd78e" d="M25 168l175-91 175 91-175 91z"/>
+          <path d="M200 259v19"/>
+          <path fill="#c4e9d8" d="M25 106l175-91 175 91v19l-175 91-175-91z"/>
+          <path fill="#fffef7" d="M25 106l175-91 175 91-175 91z"/>
+          <path d="M200 197v19"/>
+          <g stroke-width="7" stroke-linecap="round">
+            <path d="M173 70l-62 32 62 32M227 70l62 32-62 32"/>
+            <path stroke="#168675" d="M229 56l-58 92"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+    <section id="libraries" aria-label="Libraries">
+      <a href="https://github.com/elearnkit/elearning-parser-typescript">
+        <div class="label">TypeScript ↗</div><h2>Preview a ZIP</h2>
+        <p>Read course metadata and validation results in the browser before uploading a file.</p>
+      </a>
+      <a href="https://github.com/elearnkit/elearning-parser-java">
+        <div class="label">Java 17+ ↗</div><h2>Import a course</h2>
+        <p>Parse SCORM, AICC, cmi5 and Tin Can packages on the server.</p>
+      </a>
+      <a href="https://github.com/jcputney/scorm-again">
+        <div class="label">scorm-again ↗</div><h2>Run SCORM</h2>
+        <p>Connect SCORM 1.2 and 2004 courses to your platform and track learner progress.</p>
+      </a>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/elearnkit/elearning-parser-spec">Parser specification ↗</a>
+    <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/workflows/compatibility.yml">Conformance results ↗</a>
+  </footer>
+</body>
+</html>

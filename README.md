@@ -15,8 +15,18 @@ from original examples in `scripts/samples.mjs` and included in the worker.
 
 The SCORM tree is a display aid built from the full parser response.
 AICC, cmi5 and Tin Can list units or activities.
-JSON exports contain the complete parseZipJson string, including validation and nested metadata, without reformatting. Manifest checks do
-not establish complete compliance with a standard.
+
+The validation panel uses the full result's `validation.allIssues` when available.
+The download preserves the complete `parseZipJson` string, including nested
+metadata and decimal formatting. The summary supplies convenience fields
+such as the launch URL and can report additional checks. Manifest checks
+alone cannot establish compliance with a standard.
+
+Two cases in the browser tests reflect the Java 1.2.3 output. Its full
+validation accepts repeated SCORM item IDs even when the TypeScript summary
+flags them. For a missing SCORM 1.2 title, the message includes the enclosing
+folder name if the ZIP wraps the manifest in one folder. The corresponding
+root-level ZIP fixture has an empty path.
 
 ### Rebuild and test
 
@@ -42,7 +52,7 @@ validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
 To compare every fixture from the shared 0.5.0-draft.1 specification with the
-browser report, point `PARSER_SPEC` at the root of that checkout.
+browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh
 PARSER_SPEC=../elearning-parser-spec npm test

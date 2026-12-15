@@ -1,15 +1,13 @@
-## Install from source
+## Install the wheel
 
-The Python parser is in development. The distribution name is
-`elearnkit-parser`. Use Python 3.11 or later and install the checkout into
-a virtual environment. The parser uses the standard library at runtime.
+Use Python 3.11 or later. Install the tested wheel from the
+[0.1.0 release](https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.0).
+The parser uses the standard library at runtime.
 
 ```sh
-git clone https://github.com/elearnkit/elearning-parser-python.git
-git -C elearning-parser-python checkout --detach 28851b77d89dfc9ff168d423edaf0e47a4e8e0d2
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install ./elearning-parser-python
+python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.0/elearnkit_parser-0.1.0-py3-none-any.whl#sha256=2b9efac0fa5ba4ea54a78da42427e52c5470f25d18d84398cf8a2d78f085cf59
 ```
 
 ## Inspect a package
@@ -43,7 +41,11 @@ Expect **Reading maps** and the launch URL `units/map.html?view=grid&page=1`.
 
 ## Export JSON
 
-Use `to_dict()` to get the shared protocol shape for either metadata or a
+Use `parse_path_json("course.zip")` from `elearnkit_parser` for the complete
+Java-compatible JSON, including the nested manifest and validation. Write the
+returned string directly to preserve the exact bytes in UTF-8.
+
+Use `to_dict()` to get the summary for either metadata or a
 parse failure. This example works with the same local archive.
 
 ```python

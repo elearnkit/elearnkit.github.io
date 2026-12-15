@@ -1,96 +1,96 @@
 {
-  "version": "0.4.0-draft.1",
-  "specRevision": "977970b2eac8c4db1216a51f4c2532d5498d7da5",
-  "runUrl": "https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49462814469",
-  "generatedAt": "2026-12-15T04:25:28Z",
+  "version": "0.5.0-draft.1",
+  "specRevision": "7ddb4fb8eab52445d2de7acf3bec778c1bba3068",
+  "runUrl": "https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49542615470",
+  "generatedAt": "2026-12-15T12:43:55Z",
   "results": [
     {
       "implementation": "Java",
-      "revision": "7f25efed986a2647eb8682d8a599666bd532e651",
+      "revision": "a09ebc723837a7540e43bd0ee75c3b679d503c0b",
       "checks": {
         "SCORM 1.2": {
-          "passed": 84,
-          "total": 84
+          "passed": 188,
+          "total": 188
         },
         "SCORM 2004": {
-          "passed": 112,
-          "total": 112
+          "passed": 256,
+          "total": 256
         },
         "AICC": {
-          "passed": 36,
-          "total": 36
+          "passed": 104,
+          "total": 104
         },
         "cmi5": {
-          "passed": 32,
-          "total": 32
+          "passed": 64,
+          "total": 64
         },
         "Tin Can": {
-          "passed": 26,
-          "total": 26
+          "passed": 52,
+          "total": 52
         },
         "Detection": {
-          "passed": 4,
-          "total": 4
+          "passed": 8,
+          "total": 8
         }
       }
     },
     {
       "implementation": "Python",
-      "revision": "28851b77d89dfc9ff168d423edaf0e47a4e8e0d2",
+      "revision": "5ee0f2c9b15ae4d2b7e28d94bb5b6ad2a8175e8b",
       "checks": {
         "SCORM 1.2": {
-          "passed": 84,
-          "total": 84
+          "passed": 188,
+          "total": 188
         },
         "SCORM 2004": {
-          "passed": 112,
-          "total": 112
+          "passed": 256,
+          "total": 256
         },
         "AICC": {
-          "passed": 36,
-          "total": 36
+          "passed": 104,
+          "total": 104
         },
         "cmi5": {
-          "passed": 32,
-          "total": 32
+          "passed": 64,
+          "total": 64
         },
         "Tin Can": {
-          "passed": 26,
-          "total": 26
+          "passed": 52,
+          "total": 52
         },
         "Detection": {
-          "passed": 4,
-          "total": 4
+          "passed": 8,
+          "total": 8
         }
       }
     },
     {
       "implementation": "TypeScript",
-      "revision": "0fbbfcab9996a97665b280f46a85c31a5d498a3a",
+      "revision": "763291bb66a363cbd2e220aa772045301dee2b45",
       "checks": {
         "SCORM 1.2": {
-          "passed": 84,
-          "total": 84
+          "passed": 188,
+          "total": 188
         },
         "SCORM 2004": {
-          "passed": 112,
-          "total": 112
+          "passed": 256,
+          "total": 256
         },
         "AICC": {
-          "passed": 36,
-          "total": 36
+          "passed": 104,
+          "total": 104
         },
         "cmi5": {
-          "passed": 32,
-          "total": 32
+          "passed": 64,
+          "total": 64
         },
         "Tin Can": {
-          "passed": 26,
-          "total": 26
+          "passed": 52,
+          "total": 52
         },
         "Detection": {
-          "passed": 4,
-          "total": 4
+          "passed": 8,
+          "total": 8
         }
       }
     }

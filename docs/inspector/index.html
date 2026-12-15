@@ -9,7 +9,7 @@
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="inspector.css">
-  <script type="module" src="inspector.js"></script>
+  <script type="module" src="inspector.js?v=0.3.0"></script>
 </head>
 <body>
   <header>
@@ -86,7 +86,12 @@
         <div id="outline"></div>
       </section>
       <details class="card">
-        <summary>Parser JSON</summary>
+        <summary>Summary JSON</summary>
+        <p>The summary can include additional checks. The validation panel and export use the full result.</p>
+        <pre id="summary"></pre>
+      </details>
+      <details class="card">
+        <summary>Full JSON · exported as shown</summary>
         <pre id="raw"></pre>
       </details>
     </section>
@@ -100,7 +105,7 @@
       ZIPs can contain up to 16 MiB of XML and AICC metadata.</p>
   </main>
   <footer>
-    <a href="https://github.com/elearnkit/elearning-parser-typescript">TypeScript parser ↗</a>
+    <a href="https://github.com/elearnkit/elearning-parser-typescript/releases/tag/v0.3.0">TypeScript parser 0.3.0 ↗</a>
     <a href="../spec/">Specification →</a>
     <a href="vendor/licenses.txt">Licenses</a>
   </footer>

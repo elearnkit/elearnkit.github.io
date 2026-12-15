@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-spec
-          ref: 977970b2eac8c4db1216a51f4c2532d5498d7da5 # 0.4.0-draft.1
+          ref: 7ddb4fb8eab52445d2de7acf3bec778c1bba3068 # 0.5.0-draft.1
           path: shared-spec
           fetch-depth: 0
           persist-credentials: false
@@ -64,24 +64,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-java
-          ref: 7f25efed986a2647eb8682d8a599666bd532e651
+          ref: a09ebc723837a7540e43bd0ee75c3b679d503c0b
           path: java-parser
           sparse-checkout: .mvn
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-typescript
-          ref: 0fbbfcab9996a97665b280f46a85c31a5d498a3a # v0.2.0 workerd harness
+          ref: 763291bb66a363cbd2e220aa772045301dee2b45 # v0.3.0 workerd harness
           path: ts-parser
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: elearnkit/elearning-parser-python
-          ref: 28851b77d89dfc9ff168d423edaf0e47a4e8e0d2
-          path: python-parser
           persist-credentials: false
       - run: npm run test:guides
         env:
           JAVA_WRAPPER: java-parser/mvnw
           TS_PARSER: ts-parser
-          PYTHON_PARSER: python-parser

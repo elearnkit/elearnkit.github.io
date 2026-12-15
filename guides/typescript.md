@@ -1,14 +1,14 @@
 ## Install the parser
 
 For Node.js 24, Bun, browser projects and Cloudflare Workers, install
-[0.2.0 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.2.0)
+[0.3.0 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.3.0)
 in your project directory.
 
 ```sh
-npm install @elearnkit/elearning-parser@0.2.0
+npm install @elearnkit/elearning-parser@0.3.0
 ```
 
-The [Deno example](#deno) imports [0.2.0 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.2.0)
+The [Deno example](#deno) imports [0.3.0 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.3.0)
 directly. It needs no npm install.
 
 Save [the sample ZIP](../reading-maps.zip) as `course.zip` alongside your example
@@ -69,6 +69,11 @@ overwriting a newer selection.
 [Try the full inspector](../../inspector/) for the same flow with drag and drop,
 course structure and a JSON download.
 
+For the complete Java-compatible record, import `parseZipJson` from
+`@elearnkit/elearning-parser/zip` and call `await parseZipJson(file)`.
+Save the returned string directly to preserve the exact JSON, including
+nested manifest data, validation and decimal formatting.
+
 ## Deno
 
 Save as `inspect-deno.ts`. Run
@@ -77,7 +82,7 @@ If Deno reports a minimum dependency age, wait until the release meets that poli
 Deno reads the archive and the portable ZIP entry point accepts its bytes.
 
 ```ts
-import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.2.0/zip';
+import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.3.0/zip';
 
 const result = await parseZip(await Deno.readFile('./course.zip'));
 console.log(JSON.stringify(result));
@@ -136,4 +141,4 @@ If metadata is available, check `errors` before accepting the package. The
 
 Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
-[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.2.0/src/types.ts).
+[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.3.0/src/types.ts).

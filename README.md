@@ -13,10 +13,20 @@ as text, including launch paths. It never renders course HTML, runs course
 scripts, uploads a file or sends analytics. The five sample ZIPs are generated
 from original examples in `scripts/samples.mjs` and included in the worker.
 
-The SCORM tree is a display aid built from the manifest using the parser's XML
-reader after successful parsing. AICC, cmi5 and Tin Can list units or activities.
-JSON exports contain the parser result exactly as returned. Manifest checks do
-not establish complete compliance with a standard.
+The SCORM tree is a display aid built from the full parser response.
+AICC, cmi5 and Tin Can list units or activities.
+
+The validation panel uses the full result's `validation.allIssues` when available.
+The download preserves the complete `parseZipJson` string, including nested
+metadata and decimal formatting. The summary supplies convenience fields
+such as the launch URL and can report additional checks. Manifest checks
+alone cannot establish compliance with a standard.
+
+Two cases in the browser tests reflect the Java 1.2.3 output. Its full
+validation accepts repeated SCORM item IDs even when the TypeScript summary
+flags them. For a missing SCORM 1.2 title, the message includes the enclosing
+folder name if the ZIP wraps the manifest in one folder. The corresponding
+root-level ZIP fixture has an empty path.
 
 ### Rebuild and test
 
@@ -41,8 +51,8 @@ requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
-To compare every fixture from the shared 0.4.0-draft.1 specification with the
-browser report, point `PARSER_SPEC` at the root of that checkout.
+To compare every fixture from the shared 0.5.0-draft.1 specification with the
+browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh
 PARSER_SPEC=../elearning-parser-spec npm test
@@ -55,7 +65,7 @@ Edit the language guides in `guides/*.md`. The Pages root is `docs/`, so
 inspector, documentation, specification and conformance pages by
 `scripts/pages.mjs`. Commit the regenerated static files with the sources.
 
-Use a full Git checkout of the specification so both historical revisions are
+Use a full Git checkout of the specification so all historical revisions are
 available. The generator reads pinned commits with Git and leaves the working
 tree unchanged.
 
@@ -80,7 +90,7 @@ visible. To refresh the offline snapshot, save the published JSON to
 
 The guide test extracts code blocks from Markdown. It compiles a temporary
 Maven project against the published Java artifact and runs the Python
-examples from the pinned checkout. TypeScript examples use npm and JSR packages.
+examples from the hash-pinned GitHub release wheel. TypeScript examples use npm and JSR packages.
 The TypeScript checkout supplies the workerd test harness. Refresh `guides/deno.lock`
 when changing the JSR import. Use Java 17+, Python 3.11+,
 Node.js 24, Deno 2.9.8, Bun 1.4.5, Playwright Chromium and the repositories
@@ -89,6 +99,5 @@ specified below. The worker runs locally through workerd.
 ```sh
 JAVA_WRAPPER=../elearning-parser-java/mvnw \
 TS_PARSER=../elearning-parser-typescript \
-PYTHON_PARSER=../elearning-parser-python \
 npm run test:guides
 ```

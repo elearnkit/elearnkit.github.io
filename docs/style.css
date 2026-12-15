@@ -22,7 +22,7 @@ p { color: #405d56; max-width: 47ch; margin: 0; font-weight: 400 }
 .label { color: #086955; text-transform: uppercase; letter-spacing: .1em; font: bold .82rem/1.5 monospace }
 .button { display: inline-block; margin-top: 1.7rem; padding: .8rem 1.3rem; background: #103d37; color: white; border-radius: .5rem }
 .button:hover, .button:focus-visible { background: #086955; color: white }
-#libraries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
+#libraries { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem }
 #libraries a { padding: 1.7rem; border: 1px solid #c6d6cb; border-radius: 1rem; background: #fffef9 }
 #libraries a:hover, #libraries a:focus-visible { border-color: #168675; text-decoration: none; background: #edf7ef }
 footer { gap: 1.6rem; flex-wrap: wrap; padding: 2rem 0; font-size: .93rem }

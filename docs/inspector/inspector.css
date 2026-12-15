@@ -77,3 +77,19 @@ li + li { margin-top: .6rem }
   dl { grid-template-columns: 1fr }
   h2 { font-size: 1.5rem }
 }
+
+#full-json label { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; font-size: .9rem; cursor: pointer }
+#compact { accent-color: #126758; width: 1rem; height: 1rem; margin: 0 }
+.card pre {
+  background: #f4f7f4;
+  border: 1px solid #d9e5dd;
+  border-radius: .65rem;
+  padding: 1rem;
+  color: #485b59;
+  tab-size: 2;
+}
+.json-key { color: #174f98; font-weight: 600 }
+.json-string { color: #11624b }
+.json-number { color: #994208 }
+.json-boolean { color: #7836a0 }
+.json-null { color: #5b6370; font-style: italic }

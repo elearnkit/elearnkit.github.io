@@ -1,3 +1,4 @@
+import { renderJson } from './json-view.js';
 import { diagnostics } from './diagnostics.js';
 
 const byId = id => document.getElementById(id);
@@ -85,7 +86,7 @@ function showReport({ result, outline, raw, issues }) {
   byId('structure').hidden = true;
   if (!result.error) showMetadata(result, outline);
   showChecks(result, issues);
-  byId('summary').textContent = JSON.stringify(result, null, 2);
+  renderJson(byId('summary'), JSON.stringify(result));
   byId('raw').textContent = raw;
   status.textContent = '';
   picker.hidden = true;
@@ -139,10 +140,25 @@ drop.addEventListener('drop', event => {
   inspect(files.length === 1 ? files[0] : null);
 });
 
+// Defer the larger tree until the reader opens it.
+function updateJsonView() {
+  const pretty = byId('pretty');
+  const raw = byId('raw');
+  pretty.hidden = byId('compact').checked;
+  raw.hidden = !pretty.hidden;
+  if (byId('full-json').open && !pretty.hidden && !pretty.hasChildNodes()) {
+    renderJson(pretty, raw.textContent);
+  }
+}
+byId('full-json').addEventListener('toggle', updateJsonView);
+byId('compact').addEventListener('change', updateJsonView);
+
 byId('reset').addEventListener('click', () => {
   report.hidden = true;
-  for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'summary', 'raw']) byId(id).replaceChildren();
+  for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'summary', 'pretty', 'raw']) byId(id).replaceChildren();
   for (const panel of report.querySelectorAll('details')) panel.open = false;
+  byId('compact').checked = false;
+  updateJsonView();
   source = '';
   picker.hidden = false;
   setAvailable(true);

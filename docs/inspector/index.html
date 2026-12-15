@@ -8,8 +8,8 @@
   <title>Course package inspector · eLearnKit</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="inspector.css">
-  <script type="module" src="inspector.js?v=0.3.0"></script>
+  <link rel="stylesheet" href="inspector.css?v=json1">
+  <script type="module" src="inspector.js?v=json1"></script>
 </head>
 <body>
   <header>
@@ -90,9 +90,11 @@
         <p>The summary can include additional checks. The validation panel and export use the full result.</p>
         <pre id="summary"></pre>
       </details>
-      <details class="card">
-        <summary>Full JSON · exported as shown</summary>
-        <pre id="raw"></pre>
+      <details class="card" id="full-json">
+        <summary>Full JSON</summary>
+        <label><input type="checkbox" id="compact"> Show exact export (compact)</label>
+        <pre id="pretty"></pre>
+        <pre id="raw" hidden></pre>
       </details>
     </section>
     <p class="privacy">

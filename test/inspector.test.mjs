@@ -97,7 +97,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   const assets = new Map();
   for (const file of [
     'index.html', 'style.css', 'mark.svg', 'inspector/index.html',
-    'inspector/inspector.css', 'inspector/inspector.js', 'inspector/diagnostics.js',
+    'inspector/inspector.css', 'inspector/inspector.js', 'inspector/diagnostics.js', 'inspector/json-view.js',
     'inspector/vendor/parser.js',
   ]) {
     assets.set('/' + file, { type: types[extname(file)], data: await readFile('docs/' + file) });
@@ -211,6 +211,23 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   ]);
   assert.match(await page.locator('#outline').textContent(), /Leaf identification.*Recognize leaf shapes/);
   await page.locator('#report details').evaluateAll(nodes => nodes.forEach(node => node.open = true));
+  const pretty = page.locator('#pretty');
+  await pretty.locator('.json-key').first().waitFor();
+  for (const view of ['#summary', '#pretty']) {
+    assert.ok(await page.locator(view + ' .json-string').count());
+    assert.ok(await page.locator(view + ' .json-key').count());
+    assert.equal(await page.locator(view + ' i').count(), 0);
+  }
+  const formatted = await pretty.textContent();
+  assert.ok(formatted.startsWith('{\n  "metadata": {\n'));
+  assert.match(formatted, /"masteryScore": 80\.0/);
+  assert.deepEqual(JSON.parse(formatted), JSON.parse(await page.locator('#raw').textContent()));
+  const compact = page.getByLabel('Show exact export');
+  await compact.check();
+  assert.ok(await pretty.isHidden());
+  assert.ok(await page.locator('#raw').isVisible());
+  await compact.uncheck();
+  assert.equal(await pretty.textContent(), formatted);
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const download = await downloading;
@@ -220,6 +237,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.ok(JSON.parse(raw).validation);
   assert.deepEqual(await readFile(await download.path()), Buffer.from(raw));
   await reset();
+  assert.equal(await pretty.textContent(), '');
   assert.equal(await page.locator('#raw').textContent(), '');
   assert.equal(await page.locator('#summary').textContent(), '');
   assert.equal(await page.locator('#report details[open]').count(), 0);

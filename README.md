@@ -16,6 +16,9 @@ from original examples in `scripts/samples.mjs` and included in the worker.
 The SCORM tree is a display aid built from the full parser response.
 AICC, cmi5 and Tin Can list units or activities.
 
+Both JSON panels highlight values by type. Full JSON opens in an indented view.
+Select **Show exact export (compact)** to see the original download text.
+
 The validation panel uses the full result's `validation.allIssues` when available.
 The download preserves the complete `parseZipJson` string, including nested
 metadata and decimal formatting. The summary supplies convenience fields

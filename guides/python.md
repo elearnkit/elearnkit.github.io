@@ -6,7 +6,7 @@ a virtual environment. The parser uses the standard library at runtime.
 
 ```sh
 git clone https://github.com/elearnkit/elearning-parser-python.git
-git -C elearning-parser-python checkout --detach 124c4ea55fa97f0852e4fda037866cf3856efa68
+git -C elearning-parser-python checkout --detach 28851b77d89dfc9ff168d423edaf0e47a4e8e0d2
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install ./elearning-parser-python

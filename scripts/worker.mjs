@@ -6,7 +6,7 @@ function scormOutline(manifest) {
     .map(res => [res.identifier, res.href]));
   function describe(item) {
     return {
-      title: item.title || item.identifier || 'Untitled',
+      title: item.title?.trim() || item.identifier?.trim() || 'Untitled',
       target: resources.get(item.identifierref) || item.identifierref,
       children: (item.items ?? []).map(describe),
     };

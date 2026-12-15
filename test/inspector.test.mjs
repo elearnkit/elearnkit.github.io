@@ -153,6 +153,17 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
     await reset();
   }
 
+  for (const type of ['SCORM_12', 'SCORM_2004']) {
+    const source = samples[type]['imsmanifest.xml'].replace('Leaf identification', '   ');
+    await input.setInputFiles({ name: 'blank-title.zip', mimeType: 'application/zip',
+      buffer: await packageZip(source) });
+    await readResult();
+    assert.match(await page.locator('#outline').textContent(), /chapterRecognize leaf shapes/);
+    const full = JSON.parse(await page.locator('#raw').textContent());
+    assert.equal(full.metadata.manifest.organizations.organizationList[0].items[0].title, '   ');
+    await reset();
+  }
+
   // Java 1.2.3 does not register item IDs in full validation. The
   // convenience summary can diagnose additional duplicates.
   for (const type of ['SCORM_12', 'SCORM_2004']) {

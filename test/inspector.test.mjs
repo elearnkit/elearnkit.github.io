@@ -61,7 +61,7 @@ async function checkCorpus(spec, input, readResult, reset, page) {
     assert.deepEqual(await readResult(), expected, name);
     const wire = gold.get(name.slice(0, -5));
     assert.equal(await page.locator('#raw').textContent(), wire, name);
-    // Verify every export Blob without starting 168 consecutive OS downloads.
+    // Verify every export Blob without starting hundreds of consecutive OS downloads.
     // The native download and filename are tested separately below.
     const exported = await page.locator('#export').evaluate(async button => {
       const click = HTMLAnchorElement.prototype.click;
@@ -164,8 +164,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
     await reset();
   }
 
-  // Java 1.2.3 does not register item IDs in full validation. The
-  // convenience summary can diagnose additional duplicates.
+  // Repeated item IDs alone are accepted by both Java responses.
   for (const type of ['SCORM_12', 'SCORM_2004']) {
     for (const id of ['chapter', 'field-notes']) {
       const source = samples[type]['imsmanifest.xml'].replace('identifier="quiz"', 'identifier="' + id + '"');

@@ -9,6 +9,7 @@ const site = 'https://pages.local';
 const endpoint = 'https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/latest.json';
 
 test('reports require comparable revisions and counts before updating the display', () => {
+  assert.doesNotThrow(() => renderReport({ ...snapshot, generatedAt: '2028-02-29T23:59:59Z' }));
   for (const change of [
     data => { data.results[0].checks.AICC.passed = -1; },
     data => { data.results[0].checks.AICC.total++; },
@@ -19,6 +20,8 @@ test('reports require comparable revisions and counts before updating the displa
     data => { data.runUrl = 'https://example.org/report'; },
     data => { data.specRevision = 'latest'; },
     data => { data.generatedAt = 'tomorrow'; },
+    data => { data.generatedAt = '2027-02-30T00:00:00Z'; },
+    data => { data.generatedAt = '2027-02-28T24:00:00Z'; },
   ]) {
     const report = structuredClone(snapshot);
     change(report);
@@ -101,7 +104,7 @@ test('pages have valid local links, responsive navigation, search, copy and live
   await page.getByText('Latest published report').waitFor();
   assert.equal(await page.locator('#report time').getAttribute('datetime'), next.generatedAt);
   assert.equal(await page.locator('tbody .miss').count(), 1);
-  for (const invalid of [snapshot, { ...next, results: [] }]) {
+  for (const invalid of [snapshot, { ...next, results: [] }, { ...next, generatedAt: '2027-02-30T00:00:00Z' }]) {
     feed = invalid;
     await page.getByRole('button', { name: /Refresh results/ }).click();
     await page.getByText(/Refresh unavailable/).waitFor();

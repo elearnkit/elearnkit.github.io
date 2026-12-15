@@ -14,8 +14,10 @@ export function validate(report) {
   requireField(typeof specRevision === 'string' && sha.test(specRevision));
   requireField(typeof runUrl === 'string' &&
     /^https:\/\/github\.com\/elearnkit\/elearning-parser-conformance\/actions\/runs\/\d+$/.test(runUrl));
-  requireField(typeof generatedAt === 'string' &&
-    /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(generatedAt) && Number.isFinite(Date.parse(generatedAt)));
+  // Date.parse normalizes invalid days and 24:00 to a later timestamp.
+  requireField(typeof generatedAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(generatedAt));
+  const time = new Date(generatedAt);
+  requireField(Number.isFinite(time.getTime()) && time.toISOString() === generatedAt.slice(0, -1) + '.000Z');
   requireField(Array.isArray(results) && results.length > 0);
   const names = new Set();
   const first = results[0].checks;

@@ -59,7 +59,13 @@ async function checkCorpus(spec, input, readResult, reset, page) {
       buffer: Buffer.from(await writer.close()),
     });
     assert.deepEqual(await readResult(), expected, name);
-    assert.equal(await page.locator('#raw').textContent(), gold.get(name.slice(0, -5)), name);
+    const wire = gold.get(name.slice(0, -5));
+    assert.equal(await page.locator('#raw').textContent(), wire, name);
+    const downloading = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Export JSON' }).click();
+    const download = await downloading;
+    assert.deepEqual(await readFile(await download.path()), Buffer.from(wire), name);
+    await download.delete();
     await reset();
   }
   console.log(names.length + ' shared ZIPs matched in offline Chromium');

@@ -56,8 +56,7 @@ function showMetadata(result, outline) {
   byId('outline').replaceChildren(renderOutline(nodes));
 }
 
-function showChecks(result) {
-  const issues = diagnostics(result);
+function showChecks(result, issues = diagnostics(result)) {
   const errors = issues.filter(issue => issue.severity === 'ERROR').length;
   const warnings = issues.length - errors;
   const validation = byId('validation');
@@ -77,7 +76,7 @@ function showChecks(result) {
   }));
 }
 
-function showReport({ result, outline, raw }) {
+function showReport({ result, outline, raw, issues }) {
   byId('source').textContent = source;
   byId('title').textContent = result.title || (result.error === 'DETECTION'
     ? 'Unrecognized course package' : 'Could not read this course');
@@ -85,7 +84,7 @@ function showReport({ result, outline, raw }) {
   byId('fields').replaceChildren();
   byId('structure').hidden = true;
   if (!result.error) showMetadata(result, outline);
-  showChecks(result);
+  showChecks(result, issues);
   byId('summary').textContent = JSON.stringify(result, null, 2);
   byId('raw').textContent = raw;
   status.textContent = '';

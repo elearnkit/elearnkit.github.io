@@ -153,6 +153,33 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
     await reset();
   }
 
+  // Java 1.2.3 does not register item IDs in full validation. The
+  // convenience summary can diagnose additional duplicates.
+  for (const type of ['SCORM_12', 'SCORM_2004']) {
+    for (const id of ['chapter', 'field-notes']) {
+      const source = samples[type]['imsmanifest.xml'].replace('identifier="quiz"', 'identifier="' + id + '"');
+      await input.setInputFiles({ name: 'items.zip', mimeType: 'application/zip',
+        buffer: await packageZip(source) });
+      await readResult();
+      const full = JSON.parse(await page.locator('#raw').textContent());
+      assert.equal(full.valid, true);
+      assert.deepEqual(full.validation.errors, []);
+      assert.equal(await page.locator('#issues li').count(), 0);
+      await reset();
+    }
+  }
+
+  // Java uses the archive's internal directory in fatal messages when
+  // a common folder wraps the manifest. Root-level ZIP cases use ''.
+  const untitled = samples.SCORM_12['imsmanifest.xml'].replace('<title>Field notes in botany</title>', '');
+  await input.setInputFiles({ name: 'untitled.zip', mimeType: 'application/zip',
+    buffer: await packageZip(untitled, 'course/') });
+  await readResult();
+  const fatal = JSON.parse(await page.locator('#raw').textContent());
+  assert.equal(fatal.validation.errors[0].message,
+    "SCORM 1.2 manifest at 'course' is missing required <title> element");
+  await reset();
+
   // A real ZIP selected using the native input, with escaped text, an orphan
   // resource and an unresolved item reference.
   const manifest = samples.SCORM_12['imsmanifest.xml']
@@ -167,7 +194,10 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.match(await page.locator('#fields').textContent(), /lesson.html/);
   assert.match(await page.locator('#issues').textContent(), /Error · SCORM12_MISSING_RESOURCE_REF/);
   assert.match(await page.locator('#issues').textContent(), /Warning · ORPHANED_RESOURCE/);
-  assert.deepEqual(await page.locator('#issues code').allTextContents(), ['imsmanifest.xml', 'imsmanifest.xml']);
+  assert.deepEqual(await page.locator('#issues code').allTextContents(), [
+    "resources/resource[@identifier='test']",
+    "organization[@identifier='main']/item[@identifier='quiz']/@identifierref",
+  ]);
   assert.match(await page.locator('#outline').textContent(), /Leaf identification.*Recognize leaf shapes/);
   await page.locator('#report details').evaluateAll(nodes => nodes.forEach(node => node.open = true));
   const downloading = page.waitForEvent('download');

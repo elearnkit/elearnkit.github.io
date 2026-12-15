@@ -1,21 +1,18 @@
-## Build the development version
+## Install the parser
 
-These examples use a pinned development checkout. The package name is
-`@elearnkit/elearning-parser` on both npm and JSR. Neither registry has a release
-for this build. Use Node.js 24 to build the library locally.
+For Node.js 24, Bun, browser projects and Cloudflare Workers, install
+[0.2.0 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.2.0)
+in your project directory.
 
 ```sh
-git clone https://github.com/elearnkit/elearning-parser-typescript.git
-cd elearning-parser-typescript
-git checkout --detach d60c277fd8a5d877b5b9beae0d252c2611a55391
-npm ci
-npm run build
+npm install @elearnkit/elearning-parser@0.2.0
 ```
 
-Save [the sample ZIP](../reading-maps.zip) as `course.zip` in the checkout.
-Create each example file in the same directory as `package.json` so imports
-resolve to this local build. Expect **Reading maps** and the launch URL
-`units/map.html?view=grid&page=1`.
+The [Deno example](#deno) imports [0.2.0 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.2.0)
+directly. It needs no npm install.
+
+Save [the sample ZIP](../reading-maps.zip) as `course.zip` alongside your example
+file. Expect **Reading maps** and the launch URL `units/map.html?view=grid&page=1`.
 
 ## Node.js
 
@@ -38,7 +35,7 @@ if ('error' in result) {
 
 ## Browser
 
-Save this page as `preview.html`. Serve the checkout with
+Save this page as `preview.html`. Serve the project directory with
 `python3 -m http.server 8080 --bind 127.0.0.1` and open
 `http://127.0.0.1:8080/preview.html`. Selecting a ZIP reads it in the browser.
 No upload endpoint is involved. The identity check prevents a slow parse from
@@ -52,7 +49,7 @@ overwriting a newer selection.
 <label>Choose a course ZIP <input type="file" accept=".zip"></label>
 <pre></pre>
 <script type="module">
-  import { parseZip } from './dist/browser.js';
+  import { parseZip } from './node_modules/@elearnkit/elearning-parser/dist/browser.js';
 
   const input = document.querySelector('input');
   const preview = document.querySelector('pre');
@@ -76,10 +73,11 @@ course structure and a JSON download.
 
 Save as `inspect-deno.ts`. Run
 `deno run --allow-read=./course.zip --no-lock inspect-deno.ts` with Deno 2.
+If Deno reports a minimum dependency age, wait until the release meets that policy.
 Deno reads the archive and the portable ZIP entry point accepts its bytes.
 
 ```ts
-import { parseZip } from '@elearnkit/elearning-parser/zip';
+import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.2.0/zip';
 
 const result = await parseZip(await Deno.readFile('./course.zip'));
 console.log(JSON.stringify(result));
@@ -138,4 +136,4 @@ If metadata is available, check `errors` before accepting the package. The
 
 Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
-[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/d60c277fd8a5d877b5b9beae0d252c2611a55391/src/types.ts).
+[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.2.0/src/types.ts).

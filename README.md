@@ -22,9 +22,8 @@ not establish complete compliance with a standard.
 
 The repository commits the generated worker and notices in
 `docs/inspector/vendor/` so GitHub Pages can keep serving the existing branch
-without a deployment workflow. `package.json` pins the source archive of
-[the parser](https://github.com/elearnkit/elearning-parser-typescript) to a full
-commit. To refresh it, update that SHA, run `npm install --ignore-scripts` and
+without a deployment workflow. `package.json` pins [the parser](https://www.npmjs.com/package/@elearnkit/elearning-parser)
+to an exact npm version. To refresh it, update the version, run `npm install --ignore-scripts` and
 commit the new lockfile and rebuilt assets together.
 
 With Node.js 24, use the following commands to reproduce CI.
@@ -80,8 +79,10 @@ visible. To refresh the offline snapshot, save the published JSON to
 ### Run the examples
 
 The guide test extracts code blocks from Markdown. It compiles a temporary
-Maven project against the published Java artifact and runs the Python and
-TypeScript examples from the pinned checkouts. Use Java 17+, Python 3.11+,
+Maven project against the published Java artifact and runs the Python
+examples from the pinned checkout. TypeScript examples use npm and JSR packages.
+The TypeScript checkout supplies the workerd test harness. Refresh `guides/deno.lock`
+when changing the JSR import. Use Java 17+, Python 3.11+,
 Node.js 24, Deno 2.9.8, Bun 1.4.5, Playwright Chromium and the repositories
 specified below. The worker runs locally through workerd.
 

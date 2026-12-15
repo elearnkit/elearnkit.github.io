@@ -87,6 +87,18 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   };
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
+  // A referenced asset can be the first launch even when a SCO follows it.
+  for (const type of ['SCORM_12', 'SCORM_2004']) {
+    const source = samples[type]['imsmanifest.xml'].replace('="sco"', '="asset"');
+    await input.setInputFiles({ name: type + '.zip', mimeType: 'application/zip',
+      buffer: await packageZip(source) });
+    const parsed = await readResult();
+    assert.equal(parsed.moduleType, type);
+    assert.equal(parsed.launchUrl, 'lesson.html');
+    assert.equal(parsed.multipleLaunchableUnits, false);
+    await reset();
+  }
+
   // A real ZIP selected using the native input, with escaped text, an orphan
   // resource and an unresolved item reference.
   const manifest = samples.SCORM_12['imsmanifest.xml']

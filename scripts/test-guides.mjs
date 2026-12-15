@@ -67,18 +67,34 @@ function python() {
 }
 
 async function typescript() {
-  const cwd = extract('typescript', process.env.TS_PARSER ?? '../elearning-parser-typescript');
-  run(cwd, 'npm', 'ci', '--no-audit', '--no-fund');
-  run(cwd, 'npm', 'run', 'build');
+  // Only the local workerd harness comes from the parser checkout.
+  const harness = resolve(process.env.TS_PARSER ?? '../elearning-parser-typescript');
+  const cwd = join(work, 'typescript');
+  mkdirSync(cwd);
+  for (const name of ['package.json', 'package-lock.json']) cpSync(name, join(cwd, name));
+  const pkg = '@elearnkit/elearning-parser';
+  const version = JSON.parse(readFileSync('package.json', 'utf8')).dependencies[pkg];
+  assert.equal(code('typescript', 'sh')[0], 'npm install ' + pkg + '@' + version);
+  run(cwd, 'npm', 'ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund');
+  const deno = join(work, 'deno');
+  mkdirSync(deno);
+  cpSync('guides/deno.lock', join(deno, 'deno.lock'));
+  cpSync(sample, join(deno, 'course.zip'));
+  const tools = join(work, 'tools');
+  mkdirSync(tools);
+  for (const name of ['package.json', 'package-lock.json', 'test/runtimes/local-worker.mjs']) {
+    cpSync(join(harness, name), join(tools, name));
+  }
+  run(tools, 'npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund');
   cpSync(sample, join(cwd, 'course.zip'));
   const files = ['inspect.ts', 'inspect-deno.ts', 'inspect-bun.ts', 'worker.ts'];
-  code('typescript', 'ts').forEach((snippet, i) => writeFileSync(join(cwd, files[i]), snippet));
+  code('typescript', 'ts').forEach((snippet, i) => writeFileSync(join(i === 1 ? deno : cwd, files[i]), snippet));
   check(run(cwd, 'node', files[0]));
-  check(run(cwd, 'deno', 'run', '--allow-read=./course.zip', '--no-lock', files[1]));
+  check(run(deno, 'deno', 'run', '--allow-read=./course.zip', '--frozen', '--lock=deno.lock', files[1]));
   check(run(cwd, 'bun', 'run', files[2]));
   writeFileSync(join(cwd, 'check-worker.mjs'), `
     import { readFile } from 'node:fs/promises';
-    import { localWorker } from './test/runtimes/local-worker.mjs';
+    import { localWorker } from '../tools/test/runtimes/local-worker.mjs';
     const worker = await localWorker('worker.ts');
     try {
       const response = await worker.dispatchFetch('https://worker.local/', {
@@ -94,8 +110,8 @@ async function typescript() {
     const page = await browser.newPage();
     await page.route('https://guide.local/preview.html', route =>
       route.fulfill({ contentType: 'text/html', body: code('typescript', 'html')[0] }));
-    await page.route('https://guide.local/dist/browser.js', route =>
-      route.fulfill({ contentType: 'text/javascript', path: join(cwd, 'dist/browser.js') }));
+    await page.route('https://guide.local/node_modules/@elearnkit/elearning-parser/dist/browser.js', route =>
+      route.fulfill({ contentType: 'text/javascript', path: join(cwd, 'node_modules', pkg, 'dist/browser.js') }));
     await page.goto('https://guide.local/preview.html');
     await page.locator('input').setInputFiles(sample);
     check(await page.locator('pre').filter({ hasText: title }).textContent({ timeout: 5000 }));

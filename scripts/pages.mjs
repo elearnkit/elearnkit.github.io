@@ -76,7 +76,7 @@ async function page(path, label, title, description, content, script) {
 
 const guides = [
   ['java', 'Java', 'Maven Central · 1.2.2', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
-  ['typescript', 'TypeScript', 'Development build', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.2.0', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
   ['python', 'Python', 'In development', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
 ];
 

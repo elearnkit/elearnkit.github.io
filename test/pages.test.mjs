@@ -65,9 +65,17 @@ test('pages have valid local links, responsive navigation, search, copy and live
         assert.ok(html.includes('id="' + url.hash.slice(1) + '"'), file + ' has a missing anchor ' + href);
       }
     }
-    for (const width of [1280, 320]) {
+    for (const width of [1350, 320]) {
       await page.setViewportSize({ width, height: 830 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), file + ' overflows');
+      if (await page.locator('.lead').count()) {
+        const gaps = await page.evaluate(() => {
+          const blocks = ['header', '.lead .label', 'h1', '.lead p:last-child']
+            .map(selector => document.querySelector(selector).getBoundingClientRect());
+          return blocks.slice(1).map(({ top }, index) => top - blocks[index].bottom);
+        });
+        assert.ok(gaps.every(gap => gap >= 16), file + ' heading layout at ' + width);
+      }
     }
   }
   await page.goto(site + '/docs/');

@@ -104,5 +104,8 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
   aside nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem }
   aside nav .label { width: 100% }
   aside .level-3, aside .level-4 { display: none }
+  .summary b, .summary a { flex-shrink: 0 }
+  #report caption { max-width: calc(88vw - 2px); font-size: 1rem }
+  #report th:first-child { position: sticky; left: 0; background: var(--mint) }
   #report th, #report td { padding: .65rem; font-size: .91rem }
 }

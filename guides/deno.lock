@@ -1,0 +1,31 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@elearnkit/elearning-parser@0.2.0": "0.2.0",
+    "npm:@zip.js/zip.js@^2.27.0": "2.27.0",
+    "npm:saxes@6": "6.0.0"
+  },
+  "jsr": {
+    "@elearnkit/elearning-parser@0.2.0": {
+      "integrity": "5250cf23b566dc9ae0f4436e37fa3a708c9ff7372616991d2da7e474daadfcd9",
+      "dependencies": [
+        "npm:@zip.js/zip.js",
+        "npm:saxes"
+      ]
+    }
+  },
+  "npm": {
+    "@zip.js/zip.js@2.27.0": {
+      "integrity": "sha512-l+MBRJNN6a4wt2sVc/8Hl9kh/RqI2N9XZ1YxjB9o9OoJR8dTQpLITZrxYWfBe3cTYAIPhhe7rGLtcv/0A02LPg=="
+    },
+    "saxes@6.0.0": {
+      "integrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==",
+      "dependencies": [
+        "xmlchars"
+      ]
+    },
+    "xmlchars@2.2.0": {
+      "integrity": "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=="
+    }
+  }
+}

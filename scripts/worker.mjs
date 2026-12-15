@@ -1,6 +1,7 @@
 import { BlobReader, TextWriter, ZipReader } from '@zip.js/zip.js';
-import { parseZip } from '../node_modules/@elearnkit/elearning-parser/src/zip.ts';
-import { xml } from '../node_modules/@elearnkit/elearning-parser/src/xml.ts';
+import { parseZip } from '@elearnkit/elearning-parser/zip';
+// The optional outline uses an internal reader from the exact npm version pinned here.
+import { xml } from '../node_modules/@elearnkit/elearning-parser/dist/xml.js';
 
 // The shared result has a launch URL but no SCORM hierarchy. For display only,
 // read the already-validated manifest again with the parser's own XML reader.

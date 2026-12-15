@@ -25,9 +25,8 @@ metadata and decimal formatting. The summary supplies convenience fields
 such as the launch URL and can report additional checks. Manifest checks
 alone cannot establish compliance with a standard.
 
-Two cases in the browser tests reflect the Java 1.2.3 output. Its full
-validation accepts repeated SCORM item IDs even when the TypeScript summary
-flags them. For a missing SCORM 1.2 title, the message includes the enclosing
+Both the summary and full validation accept repeated SCORM item IDs,
+matching Java. For a missing SCORM 1.2 title, the message includes the enclosing
 folder name if the ZIP wraps the manifest in one folder. The corresponding
 root-level ZIP fixture has an empty path.
 
@@ -54,7 +53,7 @@ requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
-To compare every fixture from the shared 0.5.0-draft.1 specification with the
+To compare every fixture from the shared 0.6.0-draft.1 specification with the
 browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh

@@ -8,6 +8,7 @@ import { renderReport } from '../docs/conformance/report.js';
 const specRepo = 'https://github.com/elearnkit/elearning-parser-spec';
 const specRoot = process.env.PARSER_SPEC ?? '../elearning-parser-spec';
 const drafts = [
+  { version: '0.6.0-draft.1', revision: 'd986710f31adb811cba50cc4dbd5ad81e8c6c855', protocol: 4 },
   { version: '0.5.0-draft.1', revision: '7ddb4fb8eab52445d2de7acf3bec778c1bba3068', protocol: 4 },
   { version: '0.4.0-draft.1', revision: '977970b2eac8c4db1216a51f4c2532d5498d7da5', protocol: 3 },
   { version: '0.3.0-draft.1', revision: '4f9cdb551ed946213d0c09ea6a357b69166e2fb8', protocol: 2 },
@@ -77,7 +78,7 @@ async function page(path, label, title, description, content, script) {
 
 const guides = [
   ['java', 'Java', 'Maven Central · 1.2.3', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
-  ['typescript', 'TypeScript', 'TypeScript 0.3.0', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.4.0', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
   ['python', 'Python', 'Python 0.1.0', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
 ];
 

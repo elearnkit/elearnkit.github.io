@@ -9,7 +9,7 @@
     "test:guides": "node scripts/test-guides.mjs"
   },
   "dependencies": {
-    "@elearnkit/elearning-parser": "0.3.0",
+    "@elearnkit/elearning-parser": "0.4.0",
     "@zip.js/zip.js": "2.27.0"
   },
   "devDependencies": {

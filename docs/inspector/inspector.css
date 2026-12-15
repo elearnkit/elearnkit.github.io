@@ -1,6 +1,5 @@
 body { display: flex; flex-direction: column; min-height: 100vh; overflow-wrap: anywhere }
 main { width: min(100%, 880px); margin: 0 auto 3rem }
-.brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.45rem; letter-spacing: -.05em }
 .heading { text-align: center; margin: clamp(2rem, 6vh, 4.5rem) auto 2.2rem }
 h1 { font-size: clamp(2.3rem, 5vw, 3.5rem) }
 .heading p, .scope { margin: auto; max-width: 60ch }

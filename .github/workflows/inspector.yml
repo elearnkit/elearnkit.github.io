@@ -1,4 +1,4 @@
-name: Course inspector
+name: Website checks
 on:
   push:
     branches: [main]
@@ -24,9 +24,64 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-spec
-          ref: 06bec6f09071e92c5ee0666af46beee660a51104 # 0.4.0-draft.1
+          ref: 977970b2eac8c4db1216a51f4c2532d5498d7da5 # 0.4.0-draft.1
           path: shared-spec
+          fetch-depth: 0
           persist-credentials: false
+      - run: npm run build:pages
+        env:
+          PARSER_SPEC: shared-spec
+      - run: git diff --exit-code -- docs
       - run: npm test
         env:
           PARSER_SPEC: shared-spec
+  guides:
+    name: Run guide examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.8
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: elearnkit/elearning-parser-java
+          ref: 7f25efed986a2647eb8682d8a599666bd532e651
+          path: java-parser
+          sparse-checkout: .mvn
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: elearnkit/elearning-parser-typescript
+          ref: d60c277fd8a5d877b5b9beae0d252c2611a55391
+          path: ts-parser
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: elearnkit/elearning-parser-python
+          ref: 28851b77d89dfc9ff168d423edaf0e47a4e8e0d2
+          path: python-parser
+          persist-credentials: false
+      - run: npm run test:guides
+        env:
+          JAVA_WRAPPER: java-parser/mvnw
+          TS_PARSER: ts-parser
+          PYTHON_PARSER: python-parser

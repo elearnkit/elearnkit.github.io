@@ -1,1 +1,4 @@
 docs/inspector/vendor/* linguist-generated=true
+docs/docs/** linguist-generated=true
+docs/spec/** linguist-generated=true
+docs/conformance/index.html linguist-generated=true

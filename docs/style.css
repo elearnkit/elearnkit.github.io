@@ -31,3 +31,11 @@ footer { gap: 1.6rem; flex-wrap: wrap; padding: 2rem 0; font-size: .93rem }
   figure { display: none }
   footer { gap: .8rem }
 }
+.brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.45rem; letter-spacing: -.05em }
+header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.35rem; font-size: .93rem }
+header nav a[aria-current] { text-decoration: underline 3px #168675; text-underline-offset: 6px }
+:focus-visible { outline: 3px solid #168675; outline-offset: 4px }
+@media(max-width: 790px) {
+  header { flex-direction: column; align-items: start; gap: .9rem; padding: 1rem 0 }
+  header nav { gap: .6rem 1rem; font-size: .89rem }
+}

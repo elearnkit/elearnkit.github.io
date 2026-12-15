@@ -19,9 +19,9 @@ test('diagnostics preserve locations and avoid repeating legacy codes', () => {
   assert.deepEqual(diagnostics({ ...legacy, diagnostics: located }), located);
 });
 
-async function packageZip(manifest) {
+async function packageZip(manifest, prefix = '') {
   const zip = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false });
-  await zip.add('imsmanifest.xml', new TextReader(manifest));
+  await zip.add(prefix + 'imsmanifest.xml', new TextReader(manifest));
   return Buffer.from(await zip.close());
 }
 
@@ -68,12 +68,19 @@ async function checkCorpus(spec, input, readResult, reset, page) {
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
 test('inspect, preview and export entirely in Chromium after loading the page', async t => {
-  const server = createServer(async (request, response) => {
+  const assets = new Map();
+  for (const file of [
+    'index.html', 'style.css', 'mark.svg', 'inspector/index.html',
+    'inspector/inspector.css', 'inspector/inspector.js', 'inspector/diagnostics.js',
+    'inspector/vendor/parser.js',
+  ]) {
+    assets.set('/' + file, { type: types[extname(file)], data: await readFile('docs/' + file) });
+  }
+  const server = createServer((request, response) => {
     const [pathname] = request.url.split('?');
-    const path = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
-    if (!/^\/[a-z0-9/-]+\.(html|js|css|svg)$/.test(path)) return response.writeHead(404).end();
-    const data = await readFile('docs' + path);
-    response.writeHead(200, { 'Content-Type': types[extname(path)] }).end(data);
+    const asset = assets.get(pathname.endsWith('/') ? pathname + 'index.html' : pathname);
+    if (!asset) return response.writeHead(404).end();
+    response.writeHead(200, { 'Content-Type': asset.type }).end(asset.data);
   }).listen(0, '127.0.0.1');
   t.after(() => server.close());
   await once(server, 'listening');
@@ -110,6 +117,13 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
     assert.equal(parsed.moduleType, type);
     assert.equal(parsed.launchUrl, 'lesson.html');
     assert.equal(parsed.multipleLaunchableUnits, false);
+    const outline = await page.locator('#outline').textContent();
+    assert.match(outline, /lesson\.html/);
+    await reset();
+    await input.setInputFiles({ name: 'wrapped.zip', mimeType: 'application/zip',
+      buffer: await packageZip(source, 'course/') });
+    assert.equal((await readResult()).moduleType, type);
+    assert.equal(await page.locator('#outline').textContent(), outline);
     await reset();
   }
 

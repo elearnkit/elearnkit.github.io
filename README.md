@@ -13,8 +13,8 @@ as text, including launch paths. It never renders course HTML, runs course
 scripts, uploads a file or sends analytics. The five sample ZIPs are generated
 from original examples in `scripts/samples.mjs` and included in the worker.
 
-The SCORM tree is a display aid built from the manifest using the parser's XML
-reader after successful parsing. AICC, cmi5 and Tin Can list units or activities.
+The SCORM tree is a display aid built from the full parser response.
+AICC, cmi5 and Tin Can list units or activities.
 JSON exports contain the complete parseZipJson string, including validation and nested metadata, without reformatting. Manifest checks do
 not establish complete compliance with a standard.
 

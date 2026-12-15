@@ -210,6 +210,6 @@ await page('conformance', 'Compatibility matrix', 'Parser conformance',
     <button hidden id="refresh">Refresh results ↻</button></div>
   <div id="report">${renderReport(snapshot)}</div>
   <h2>Reading the results</h2>
-  <p>Each cell shows passed checks out of total checks. One package contributes two checks, one for each input form. Detection includes ambiguous and unsupported inputs.</p>
+  <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
   <p>Results apply to the linked source commits and the tested cases. Registry releases may differ. Passing the matrix does not certify standards compliance.</p>
   <p><a href="../spec/">Read the specification →</a></p>`, 'conformance/load.js');

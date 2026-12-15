@@ -143,7 +143,7 @@ drop.addEventListener('drop', event => {
 byId('reset').addEventListener('click', () => {
   report.hidden = true;
   for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'summary', 'raw']) byId(id).replaceChildren();
-  report.querySelector('details').open = false;
+  for (const panel of report.querySelectorAll('details')) panel.open = false;
   source = '';
   picker.hidden = false;
   setAvailable(true);

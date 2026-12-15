@@ -61,11 +61,31 @@ async function checkCorpus(spec, input, readResult, reset, page) {
     assert.deepEqual(await readResult(), expected, name);
     const wire = gold.get(name.slice(0, -5));
     assert.equal(await page.locator('#raw').textContent(), wire, name);
-    const downloading = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Export JSON' }).click();
-    const download = await downloading;
-    assert.deepEqual(await readFile(await download.path()), Buffer.from(wire), name);
-    await download.delete();
+    // Verify every export Blob without starting 168 consecutive OS downloads.
+    // The native download and filename are tested separately below.
+    const exported = await page.locator('#export').evaluate(async button => {
+      const click = HTMLAnchorElement.prototype.click;
+      const create = URL.createObjectURL;
+      const blobs = new Map();
+      let bytes;
+      try {
+        URL.createObjectURL = blob => {
+          const url = create.call(URL, blob);
+          blobs.set(url, blob);
+          return url;
+        };
+        HTMLAnchorElement.prototype.click = function () {
+          bytes = blobs.get(this.href).arrayBuffer();
+        };
+        button.click();
+      } finally {
+        HTMLAnchorElement.prototype.click = click;
+        URL.createObjectURL = create;
+      }
+      if (!bytes) throw new Error('No export link was clicked');
+      return Array.from(new Uint8Array(await bytes));
+    });
+    assert.deepEqual(Buffer.from(exported), Buffer.from(wire), name);
     await reset();
   }
   console.log(names.length + ' shared ZIPs matched in offline Chromium');
@@ -149,6 +169,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.match(await page.locator('#issues').textContent(), /Warning · ORPHANED_RESOURCE/);
   assert.deepEqual(await page.locator('#issues code').allTextContents(), ['imsmanifest.xml', 'imsmanifest.xml']);
   assert.match(await page.locator('#outline').textContent(), /Leaf identification.*Recognize leaf shapes/);
+  await page.locator('#report details').evaluateAll(nodes => nodes.forEach(node => node.open = true));
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const download = await downloading;
@@ -159,6 +180,8 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.deepEqual(await readFile(await download.path()), Buffer.from(raw));
   await reset();
   assert.equal(await page.locator('#raw').textContent(), '');
+  assert.equal(await page.locator('#summary').textContent(), '');
+  assert.equal(await page.locator('#report details[open]').count(), 0);
 
   await page.setViewportSize({ width: 320, height: 800 });
   assert.ok(await fits());

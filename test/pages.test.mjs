@@ -86,7 +86,7 @@ test('pages have valid local links, responsive navigation, search, copy and live
   await page.getByRole('button', { name: 'Copy' }).first().click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('pre code').first().textContent());
   await page.getByRole('link', { name: 'Spec', exact: true }).click();
-  await page.getByRole('link', { name: /0\.4\.0-draft/ }).click();
+  await page.getByRole('link', { name: /0\.5\.0-draft/ }).click();
   await page.getByRole('searchbox').fill('SCORM2004_MISSING_LAUNCH_URL');
   await page.locator('#matches').getByText('Diagnostic catalog').click();
   assert.ok(page.url().endsWith('#diagnostic-catalog'));

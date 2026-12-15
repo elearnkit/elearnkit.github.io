@@ -77,7 +77,7 @@ function showChecks(result) {
   }));
 }
 
-function showReport({ result, outline }) {
+function showReport({ result, outline, raw }) {
   byId('source').textContent = source;
   byId('title').textContent = result.title || (result.error === 'DETECTION'
     ? 'Unrecognized course package' : 'Could not read this course');
@@ -86,7 +86,8 @@ function showReport({ result, outline }) {
   byId('structure').hidden = true;
   if (!result.error) showMetadata(result, outline);
   showChecks(result);
-  byId('raw').textContent = JSON.stringify(result, null, 2);
+  byId('summary').textContent = JSON.stringify(result, null, 2);
+  byId('raw').textContent = raw;
   status.textContent = '';
   picker.hidden = true;
   report.hidden = false;
@@ -111,7 +112,7 @@ function inspect(file, sample) {
   worker.postMessage({ file, sample });
 }
 
-const worker = new Worker('./vendor/parser.js');
+const worker = new Worker('./vendor/parser.js?v=0.3.0');
 worker.onmessage = ({ data }) => {
   if (data.ready) setAvailable(true);
   else if (data.failed) {
@@ -141,7 +142,7 @@ drop.addEventListener('drop', event => {
 
 byId('reset').addEventListener('click', () => {
   report.hidden = true;
-  for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'raw']) byId(id).replaceChildren();
+  for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'summary', 'raw']) byId(id).replaceChildren();
   report.querySelector('details').open = false;
   source = '';
   picker.hidden = false;

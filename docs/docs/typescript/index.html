@@ -25,7 +25,7 @@
   </header>
   <main id="main">
     <div class="lead">
-      <p class="label"><a href="../">Docs</a> / TypeScript 0.2.0</p>
+      <p class="label"><a href="../">Docs</a> / TypeScript 0.3.0</p>
       <h1>TypeScript parser<span>.</span></h1>
       <p>Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.</p>
     </div>
@@ -47,11 +47,11 @@
     </aside>
     <article><h2 id="install-the-parser">Install the parser</h2>
 <p>For Node.js 24, Bun, browser projects and Cloudflare Workers, install
-<a href="https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.2.0">0.2.0 from npm</a>
+<a href="https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.3.0">0.3.0 from npm</a>
 in your project directory.</p>
-<div class="code"><pre><code class="language-sh">npm install @elearnkit/elearning-parser@0.2.0
+<div class="code"><pre><code class="language-sh">npm install @elearnkit/elearning-parser@0.3.0
 </code></pre>
-</div><p>The <a href="#deno">Deno example</a> imports <a href="https://jsr.io/@elearnkit/elearning-parser@0.2.0">0.2.0 from JSR</a>
+</div><p>The <a href="#deno">Deno example</a> imports <a href="https://jsr.io/@elearnkit/elearning-parser@0.3.0">0.3.0 from JSR</a>
 directly. It needs no npm install.</p>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code> alongside your example
 file. Expect <strong>Reading maps</strong> and the launch URL <code>units/map.html?view=grid&amp;page=1</code>.</p>
@@ -101,12 +101,16 @@ overwriting a newer selection.</p>
 </code></pre>
 </div><p><a href="../../inspector/">Try the full inspector</a> for the same flow with drag and drop,
 course structure and a JSON download.</p>
+<p>For the complete Java-compatible record, import <code>parseZipJson</code> from
+<code>@elearnkit/elearning-parser/zip</code> and call <code>await parseZipJson(file)</code>.
+Save the returned string directly to preserve the exact JSON, including
+nested manifest data, validation and decimal formatting.</p>
 <h2 id="deno">Deno</h2>
 <p>Save as <code>inspect-deno.ts</code>. Run
 <code>deno run --allow-read=./course.zip --no-lock inspect-deno.ts</code> with Deno 2.
 If Deno reports a minimum dependency age, wait until the release meets that policy.
 Deno reads the archive and the portable ZIP entry point accepts its bytes.</p>
-<div class="code"><pre><code class="language-ts">import { parseZip } from &#39;jsr:@elearnkit/elearning-parser@0.2.0/zip&#39;;
+<div class="code"><pre><code class="language-ts">import { parseZip } from &#39;jsr:@elearnkit/elearning-parser@0.3.0/zip&#39;;
 
 const result = await parseZip(await Deno.readFile(&#39;./course.zip&#39;));
 console.log(JSON.stringify(result));
@@ -179,7 +183,7 @@ If metadata is available, check <code>errors</code> before accepting the package
 <code>diagnostics</code> array associates each code with a severity and source filename.</p>
 <p>Narrow by <code>moduleType</code> to read typed <code>details</code>. For example, SCORM 1.2 provides
 <code>masteryScores</code> and SCORM 2004 provides <code>sequencingLevel</code>. See the
-<a href="https://github.com/elearnkit/elearning-parser-typescript/blob/v0.2.0/src/types.ts">full type definitions</a>.</p>
+<a href="https://github.com/elearnkit/elearning-parser-typescript/blob/v0.3.0/src/types.ts">full type definitions</a>.</p>
 
 
     </article>

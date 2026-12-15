@@ -1,5 +1,5 @@
 import { BlobReader, TextWriter, ZipReader } from '@zip.js/zip.js';
-import { parseZip } from '@elearnkit/elearning-parser/zip';
+import { parseZip, parseZipJson } from '@elearnkit/elearning-parser/zip';
 // The optional outline uses an internal reader from the exact npm version pinned here.
 import { xml } from '../node_modules/@elearnkit/elearning-parser/dist/xml.js';
 
@@ -31,9 +31,13 @@ self.onmessage = async ({ data }) => {
   try {
     const file = data.file ?? new Blob([Uint8Array.from(atob(SAMPLE_ZIPS[data.sample]), c => c.charCodeAt(0))]);
     const result = await parseZip(file);
+    const raw = await parseZipJson(file);
     let outline;
-    if (result.moduleType?.startsWith('SCORM_')) outline = await scormOutline(file);
-    self.postMessage({ result, outline });
+    if (result.moduleType?.startsWith('SCORM_')) {
+      // An optional preview must never hide a valid parser response.
+      outline = await scormOutline(file).catch(() => undefined);
+    }
+    self.postMessage({ result, outline, raw });
   } catch {
     self.postMessage({ failed: true });
   }

@@ -27,10 +27,22 @@ async function packageZip(manifest) {
 
 // For a local spec checkout, exercise every declared package using the same
 // input as visitors and compare the entire exported result.
-async function checkCorpus(spec, input, readResult, reset) {
+async function checkCorpus(spec, input, readResult, reset, page) {
   const cases = await readdir(join(spec, 'cases'));
   const names = cases.filter(name => name.endsWith('.json'));
   assert.ok(names.length, 'Expected at least one shared case');
+  const gold = new Map();
+  for (const file of await readdir(join(spec, 'full'))) {
+    if (!file.endsWith('.jsonl')) continue;
+    const rows = await readFile(join(spec, 'full', file), 'utf8');
+    for (const line of rows.trimEnd().split('\n')) {
+      const [id] = JSON.parse(line);
+      // Preserve the exact JSON bytes between the case ID and closing bracket.
+      // ZIP fixtures use the empty package root specified by protocol 4.
+      gold.set(id, line.slice(line.indexOf(',') + 1, -1).replaceAll('{{PACKAGE_ROOT}}', ''));
+    }
+  }
+  assert.equal(gold.size, names.length);
   for (const name of names) {
     const { expected } = JSON.parse(await readFile(join(spec, 'cases', name), 'utf8'));
     const fixture = join(spec, 'fixtures', name.slice(0, -5));
@@ -47,6 +59,7 @@ async function checkCorpus(spec, input, readResult, reset) {
       buffer: Buffer.from(await writer.close()),
     });
     assert.deepEqual(await readResult(), expected, name);
+    assert.equal(await page.locator('#raw').textContent(), gold.get(name.slice(0, -5)), name);
     await reset();
   }
   console.log(names.length + ' shared ZIPs matched in offline Chromium');
@@ -56,7 +69,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
 test('inspect, preview and export entirely in Chromium after loading the page', async t => {
   const server = createServer(async (request, response) => {
-    const path = request.url.endsWith('/') ? request.url + 'index.html' : request.url;
+    const [pathname] = request.url.split('?');
+    const path = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
     if (!/^\/[a-z0-9/-]+\.(html|js|css|svg)$/.test(path)) return response.writeHead(404).end();
     const data = await readFile('docs' + path);
     response.writeHead(200, { 'Content-Type': types[extname(path)] }).end(data);
@@ -83,7 +97,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   const reset = () => page.getByRole('button', { name: 'Inspect another ZIP' }).click();
   const readResult = async () => {
     await page.locator('#report').waitFor();
-    return JSON.parse(await page.locator('#raw').textContent());
+    return JSON.parse(await page.locator('#summary').textContent());
   };
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
@@ -119,7 +133,10 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const download = await downloading;
   assert.equal(download.suggestedFilename(), 'elearnkit-inspection.json');
-  assert.deepEqual(JSON.parse(await readFile(await download.path(), 'utf8')), result);
+  const raw = await page.locator('#raw').textContent();
+  assert.ok(JSON.parse(raw).metadata.manifest);
+  assert.ok(JSON.parse(raw).validation);
+  assert.deepEqual(await readFile(await download.path()), Buffer.from(raw));
   await reset();
   assert.equal(await page.locator('#raw').textContent(), '');
 
@@ -151,7 +168,7 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.equal((await readResult()).error, 'PARSE');
   assert.ok(await page.locator('#structure').isHidden());
   await reset();
-  if (process.env.PARSER_SPEC) await checkCorpus(process.env.PARSER_SPEC, input, readResult, reset);
+  if (process.env.PARSER_SPEC) await checkCorpus(process.env.PARSER_SPEC, input, readResult, reset, page);
   assert.deepEqual(errors, []);
   assert.deepEqual(requests, []);
 });

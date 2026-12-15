@@ -17,16 +17,6 @@ function code(language, syntax) {
     .map(token => token.text);
 }
 
-function extract(language, path) {
-  // Exercise the exact checkout from the example, independently of local worktrees.
-  const revision = code(language, 'sh')[0].match(/--detach ([a-f0-9]{40})/)[1];
-  const archive = execFileSync('git', ['-C', path, 'archive', revision], { maxBuffer: 20 * 1024 * 1024 });
-  const cwd = join(work, language);
-  mkdirSync(cwd);
-  execFileSync('tar', ['-x', '-C', cwd], { input: archive });
-  return cwd;
-}
-
 function run(cwd, cmd, ...args) {
   return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 }
@@ -53,14 +43,15 @@ function java() {
     check(run(cwd, wrapper, '-q', 'compile', 'org.codehaus.mojo:exec-maven-plugin:3.5.0:java',
       '-Dexec.mainClass=InspectCourse', '-Dexec.args=' + path));
   }
-  console.log('Java 1.2.2 ZIP and directory examples passed');
+  console.log('Java 1.2.3 ZIP and directory examples passed');
 }
 
 function python() {
-  const cwd = extract('python', process.env.PYTHON_PARSER ?? '../elearning-parser-python');
+  const wheel = code('python', 'sh')[0].split('python -m pip install ')[1].trim();
+  assert.match(wheel, /^https:\/\/github\.com\/elearnkit\/elearning-parser-python\/releases\/download\/v[\d.]+\/elearnkit_parser-[\d.]+-py3-none-any\.whl#sha256=[a-f0-9]{64}$/);
   const executable = join(work, 'venv/bin/python');
   run(work, 'python3', '-m', 'venv', 'venv');
-  run(work, executable, '-m', 'pip', 'install', cwd);
+  run(work, executable, '-m', 'pip', 'install', '--no-deps', wheel);
   cpSync(sample, join(work, 'course.zip'));
   for (const snippet of code('python', 'python')) check(run(work, executable, '-c', snippet));
   console.log('Python path and JSON examples passed');

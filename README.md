@@ -48,3 +48,46 @@ browser report, point `PARSER_SPEC` at the root of that checkout.
 ```sh
 PARSER_SPEC=../elearning-parser-spec npm test
 ```
+
+## Documentation and compatibility results
+
+Edit the language guides in `guides/*.md`. The Pages root is `docs/`, so
+`docs/docs/` serves `/docs/`. The shared header is rendered into the homepage,
+inspector, documentation, specification and conformance pages by
+`scripts/pages.mjs`. Commit the regenerated static files with the sources.
+
+Use a full Git checkout of the specification so both historical revisions are
+available. The generator reads pinned commits with Git and leaves the working
+tree unchanged.
+
+```sh
+npm ci --ignore-scripts
+PARSER_SPEC=../elearning-parser-spec npm run build:pages
+PARSER_SPEC=../elearning-parser-spec npm test
+```
+
+The generator combines the contract, diagnostic catalog and feature inventory
+for each version. Specification prose is © 2026 eLearnKit contributors,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sample ZIP
+contains the original nested SCORM manifest under [Apache 2.0](docs/docs/Apache-2.0.txt).
+
+The compatibility page renders `guides/snapshot.json` at build time. In the
+browser it refreshes from the [published report](https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/latest.json).
+An older, malformed or unavailable response leaves the last verified report
+visible. To refresh the offline snapshot, save the published JSON to
+`guides/snapshot.json`, regenerate and review the linked run and revisions.
+
+### Run the examples
+
+The guide test extracts code blocks from Markdown. It compiles a temporary
+Maven project against the published Java artifact and runs the Python and
+TypeScript examples from the pinned checkouts. Use Java 17+, Python 3.11+,
+Node.js 24, Deno 2.9.8, Bun 1.4.5, Playwright Chromium and the repositories
+specified below. The worker runs locally through workerd.
+
+```sh
+JAVA_WRAPPER=../elearning-parser-java/mvnw \
+TS_PARSER=../elearning-parser-typescript \
+PYTHON_PARSER=../elearning-parser-python \
+npm run test:guides
+```

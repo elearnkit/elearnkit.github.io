@@ -1,0 +1,108 @@
+:root { --line: #c6d6cb; --paper: #fffef9; --mint: #ebf5ed; --accent: #086955 }
+main { padding-bottom: 4.5rem; overflow-wrap: anywhere }
+footer { border-top: 1px solid var(--line) }
+.skip {
+  position: absolute;
+  transform: translateY(-120%);
+  padding: .65rem;
+  background: var(--paper);
+}
+.skip:focus { transform: none }
+.lead { margin: clamp(2.4rem, 6vw, 4.5rem) 0 2.4rem }
+.lead p:last-child { font-size: 1.15rem; max-width: 64ch }
+h1 { font-size: clamp(2.65rem, 5.5vw, 4.9rem) }
+h2, h3, h4 { line-height: 1.18; margin: 2.5rem 0 1rem; scroll-margin-top: 1.5rem }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -.04em }
+h3 { font-size: 1.35rem; letter-spacing: -.02em }
+p { max-width: 74ch }
+p + p { margin-top: 1rem }
+main a:not(.button, .cards a, aside a) { text-decoration: underline; text-decoration-color: #8db5a9; text-underline-offset: .18em }
+main a:hover { text-decoration-color: currentColor }
+main strong { display: inline; font-size: inherit; letter-spacing: inherit }
+button, input { font: inherit }
+button { cursor: pointer; font-weight: 600; border-radius: .5rem }
+button:disabled { opacity: .65 }
+.cards, .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem }
+.cards a, .summary > div, .editions > div, .example {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+.cards a:hover { text-decoration: none; background: var(--mint); border-color: #168675 }
+.cards h2, .editions h2, .example h2 { margin: .95rem 0 .65rem }
+.cards h2 { display: flex; justify-content: space-between; gap: .5rem }
+.cards p { font-weight: 400 }
+.tag { display: inline-block; font-weight: 600; font-size: .86rem; background: #e7f2ea; color: var(--accent); border-radius: 2rem; padding: .2rem .7rem }
+.example, .editions > div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center }
+.example, .editions > div:first-child { background: var(--mint) }
+.example { margin: 2rem 0 .9rem }
+dl { padding: 1.5rem; margin: 0; background: #103d37; color: var(--paper); border-radius: .8rem }
+dt { color: #b9e8d5; font-size: .87rem }
+dd { margin: 0; font-weight: 600 }
+dd + dt { margin-top: .65rem }
+.editions { display: grid; gap: 1rem }
+.editions nav { display: grid; gap: .65rem }
+.credit, .provenance, .refresh { font-size: .91rem; color: #405d56 }
+.reading { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 5vw, 5rem) }
+aside { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); align-self: start; overflow: auto; font-size: .93rem; padding: .5rem }
+aside input {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  margin: .35rem 0 .75rem;
+  border-radius: .5rem;
+  border: 1px solid #83a499;
+  padding: .5rem;
+}
+aside a { display: block; padding: .32rem 0 }
+aside .label { margin: 1.25rem 0 .55rem }
+aside .level-3, aside .level-4 { font-weight: 400; padding-left: 1rem }
+#matches:not(:empty) { border-bottom: 1px solid var(--line); padding-bottom: .8rem }
+article { min-width: 0 }
+article h2 { border-top: 1px solid var(--line); padding-top: 1.55rem }
+article h2:first-child { margin-top: 0 }
+article .credit { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem }
+article li { margin-top: .55rem }
+article ul, article ol { padding-left: 1.6rem }
+code { font-size: .91em }
+article :not(pre) > code { background: #e7eee6; color: #154d3e; padding: .1rem .25rem; border-radius: .2rem }
+.code { position: relative; background: #103d37; color: #f3faf3; border-radius: .85rem; margin: 1.25rem 0; padding: 1rem }
+pre { overflow: auto; margin: 0; line-height: 1.6; tab-size: 2 }
+.code:has(.copy) pre { padding-top: 2rem }
+.copy { position: absolute; right: .8rem; top: .7rem; color: white; font-size: .82rem; border: 1px solid #78ab9e; background: transparent; padding: .25rem .75rem }
+.copy:hover { background: #16604f }
+.copy:focus-visible { outline-color: #fbd78e }
+.scroll { overflow: auto; margin: 1.25rem 0; border-radius: .9rem; border: 1px solid var(--line); background: var(--paper) }
+table { border-collapse: collapse; width: 100%; text-align: left }
+th, td, caption { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top }
+thead th, caption { color: #103d37; background: var(--mint) }
+article table { font-size: .95rem; min-width: min-content }
+article td { min-width: 9rem; overflow-wrap: break-word }
+article td:last-child { min-width: 15rem }
+tbody:last-child tr:last-child > *, tfoot tr:last-child > * { border: none }
+.refresh, .provenance { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: center }
+.refresh { justify-content: space-between; margin-bottom: 1rem }
+.refresh button { padding: .5rem 1rem; color: #103d37; border: 1px solid #83a499; background: var(--paper) }
+.refresh button:hover { background: var(--mint) }
+.summary > div { padding: 1.3rem }
+.summary b, .summary a { display: block; font-size: clamp(1.2rem, 2.5vw, 1.7rem); letter-spacing: -.04em; margin-top: .5rem }
+caption { text-align: left; font-weight: 600; font-size: 1.12rem }
+#report td, #report th { white-space: nowrap }
+#report td, #report th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums }
+#report tfoot tr:first-child { background: var(--mint); font-weight: 600 }
+.match { color: #086955 }
+.miss, .miss span { color: #8d3016; background: #ffefe8; font-weight: 700 }
+@media (max-width: 790px) {
+  .lead p:last-child { font-size: 1.04rem }
+  .cards, .summary, .example, .editions > div, .reading { grid-template-columns: minmax(0, 1fr) }
+  .example, .editions > div { gap: 1.25rem }
+  .summary { gap: .5rem }
+  .summary > div { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem }
+  .summary b, .summary a { margin: 0; font-size: 1rem }
+  aside { position: static; max-height: none; overflow: visible; padding: 0 }
+  aside nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem }
+  aside nav .label { width: 100% }
+  aside .level-3, aside .level-4 { display: none }
+  #report th, #report td { padding: .65rem; font-size: .91rem }
+}

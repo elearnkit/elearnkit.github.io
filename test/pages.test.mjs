@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import test from 'node:test';
+import { chromium } from 'playwright';
+import { renderReport } from '../docs/conformance/report.js';
+
+const snapshot = JSON.parse(await readFile('guides/snapshot.json', 'utf8'));
+const site = 'https://pages.local';
+const endpoint = 'https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/latest.json';
+
+test('reports require comparable revisions and counts before updating the display', () => {
+  for (const change of [
+    data => { data.results[0].checks.AICC.passed = -1; },
+    data => { data.results[0].checks.AICC.total++; },
+    data => { data.results[0].revision = 'main'; },
+    data => { data.results.push(data.results[0]); },
+    data => { data.results[0].implementation = '<Python>'; },
+    data => { data.results = []; },
+    data => { data.runUrl = 'https://example.org/report'; },
+    data => { data.specRevision = 'latest'; },
+    data => { data.generatedAt = 'tomorrow'; },
+  ]) {
+    const report = structuredClone(snapshot);
+    change(report);
+    assert.throws(() => renderReport(report));
+  }
+});
+
+test('pages have valid local links, responsive navigation, search, copy and live result fallback', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ permissions: ['clipboard-read', 'clipboard-write'] });
+  page.setDefaultTimeout(5000);
+  const failures = [];
+  page.on('pageerror', error => failures.push(error.message));
+  const files = await readdir('docs', { recursive: true });
+  let feed = null;
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.href === endpoint) {
+      return route.fulfill({
+        status: feed ? 200 : 404,
+        json: feed,
+        headers: { 'Access-Control-Allow-Origin': '*' },
+      });
+    }
+    const file = url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    if (url.origin !== site || !files.includes(file)) {
+      failures.push(url.href);
+      return route.abort();
+    }
+    return route.fulfill({ path: 'docs/' + file });
+  });
+
+  for (const file of files.filter(name => name.endsWith('index.html'))) {
+    await page.goto(site + '/' + file.slice(0, -10));
+    const links = await page.locator('a').evaluateAll(nodes => nodes.map(node => node.href));
+    for (const href of links) {
+      const url = new URL(href);
+      if (url.origin !== site) continue;
+      const target = url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
+      assert.ok(files.includes(target), file + ' has a missing link ' + href);
+      if (url.hash) {
+        const html = await readFile('docs/' + target, 'utf8');
+        assert.ok(html.includes('id="' + url.hash.slice(1) + '"'), file + ' has a missing anchor ' + href);
+      }
+    }
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 830 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), file + ' overflows');
+    }
+  }
+  await page.goto(site + '/docs/');
+  await page.getByRole('link', { name: /TypeScript/ }).click();
+  await page.getByRole('button', { name: 'Copy' }).first().click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('pre code').first().textContent());
+  await page.getByRole('link', { name: 'Spec', exact: true }).click();
+  await page.getByRole('link', { name: /0\.4\.0-draft/ }).click();
+  await page.getByRole('searchbox').fill('SCORM2004_MISSING_LAUNCH_URL');
+  await page.locator('#matches').getByText('Diagnostic catalog').click();
+  assert.ok(page.url().endsWith('#diagnostic-catalog'));
+  await page.getByRole('link', { name: 'Conformance', exact: true }).click();
+  await page.getByText(/Refresh unavailable/).waitFor();
+  assert.equal(await page.locator('#report time').getAttribute('datetime'), snapshot.generatedAt);
+  const next = structuredClone(snapshot);
+  next.generatedAt = '2027-01-01T00:00:00Z';
+  const added = structuredClone(next.results[0]);
+  added.implementation = 'New parser';
+  added.checks.AICC.passed--;
+  next.results.push(added);
+  feed = next;
+  await page.getByRole('button', { name: /Refresh results/ }).click();
+  await page.getByText('Latest published report').waitFor();
+  assert.equal(await page.locator('#report time').getAttribute('datetime'), next.generatedAt);
+  assert.equal(await page.locator('tbody .miss').count(), 1);
+  for (const invalid of [snapshot, { ...next, results: [] }]) {
+    feed = invalid;
+    await page.getByRole('button', { name: /Refresh results/ }).click();
+    await page.getByText(/Refresh unavailable/).waitFor();
+    assert.equal(await page.locator('#report time').getAttribute('datetime'), next.generatedAt);
+  }
+  assert.deepEqual(failures, []);
+});

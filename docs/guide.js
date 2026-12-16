@@ -1,4 +1,12 @@
+// Keep short examples out of the tab order while allowing keyboard scrolling.
+const overflow = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+    else target.removeAttribute('tabindex');
+  }
+});
 for (const block of document.querySelectorAll('pre')) {
+  overflow.observe(block);
   const button = document.createElement('button');
   button.className = 'copy';
   button.type = 'button';

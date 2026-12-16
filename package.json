@@ -13,6 +13,7 @@
     "@zip.js/zip.js": "2.27.0"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "highlight.js": "11.13.0",
     "marked": "18.4.1",

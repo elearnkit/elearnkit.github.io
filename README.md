@@ -30,6 +30,23 @@ HTTP request, the server receives standard connection information. Sample ZIPs
 and offline inspections send no analytics. If the analytics host changes, update
 the inspector's `connect-src` endpoint and the browser test too.
 
+## Appearance and accessibility
+
+The header follows the system color scheme by default. Choosing light or dark
+stores only the theme preference in this browser under `elearnkit-theme`.
+Selecting the system theme clears the override. If storage is blocked, the
+selection applies to the current page.
+
+Run `node --test test/accessibility.test.mjs` after installing the test
+dependencies and Chromium. The existing `npm test` CI step includes these
+checks. Playwright serves the local site and axe-core from the same test
+origin and blocks external requests. No scanner ships to visitors.
+
+The tests apply axe-core's WCAG A and AA rules through 2.2 to all HTML pages
+in both color schemes, including inspector results, expanded and compact
+JSON, and an invalid ZIP. Violations fail the suite. Check keyboard order,
+zoom, screen reader output and the meaning of labels manually as well.
+
 ## Course package inspector
 
 Open [the inspector](https://elearnkit.dev/inspector/) or use

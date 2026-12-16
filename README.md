@@ -16,10 +16,18 @@ previews, Do Not Track and Global Privacy Control disable analytics.
 The inspector loads no third-party scripts. For each user-selected ZIP it sends a single
 `inspection` event with a fixed format label (or `UNKNOWN`) and parse outcome
 (`success` or `failure`). Success means parsing returned metadata, even when
-validation found issues. The request uses a fixed page path and omits credentials,
-referrer, filenames, package contents, parser output and error details. Like any
+validation found issues. Failures add one fixed reason from `unrecognized_format`,
+`missing_title`, `missing_launch_url`, `parse_failed` or `worker_failed`.
+Clicking the GitHub link sends a separate `report-issue-click` event without
+custom properties. The click count does not indicate how many issues were submitted.
+
+The GitHub link opens a public issue draft with the parser version, format
+and prompts for expected behavior, actual behavior and reproduction steps.
+Visitors decide what to include before submitting. Neither the draft nor
+analytics includes filenames, course content, diagnostic text or exported JSON.
+Analytics uses a fixed path and omits credentials and referrer. Like any
 HTTP request, the server receives standard connection information. Sample ZIPs
-and offline inspections send nothing. If the analytics host changes, update
+and offline inspections send no analytics. If the analytics host changes, update
 the inspector's `connect-src` endpoint and the browser test too.
 
 ## Course package inspector

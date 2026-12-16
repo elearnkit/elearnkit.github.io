@@ -93,3 +93,8 @@ li + li { margin-top: .6rem }
 .json-number { color: #994208 }
 .json-boolean { color: #7836a0 }
 .json-null { color: #5b6370; font-style: italic }
+
+#feedback { background: #ebf5ed; padding: 1.25rem 1.5rem }
+#feedback h2 { font-size: 1.15rem; margin-bottom: .4rem }
+#feedback p { max-width: none; font-size: .95rem; margin-bottom: .65rem }
+#report-issue { color: #086451; text-decoration: underline; text-underline-offset: .2em }

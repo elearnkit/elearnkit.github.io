@@ -57,6 +57,31 @@ test('pages have valid local links, responsive navigation, search, copy and live
 
   for (const file of files.filter(name => name.endsWith('index.html'))) {
     await page.goto(site + '/' + file.slice(0, -10));
+    for (const code of await page.locator('pre > code').all()) {
+      const info = await code.evaluate(block => {
+        function luminance(color) {
+          const [r, g, b] = color.match(/\d+/g).map(value => {
+            const channel = Number(value) / 255;
+            return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+          });
+          return .2126 * r + .7152 * g + .0722 * b;
+        }
+        const background = luminance(getComputedStyle(block.closest('.code')).backgroundColor);
+        const base = getComputedStyle(block).color;
+        const colors = [...block.querySelectorAll('span')].filter(span => span.textContent.trim())
+          .map(span => getComputedStyle(span).color);
+        return {
+          language: block.className,
+          colored: colors.some(color => color !== base),
+          contrast: Math.min(...[base, ...colors].map(color => {
+            const foreground = luminance(color);
+            return (Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05);
+          })),
+        };
+      });
+      assert.ok(info.contrast >= 4.5, file + ' ' + info.language + ' contrast ' + info.contrast);
+      assert.ok(info.colored, file + ' has unhighlighted ' + info.language);
+    }
     const links = await page.locator('a').evaluateAll(nodes => nodes.map(node => node.href));
     for (const href of links) {
       const url = new URL(href);

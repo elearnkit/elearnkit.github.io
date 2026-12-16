@@ -46,23 +46,23 @@
 <p>Use Python 3.11 or later. Install the tested wheel from the
 <a href="https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.1">0.1.1 release</a>.
 The parser uses the standard library at runtime.</p>
-<div class="code"><pre><code class="language-sh">python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.1/elearnkit_parser-0.1.1-py3-none-any.whl#sha256=5210b9543e2e294ee196467d5b3a3c0ce19933b2dfeea4b2abbe6e9a868cdc14
+<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">python3</span> <span class="hljs-attr">-m</span> venv .venv
+<span class="hljs-built_in">.</span> .venv/bin/activate
+<span class="hljs-built_in">python</span> <span class="hljs-attr">-m</span> pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.1/elearnkit_parser-0.1.1-py3-none-any.whl#sha256=5210b9543e2e294ee196467d5b3a3c0ce19933b2dfeea4b2abbe6e9a868cdc14
 </code></pre>
 </div><h2 id="inspect-a-package">Inspect a package</h2>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code> next to this script.
 Run <code>python inspect_course.py</code> with the virtual environment active.</p>
-<div class="code"><pre><code class="language-python">from elearnkit_parser import ParseFailure, parse_path
+<div class="code"><pre><code class="language-python"><span class="hljs-keyword">from</span> elearnkit_parser <span class="hljs-keyword">import</span> ParseFailure, parse_path
 
-course = parse_path(&quot;course.zip&quot;)
-if isinstance(course, ParseFailure):
-    print(course.error, course.errors)
-else:
-    print(course.title, course.launch_url)
-    print(course.module_type, course.details)
-for issue in course.diagnostics:
-    print(issue)
+course = parse_path(<span class="hljs-string">&quot;course.zip&quot;</span>)
+<span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(course, ParseFailure):
+    <span class="hljs-built_in">print</span>(course.<span class="hljs-property">error</span>, course.<span class="hljs-property">errors</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(course.<span class="hljs-property">title</span>, course.<span class="hljs-property">launch_url</span>)
+    <span class="hljs-built_in">print</span>(course.<span class="hljs-property">module_type</span>, course.<span class="hljs-property">details</span>)
+<span class="hljs-keyword">for</span> issue <span class="hljs-keyword">in</span> course.<span class="hljs-property">diagnostics</span>:
+    <span class="hljs-built_in">print</span>(issue)
 </code></pre>
 </div><p>Expect <strong>Reading maps</strong> and the launch URL <code>units/map.html?view=grid&amp;page=1</code>.</p>
 <h2 id="choose-an-input">Choose an input</h2>
@@ -96,12 +96,12 @@ Java-compatible JSON, including the nested manifest and validation. Write the
 returned string directly to preserve the exact bytes in UTF-8.</p>
 <p>Use <code>to_dict()</code> to get the summary for either metadata or a
 parse failure. This example works with the same local archive.</p>
-<div class="code"><pre><code class="language-python">import json
-from pathlib import Path
-from elearnkit_parser import parse_bytes
+<div class="code"><pre><code class="language-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">from</span> elearnkit_parser <span class="hljs-keyword">import</span> parse_bytes
 
-course = parse_bytes(Path(&quot;course.zip&quot;).read_bytes())
-print(json.dumps(course.to_dict(), indent=2, ensure_ascii=False))
+course = parse_bytes(Path(<span class="hljs-string">&quot;course.zip&quot;</span>).<span class="hljs-title function_ invoke__">read_bytes</span>())
+<span class="hljs-built_in">print</span>(json.<span class="hljs-title function_ invoke__">dumps</span>(course.<span class="hljs-title function_ invoke__">to_dict</span>(), indent=<span class="hljs-number">2</span>, ensure_ascii=<span class="hljs-literal">False</span>))
 </code></pre>
 </div><h2 id="handle-failures">Handle failures</h2>
 <p>Filesystem errors such as missing paths raise <code>OSError</code>. For a returned

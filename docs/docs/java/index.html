@@ -46,41 +46,41 @@
 <p>Use Java 17 or later. Add this dependency inside <code>&lt;dependencies&gt;</code> in your Maven project&#39;s
 <code>pom.xml</code>. <a href="https://central.sonatype.com/artifact/dev.jcputney/elearning-module-parser/1.2.3">Version 1.2.3 on Maven Central</a>
 uses the original group and artifact IDs.</p>
-<div class="code"><pre><code class="language-xml">&lt;dependency&gt;
-  &lt;groupId&gt;dev.jcputney&lt;/groupId&gt;
-  &lt;artifactId&gt;elearning-module-parser&lt;/artifactId&gt;
-  &lt;version&gt;1.2.3&lt;/version&gt;
-&lt;/dependency&gt;
+<div class="code"><pre><code class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>dev.jcputney<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>elearning-module-parser<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.2.3<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
 </code></pre>
 </div><p>For Gradle with the Kotlin DSL, use the same coordinates in <code>dependencies</code>.</p>
-<div class="code"><pre><code class="language-kotlin">implementation(&quot;dev.jcputney:elearning-module-parser:1.2.3&quot;)
+<div class="code"><pre><code class="language-kotlin">implementation(<span class="hljs-string">&quot;dev.jcputney:elearning-module-parser:1.2.3&quot;</span>)
 </code></pre>
 </div><h2 id="inspect-a-zip-or-folder">Inspect a ZIP or folder</h2>
 <p>Save the class below as <code>src/main/java/InspectCourse.java</code>. Pass a course ZIP or
 an extracted directory with the manifest at its root. The factory detects the
 format. The try-with-resources block closes the ZIP even if parsing fails.</p>
-<div class="code"><pre><code class="language-java">import dev.jcputney.elearning.parser.api.FileAccess;
-import dev.jcputney.elearning.parser.exception.ModuleException;
-import dev.jcputney.elearning.parser.impl.access.LocalFileAccess;
-import dev.jcputney.elearning.parser.impl.access.ZipFileAccess;
-import dev.jcputney.elearning.parser.impl.factory.DefaultModuleParserFactory;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+<div class="code"><pre><code class="language-java"><span class="hljs-keyword">import</span> dev.jcputney.elearning.parser.api.FileAccess;
+<span class="hljs-keyword">import</span> dev.jcputney.elearning.parser.exception.ModuleException;
+<span class="hljs-keyword">import</span> dev.jcputney.elearning.parser.impl.access.LocalFileAccess;
+<span class="hljs-keyword">import</span> dev.jcputney.elearning.parser.impl.access.ZipFileAccess;
+<span class="hljs-keyword">import</span> dev.jcputney.elearning.parser.impl.factory.DefaultModuleParserFactory;
+<span class="hljs-keyword">import</span> java.io.IOException;
+<span class="hljs-keyword">import</span> java.nio.file.Files;
+<span class="hljs-keyword">import</span> java.nio.file.Path;
 
-public class InspectCourse {
-  static void inspect(FileAccess files) throws ModuleException {
-    var course = new DefaultModuleParserFactory(files).parseModule();
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">InspectCourse</span> {
+  <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">inspect</span><span class="hljs-params">(FileAccess files)</span> <span class="hljs-keyword">throws</span> ModuleException {
+    <span class="hljs-type">var</span> <span class="hljs-variable">course</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DefaultModuleParserFactory</span>(files).parseModule();
     System.out.println(course.getModuleType());
     System.out.println(course.getTitle());
     System.out.println(course.getLaunchUrl());
   }
 
-  public static void main(String[] args) throws IOException, ModuleException {
-    if (Files.isDirectory(Path.of(args[0]))) {
-      inspect(new LocalFileAccess(args[0]));
-    } else {
-      try (var zip = new ZipFileAccess(args[0])) {
+  <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException, ModuleException {
+    <span class="hljs-keyword">if</span> (Files.isDirectory(Path.of(args[<span class="hljs-number">0</span>]))) {
+      inspect(<span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalFileAccess</span>(args[<span class="hljs-number">0</span>]));
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">try</span> (<span class="hljs-type">var</span> <span class="hljs-variable">zip</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ZipFileAccess</span>(args[<span class="hljs-number">0</span>])) {
         inspect(zip);
       }
     }
@@ -89,8 +89,8 @@ public class InspectCourse {
 </code></pre>
 </div><p><a href="../reading-maps.zip">Download the sample ZIP</a>, save it as <code>course.zip</code> at your
 project root and run this command with your Maven wrapper.</p>
-<div class="code"><pre><code class="language-sh">./mvnw -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
-  -Dexec.mainClass=InspectCourse -Dexec.args=course.zip
+<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">./mvnw</span> <span class="hljs-attr">-q</span> compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
+  <span class="hljs-attr">-Dexec</span>.mainClass=InspectCourse <span class="hljs-attr">-Dexec</span>.args=course.zip
 </code></pre>
 </div><p>Look for <strong>Reading maps</strong> and <code>units/map.html?view=grid&amp;page=1</code> in the output.
 The sample contains just the manifest. Its launch URL illustrates how query

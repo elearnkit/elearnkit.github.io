@@ -222,7 +222,12 @@ test('inspect, preview and export entirely in Chromium after loading the page', 
   assert.match(formatted, /"masteryScore": 80\.0/);
   assert.deepEqual(JSON.parse(formatted), JSON.parse(await page.locator('#raw').textContent()));
   const compact = page.getByLabel('Show exact export');
+  const exact = await page.locator('#raw').textContent();
+  assert.equal(await page.locator('#raw span').count(), 0);
   await compact.check();
+  assert.ok(await page.locator('#raw .json-key').count());
+  assert.ok(await page.locator('#raw .json-string').count());
+  assert.equal(await page.locator('#raw').textContent(), exact);
   assert.ok(await pretty.isHidden());
   assert.ok(await page.locator('#raw').isVisible());
   await compact.uncheck();

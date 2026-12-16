@@ -1,4 +1,4 @@
-import { renderJson } from './json-view.js';
+import { renderJson } from './json-view.js?v=2';
 import { diagnostics } from './diagnostics.js';
 
 const byId = id => document.getElementById(id);
@@ -16,6 +16,7 @@ const report = byId('report');
 const status = byId('status');
 const samples = document.querySelectorAll('[data-sample]');
 let source;
+let exportJson = '';
 let available = false;
 
 function element(tag, text) {
@@ -87,6 +88,7 @@ function showReport({ result, outline, raw, issues }) {
   if (!result.error) showMetadata(result, outline);
   showChecks(result, issues);
   renderJson(byId('summary'), JSON.stringify(result));
+  exportJson = raw;
   byId('raw').textContent = raw;
   status.textContent = '';
   picker.hidden = true;
@@ -146,9 +148,9 @@ function updateJsonView() {
   const raw = byId('raw');
   pretty.hidden = byId('compact').checked;
   raw.hidden = !pretty.hidden;
-  if (byId('full-json').open && !pretty.hidden && !pretty.hasChildNodes()) {
-    renderJson(pretty, raw.textContent);
-  }
+  if (!byId('full-json').open) return;
+  const view = pretty.hidden ? raw : pretty;
+  if (!view.childElementCount) renderJson(view, exportJson, { compact: view === raw });
 }
 byId('full-json').addEventListener('toggle', updateJsonView);
 byId('compact').addEventListener('change', updateJsonView);
@@ -159,6 +161,7 @@ byId('reset').addEventListener('click', () => {
   for (const panel of report.querySelectorAll('details')) panel.open = false;
   byId('compact').checked = false;
   updateJsonView();
+  exportJson = '';
   source = '';
   picker.hidden = false;
   setAvailable(true);
@@ -166,7 +169,7 @@ byId('reset').addEventListener('click', () => {
 });
 
 byId('export').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([byId('raw').textContent], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([exportJson], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
   link.download = 'elearnkit-inspection.json';

@@ -1,13 +1,15 @@
 // Both inputs are compact JSON from the parser or JSON.stringify. Preserve
 // numeric scale, escape sequences and key order by formatting the tokens.
-export function* formatJson(json) {
+export function* formatJson(json, { compact = false } = {}) {
   let depth = 0;
   const newline = () => '\n' + '  '.repeat(depth);
   const tokens = /"(?:[^"\\]|\\.)*"|[{}[\],:]|[^"{}[\],:\s]+/g;
   for (const match of json.matchAll(tokens)) {
     const token = match[0];
     const next = json[match.index + token.length];
-    if (token === '{' || token === '[') {
+    if (compact && '{}[],:'.includes(token)) {
+      yield [token];
+    } else if (token === '{' || token === '[') {
       depth++;
       yield [token + (next === '}' || next === ']' ? '' : newline())];
     } else if (token === '}' || token === ']') {
@@ -28,9 +30,9 @@ export function* formatJson(json) {
   }
 }
 
-export function renderJson(view, json) {
+export function renderJson(view, json, options) {
   const fragment = document.createDocumentFragment();
-  for (const [text, kind] of formatJson(json)) {
+  for (const [text, kind] of formatJson(json, options)) {
     if (kind) {
       const span = document.createElement('span');
       span.className = 'json-' + kind;

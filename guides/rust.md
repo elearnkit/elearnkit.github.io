@@ -8,7 +8,7 @@ Save [the sample ZIP](../reading-maps.zip) as `course.zip`. Skip the first line
 if you installed with Homebrew.
 
 ```sh
-cargo install elearning-parser --version 0.1.0 --locked
+cargo install elearning-parser --version 0.1.1 --locked
 elearning-parser --summary course.zip
 elearning-parser course.zip
 ```
@@ -24,7 +24,7 @@ Create a Cargo binary project and add the crate.
 ```sh
 cargo new inspect-course
 cd inspect-course
-cargo add elearning-parser@=0.1.0
+cargo add elearning-parser@=0.1.1
 ```
 
 Save the sample as `course.zip` in the project directory, replace `src/main.rs`
@@ -46,7 +46,7 @@ Use the returned JSON strings directly to preserve decimal precision.
 
 ## Select a ZIP in the browser
 
-Get the web archive from [the Rust release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0).
+Get the web archive from [the Rust release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.1).
 Extract the `pkg` directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.
 
@@ -79,7 +79,7 @@ Pass `true` for the summary. Move parsing to a Web Worker for large inputs.
 
 ## Call the C ABI
 
-The [Linux x86-64 release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0)
+The [Linux x86-64 release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.1)
 includes a header, static library and shared library. Keep the ZIP buffer readable
 during the call. Protocol 4 returns full JSON and protocol 3 returns the summary.
 
@@ -96,5 +96,5 @@ void inspect(const uint8_t *bytes, size_t length) {
 }
 ```
 
-See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.0/tests/consumer.c)
-and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.0/README.md#limits-and-checks).
+See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/tests/consumer.c)
+and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/README.md#limits-and-checks).

@@ -10,6 +10,7 @@ import { renderReport } from '../docs/conformance/report.js';
 const specRepo = 'https://github.com/elearnkit/elearning-parser-spec';
 const specRoot = process.env.PARSER_SPEC ?? '../elearning-parser-spec';
 const drafts = [
+  { version: '0.6.0-draft.6', revision: 'aa2e8474a955216b39f850b7551de6689d603372', protocol: 4 },
   { version: '0.6.0-draft.5', revision: '8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a', protocol: 4 },
   { version: '0.6.0-draft.4', revision: 'c459a11bf029ad7354224f2506388010ebf59320', protocol: 4 },
   { version: '0.6.0-draft.3', revision: '696c350518f2932f60f1c6337e11872cdbd870b2', protocol: 4 },
@@ -84,9 +85,9 @@ async function page(path, label, title, description, content, script) {
 
 const guides = [
   ['java', 'Java', 'Maven Central · 1.2.3', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
-  ['typescript', 'TypeScript', 'TypeScript 0.4.1', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
-  ['rust', 'Rust', 'Rust 0.1.0', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
-  ['python', 'Python', 'Python 0.1.1', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.4.2', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
+  ['rust', 'Rust', 'Rust 0.1.1', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
+  ['python', 'Python', 'Python 0.1.2', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
 ];
 
 // Shell grammars recognize built-ins but leave external programs such as cargo plain.

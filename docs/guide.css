@@ -90,6 +90,7 @@ article td:last-child { min-width: 15rem }
 tbody:last-child tr:last-child > *, tfoot tr:last-child > * { border: none }
 .refresh, .provenance { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: center }
 .refresh { justify-content: space-between; margin-bottom: 1rem }
+#platform { font: inherit; max-width: 100%; padding: .45rem; border: 1px solid #83a499; border-radius: .5rem; color: var(--ink); background: var(--paper) }
 .refresh button { padding: .5rem 1rem; color: #103d37; border: 1px solid #83a499; background: var(--paper) }
 .refresh button:hover { background: var(--mint) }
 .summary > div { padding: 1.3rem }

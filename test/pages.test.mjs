@@ -1,4 +1,4 @@
-import { benchmarkUrl, renderBenchmark } from '../docs/conformance/benchmark.js';
+import { appleUrl, benchmarkUrl, renderBenchmark } from '../docs/conformance/benchmark.js';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
@@ -40,10 +40,11 @@ test('pages have valid local links, responsive navigation, search, copy and live
   const files = await readdir('docs', { recursive: true });
   let feed = null;
   let measurements = null;
+  let apple = null;
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.href === endpoint || url.href === benchmarkUrl) {
-      const body = url.href === endpoint ? feed : measurements;
+    if ([endpoint, benchmarkUrl, appleUrl].includes(url.href)) {
+      const body = url.href === endpoint ? feed : url.href === appleUrl ? apple : measurements;
       return route.fulfill({
         status: body ? 200 : 404,
         json: body,
@@ -173,7 +174,13 @@ test('pages have valid local links, responsive navigation, search, copy and live
     await page.getByText(/Refresh unavailable/).waitFor();
     assert.equal(await page.locator('#report time').getAttribute('datetime'), next.generatedAt);
   }
+  await page.selectOption('#platform', 'apple');
+  await page.getByText(/Apple Silicon measurements unavailable/).waitFor();
+  assert.equal(await page.locator('#benchmark').isVisible(), false);
+  await page.selectOption('#platform', 'linux');
   const latest = { ...runs.at(-1), run: '60000000000', createdAt: '2027-02-01T00:00:00Z' };
+  const host = ['Darwin', 'arm64', 'Apple M2'];
+  apple = { ...data, host, history: [{ ...latest, host }] };
   measurements = { ...data, history: [latest], warnings: ['Java zip median rose <example>'] };
   await page.getByRole('button', { name: /Refresh results/ }).click();
   await page.getByText('Latest published benchmark').waitFor();
@@ -182,6 +189,16 @@ test('pages have valid local links, responsive navigation, search, copy and live
   assert.equal(await page.locator('#benchmark a').first().getAttribute('href'),
     'https://github.com/elearnkit/elearning-parser-conformance/actions/runs/' + latest.run);
   assert.equal(await page.getByText('Download measurements and revisions').getAttribute('href'), benchmarkUrl);
+  await page.selectOption('#platform', 'apple');
+  await page.getByText(/Darwin · arm64 · Apple M2/).waitFor();
+  assert.equal(await page.locator('#history tbody tr').count(), 1);
+  assert.equal(await page.getByText('Download measurements and revisions').getAttribute('href'), appleUrl);
+  apple = measurements;
+  await page.getByRole('button', { name: /Refresh results/ }).click();
+  await page.getByText(/Benchmark update unavailable/).waitFor();
+  assert.equal(await page.locator('#history tbody tr').count(), 1);
+  await page.selectOption('#platform', 'linux');
+  assert.equal(await page.locator('#history tbody tr').count(), runs.length + 1);
   for (const invalid of [{ ...data, history: runs }, { ...data, history: [latest], packages: 0 }]) {
     measurements = invalid;
     await page.getByRole('button', { name: /Refresh results/ }).click();

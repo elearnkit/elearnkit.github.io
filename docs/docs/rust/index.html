@@ -26,7 +26,7 @@
   </header>
   <main id="main">
     <div class="lead">
-      <p class="label"><a href="../">Docs</a> / Rust 0.1.1</p>
+      <p class="label"><a href="../">Docs</a> / Rust 0.2.0</p>
       <h1>Rust parser<span>.</span></h1>
       <p>Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.</p>
     </div>
@@ -40,16 +40,19 @@
         <a class="level-2" href="#use-the-rust-library">Use the Rust library</a>
         <a class="level-2" href="#select-a-zip-in-the-browser">Select a ZIP in the browser</a>
         <a class="level-2" href="#call-the-c-abi">Call the C ABI</a>
-        <a class="level-2" href="#preview-custom-storage">Preview custom storage</a>
+        <a class="level-2" href="#use-custom-storage">Use custom storage</a>
       </nav>
     </aside>
     <article><h2 id="install-the-cli">Install the CLI</h2>
 <p>On macOS or Linux, use the <a href="https://github.com/elearnkit/homebrew-tap">eLearnKit Homebrew tap</a>
-with <code>brew install elearnkit/tap/elearning-parser</code>. Homebrew builds the CLI from
-source. If you already have Rust stable, you can install with Cargo instead.</p>
+with <code>brew install elearnkit/tap/elearning-parser</code>. Homebrew uses prebuilt bottles on supported platforms. If you already have Rust stable, you can install with Cargo instead.</p>
+<p>You can also download a <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0">native archive</a>.
+Choose <code>macos-arm64</code> for Apple Silicon, <code>macos-x86_64</code> for Intel, <code>linux-arm64</code> or
+<code>linux-x86_64</code> for Linux, and <code>windows-x86_64</code> for Windows. Verify the archive
+against <code>SHA256SUMS</code> before extracting it.</p>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code>. Skip the first line
-if you installed with Homebrew.</p>
-<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> install elearning-parser <span class="hljs-attr">--version</span> 0.1.1 <span class="hljs-attr">--locked</span>
+if you installed with Homebrew or downloaded the CLI.</p>
+<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> install elearning-parser <span class="hljs-attr">--version</span> 0.2.0 <span class="hljs-attr">--locked</span>
 <span class="hljs-built_in">elearning-parser</span> <span class="hljs-attr">--summary</span> course.zip
 <span class="hljs-built_in">elearning-parser</span> course.zip
 </code></pre>
@@ -60,7 +63,7 @@ Check stdout for the structured result and stderr for file or usage errors.</p>
 <p>Create a Cargo binary project and add the crate.</p>
 <div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> new inspect-course
 <span class="hljs-built_in">cd</span> inspect-course
-<span class="hljs-built_in">cargo</span> add elearning-parser@=0.1.1
+<span class="hljs-built_in">cargo</span> add elearning-parser@=0.2.0
 </code></pre>
 </div><p>Save the sample as <code>course.zip</code> in the project directory, replace <code>src/main.rs</code>
 with the following example and run <code>cargo run</code>.</p>
@@ -76,7 +79,7 @@ with the following example and run <code>cargo run</code>.</p>
 </div><p>Pass a directory to the same function, or call <code>parse_zip(&amp;bytes)</code> with a ZIP in memory.
 Use the returned JSON strings directly to preserve decimal precision.</p>
 <h2 id="select-a-zip-in-the-browser">Select a ZIP in the browser</h2>
-<p>Get the web archive from <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.1">the Rust release</a>.
+<p>Get the web archive from <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0">the Rust release</a>.
 Extract the <code>pkg</code> directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.</p>
 <div class="code"><pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;file&quot;</span> <span class="hljs-attr">accept</span>=<span class="hljs-string">&quot;.zip&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>
@@ -104,7 +107,7 @@ After initialization the browser reads the file locally, before any upload.</p>
 </code></pre>
 </div><p>Pass <code>true</code> for the summary. Move parsing to a Web Worker for large inputs.</p>
 <h2 id="call-the-c-abi">Call the C ABI</h2>
-<p>The <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.1">Linux x86-64 release</a>
+<p>Each <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0">native archive</a>
 includes a header, static library and shared library. Keep the ZIP buffer readable
 during the call. Protocol 4 returns full JSON and protocol 3 returns the summary.</p>
 <div class="code"><pre><code class="language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
@@ -118,11 +121,11 @@ during the call. Protocol 4 returns full JSON and protocol 3 returns the summary
     }
 }
 </code></pre>
-</div><p>See the <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/tests/consumer.c">complete C example</a>
-and <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/README.md#limits-and-checks">input limits</a>.</p>
-<h2 id="preview-custom-storage">Preview custom storage</h2>
-<p>The <a href="https://github.com/elearnkit/elearning-parser-rust/blob/7d64783c46d350e412b0a7e779cd49d378a83895/README.md#caller-provided-storage">development version</a>
-adds a storage API beyond version 0.1.1 used in this guide. <code>parse_access</code> borrows a provider that implements the <code>FileAccess</code> trait.
+</div><p>See the <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/tests/consumer.c">complete C example</a>
+and <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#limits-and-checks">input limits</a>.</p>
+<h2 id="use-custom-storage">Use custom storage</h2>
+<p>The <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#caller-provided-storage">storage API</a>
+supports caller-provided packages. <code>parse_access</code> borrows a provider that implements the <code>FileAccess</code> trait.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
 when the package changes. <code>ParserRegistry</code> lets you register your own detectors
 and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>

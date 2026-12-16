@@ -117,6 +117,17 @@ test('pages have valid local links, responsive navigation, search, copy and live
   assert.ok(page.url().endsWith('#diagnostic-catalog'));
   await page.getByRole('link', { name: 'Conformance', exact: true }).click();
   await page.getByText(/Refresh unavailable/).waitFor();
+  const data = JSON.parse(await readFile('docs/conformance/performance.json', 'utf8'));
+  const table = page.locator('#performance table');
+  assert.match(await table.locator('caption').innerText(), /Time to return full JSON for one package/);
+  const headers = await table.locator('thead').innerText();
+  assert.match(headers, /Median with startup/);
+  assert.match(headers, /95th percentile/);
+  const cells = await table.locator('tbody td').allTextContents();
+  assert.deepEqual(cells, Object.values(data.results).flatMap(row => [
+    row.first.medianMs.toFixed(2), row.directory.medianMs.toFixed(3),
+    row.zip.medianMs.toFixed(3), row.zip.p95Ms.toFixed(3),
+  ].map(value => value + ' ms')));
   assert.equal(await page.locator('#report time').getAttribute('datetime'), snapshot.generatedAt);
   const next = structuredClone(snapshot);
   next.generatedAt = '2027-01-01T00:00:00Z';

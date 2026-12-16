@@ -85,52 +85,63 @@
   <p><a href="../spec/">Read the specification →</a></p>
   <section id="performance">
   <h2>Performance baseline</h2>
-  <p>Measured on a single Linux runner in <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">the December 16, 2026 benchmark run</a>.</p>
-  <p>Milliseconds to return full JSON, including file access and communication with each parser. Lower times are faster. Each response matched the expected bytes.</p>
+  <p>Each timing includes reading one course package, parsing it and returning the complete JSON response. Every response matched the expected bytes.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
     <table>
-      <caption>378 small packages · 5 measured passes · Linux · x86_64 · AMD EPYC 9V45 96-Core Processor</caption>
-      <thead><tr><th scope="col">Runtime</th><th scope="col">First ZIP</th><th scope="col">Directory</th><th scope="col">Warm ZIP</th><th scope="col">Warm ZIP p95</th></tr></thead>
+      <caption>Time to return full JSON for one package
+        <small>Milliseconds (ms) · Lower is faster · Shorter green bars mean faster warm ZIP times.</small>
+      </caption>
+      <thead><tr>
+        <th scope="col">Runtime</th>
+        <th scope="col">First ZIP<small>Median with startup</small></th>
+        <th scope="col">Unzipped folder<small>Median after warm-up</small></th>
+        <th scope="col">Warm ZIP<small>Median</small></th>
+        <th scope="col">Warm ZIP<small>95th percentile (p95)</small></th>
+      </tr></thead>
       <tbody><tr>
     <th scope="row">Java<small>openjdk 17.0.21.1 2026-11-17</small></th>
-    <td>522.15</td>
-    <td>0.797</td>
-    <td><span class="latency" style="--width:100.00%">0.712</span></td>
-    <td>2.406</td>
+    <td>522.15 ms</td>
+    <td>0.797 ms</td>
+    <td><span class="latency" style="--width:100.00%">0.712 ms</span></td>
+    <td>2.406 ms</td>
   </tr><tr>
     <th scope="row">Python<small>Python 3.14.4</small></th>
-    <td>44.05</td>
-    <td>0.646</td>
-    <td><span class="latency" style="--width:86.88%">0.618</span></td>
-    <td>0.922</td>
+    <td>44.05 ms</td>
+    <td>0.646 ms</td>
+    <td><span class="latency" style="--width:86.88%">0.618 ms</span></td>
+    <td>0.922 ms</td>
   </tr><tr>
     <th scope="row">TypeScript / Node<small>v24.22.3</small></th>
-    <td>71.85</td>
-    <td>0.370</td>
-    <td><span class="latency" style="--width:94.29%">0.671</span></td>
-    <td>1.647</td>
+    <td>71.85 ms</td>
+    <td>0.370 ms</td>
+    <td><span class="latency" style="--width:94.29%">0.671 ms</span></td>
+    <td>1.647 ms</td>
   </tr><tr>
     <th scope="row">TypeScript / Deno<small>deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)</small></th>
-    <td>57.36</td>
-    <td>0.431</td>
-    <td><span class="latency" style="--width:90.69%">0.645</span></td>
-    <td>1.409</td>
+    <td>57.36 ms</td>
+    <td>0.431 ms</td>
+    <td><span class="latency" style="--width:90.69%">0.645 ms</span></td>
+    <td>1.409 ms</td>
   </tr><tr>
     <th scope="row">TypeScript / Bun<small>1.4.5</small></th>
-    <td>50.65</td>
-    <td>0.290</td>
-    <td><span class="latency" style="--width:63.24%">0.450</span></td>
-    <td>1.268</td>
+    <td>50.65 ms</td>
+    <td>0.290 ms</td>
+    <td><span class="latency" style="--width:63.24%">0.450 ms</span></td>
+    <td>1.268 ms</td>
   </tr><tr>
     <th scope="row">Rust<small>rustc 1.100.1 (20ddd0171 2026-11-25)</small></th>
-    <td>1.47</td>
-    <td>0.076</td>
-    <td><span class="latency" style="--width:10.94%">0.078</span></td>
-    <td>0.202</td>
+    <td>1.47 ms</td>
+    <td>0.076 ms</td>
+    <td><span class="latency" style="--width:10.94%">0.078 ms</span></td>
+    <td>0.202 ms</td>
   </tr></tbody>
     </table>
   </div>
-  <p>First ZIP includes process startup for one SCORM 1.2 package. Directory and warm ZIP timings follow one warm-up pass over the full corpus. Values are medians except p95, the time within which 95% of requests finished.</p>
+  <p>The median is the middle time. For example, Java’s warm ZIP median was 0.712 ms.
+    Its p95 was 2.406 ms, meaning 95% of ZIP requests finished within that time.</p>
+  <p>First ZIP measures startup and the first response for one SCORM 1.2 ZIP.
+    Warm means the parser has already processed every package once. The other columns use 5 measured passes over 378 small packages.</p>
+  <p><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">December 16, 2026 benchmark run</a> · Linux · x86_64 · AMD EPYC 9V45 96-Core Processor</p>
   <p>This snapshot measures small synthetic packages, including invalid inputs. Large courses and browser performance can differ. Refresh updates the compatibility matrix only.</p>
   <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
 </section>

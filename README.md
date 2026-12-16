@@ -115,11 +115,20 @@ An older, malformed or unavailable response leaves the last verified report
 visible. To refresh the offline snapshot, save the published JSON to
 `guides/snapshot.json`, regenerate and review the linked run and revisions.
 
-The performance table uses the `parser-performance` artifact from the linked
-Java parity run. To update it, copy the verified `performance.json` into
-`docs/conformance/`, update the run link and date in `scripts/pages.mjs`,
-and regenerate the pages. Refreshing the compatibility matrix in a browser
-leaves this benchmark snapshot unchanged.
+The performance tables use the `parser-performance` artifact from successful
+Java parity workflows. Download the artifact and record the run using its
+GitHub ID and creation time in UTC, then regenerate the pages.
+
+```sh
+node scripts/record-performance.mjs /path/to/performance.json "$RUN_ID" "$CREATED_AT"
+npm run build:pages
+```
+
+The importer retains the latest raw measurements and appends warm ZIP
+medians to the history. Add verified tag-to-commit mappings to
+`guides/benchmark-releases.json` for tagged parser revisions. Percentages
+require matching workloads, hardware, runtimes and measurement settings.
+Refreshing compatibility in a browser leaves these snapshots unchanged.
 
 ### Run the examples
 

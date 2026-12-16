@@ -1,0 +1,140 @@
+[
+  {
+    "run": "49727816144",
+    "createdAt": "2026-12-16T05:36:27Z",
+    "host": [
+      "Linux",
+      "x86_64",
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "packages": 378,
+    "rounds": 5,
+    "forks": 1,
+    "warmups": 1,
+    "workload": "34ca5e8fd13229ce62383b533fbdc007588bff26f07ef01e78a7f715e6837aef",
+    "results": {
+      "Java": {
+        "runtime": "openjdk 17.0.21.1 2026-11-17",
+        "revision": "aa51b7ec1cdced4d3ba70cac547f8f4cd37e7c0e",
+        "ms": 0.71159
+      },
+      "Python": {
+        "runtime": "Python 3.14.4",
+        "revision": "bc1f44d41de86b18125198c6e661dd65a52db1de",
+        "ms": 0.61821
+      },
+      "TypeScript / Node": {
+        "runtime": "v24.22.3",
+        "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+        "ms": 0.67093
+      },
+      "TypeScript / Deno": {
+        "runtime": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+        "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+        "ms": 0.64531
+      },
+      "TypeScript / Bun": {
+        "runtime": "1.4.5",
+        "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+        "ms": 0.45001
+      },
+      "Rust": {
+        "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "revision": "04950d8e426140dcefbd3031bb69589dcca417db",
+        "ms": 0.07784
+      }
+    }
+  },
+  {
+    "run": "49842012099",
+    "createdAt": "2026-12-16T16:08:39Z",
+    "host": [
+      "Linux",
+      "x86_64",
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "packages": 381,
+    "rounds": 5,
+    "forks": 3,
+    "warmups": 15,
+    "workload": "83c800140167d55f444aab2ef1c965aef4c8b72d1925c710381534d85ebce3a0",
+    "results": {
+      "Java": {
+        "runtime": "openjdk 17.0.21.1 2026-11-17",
+        "revision": "ee4db6ee7858454aa5bce31de04dd3aaee9217e2",
+        "ms": 0.5959
+      },
+      "Python": {
+        "runtime": "Python 3.14.4",
+        "revision": "ec30e8c7c293d75854ea79e13602fa03ea83bdcc",
+        "ms": 0.97614
+      },
+      "TypeScript / Node": {
+        "runtime": "v24.22.3",
+        "revision": "607ff055b994fe7429270fe4da4676982a8a5728",
+        "ms": 0.93955
+      },
+      "TypeScript / Deno": {
+        "runtime": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+        "revision": "607ff055b994fe7429270fe4da4676982a8a5728",
+        "ms": 0.83742
+      },
+      "TypeScript / Bun": {
+        "runtime": "1.4.5",
+        "revision": "607ff055b994fe7429270fe4da4676982a8a5728",
+        "ms": 0.6073
+      },
+      "Rust": {
+        "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "revision": "eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96",
+        "ms": 0.1354
+      }
+    }
+  },
+  {
+    "run": "49848151173",
+    "createdAt": "2026-12-16T16:36:12Z",
+    "host": [
+      "Linux",
+      "x86_64",
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "packages": 381,
+    "rounds": 5,
+    "forks": 3,
+    "warmups": 15,
+    "workload": "220d6078c0e219553a6996b86209a5aab7cca8ad5e7639f05262786ae3165405",
+    "results": {
+      "Java": {
+        "runtime": "openjdk 17.0.21.1 2026-11-17",
+        "revision": "ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0",
+        "ms": 0.36777
+      },
+      "Python": {
+        "runtime": "Python 3.14.4",
+        "revision": "ec30e8c7c293d75854ea79e13602fa03ea83bdcc",
+        "ms": 0.74776
+      },
+      "TypeScript / Node": {
+        "runtime": "v24.22.3",
+        "revision": "2f64d133b7cdbb6f0c6e1000c34bb61601400e72",
+        "ms": 0.71906
+      },
+      "TypeScript / Deno": {
+        "runtime": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+        "revision": "2f64d133b7cdbb6f0c6e1000c34bb61601400e72",
+        "ms": 0.77758
+      },
+      "TypeScript / Bun": {
+        "runtime": "1.4.5",
+        "revision": "2f64d133b7cdbb6f0c6e1000c34bb61601400e72",
+        "ms": 0.53209
+      },
+      "Rust": {
+        "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "revision": "eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96",
+        "ms": 0.10838
+      }
+    }
+  }
+]

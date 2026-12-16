@@ -118,16 +118,27 @@ test('pages have valid local links, responsive navigation, search, copy and live
   await page.getByRole('link', { name: 'Conformance', exact: true }).click();
   await page.getByText(/Refresh unavailable/).waitFor();
   const data = JSON.parse(await readFile('docs/conformance/performance.json', 'utf8'));
-  const table = page.locator('#performance table');
+  const table = page.getByRole('region', { name: 'Runtime performance' }).locator('table');
   assert.match(await table.locator('caption').innerText(), /Time to return full JSON for one package/);
   const headers = await table.locator('thead').innerText();
   assert.match(headers, /Median with startup/);
   assert.match(headers, /95th percentile/);
   const cells = await table.locator('tbody td').allTextContents();
-  assert.deepEqual(cells, Object.values(data.results).flatMap(row => [
-    row.first.medianMs.toFixed(2), row.directory.medianMs.toFixed(3),
-    row.zip.medianMs.toFixed(3), row.zip.p95Ms.toFixed(3),
-  ].map(value => value + ' ms')));
+  assert.deepEqual(cells, Object.values(data.results).flatMap(row => {
+    const peaks = row.processes.map(p => p.peakRssKiB).filter(Number.isFinite);
+    return [row.first.medianMs.toFixed(2), row.directory.medianMs.toFixed(3),
+      row.zip.medianMs.toFixed(3), row.zip.p95Ms.toFixed(3)].map(value => value + ' ms')
+      .concat(peaks.length ? (Math.max(...peaks) / 1024).toFixed(1) + ' MiB' : '—');
+  }));
+  assert.deepEqual(await page.locator('#assets tbody td').allTextContents(),
+    Object.values(data.results).flatMap(row => data.assetMiB.map(size =>
+      row[size + 'MiB'].medianMs.toFixed(3) + ' ms')));
+  const runs = JSON.parse(await readFile('guides/benchmark-history.json', 'utf8'));
+  assert.equal(await page.locator('#history tbody tr').count(), runs.length);
+  for (const [name, result] of Object.entries(data.results)) {
+    assert.equal(runs.at(-1).results[name].revision, result.revision);
+    assert.equal(runs.at(-1).results[name].ms, result.zip.medianMs);
+  }
   assert.equal(await page.locator('#report time').getAttribute('datetime'), snapshot.generatedAt);
   const next = structuredClone(snapshot);
   next.generatedAt = '2027-01-01T00:00:00Z';
@@ -157,11 +168,12 @@ test('the performance table covers each timed runtime and both package forms', a
   ]);
   for (const [name, row] of Object.entries(data.results)) {
     assert.ok(page.includes(name + '<small>'));
-    assert.equal(row.first.n, data.rounds);
+    assert.equal(row.first.n, data.forks);
+    for (const size of data.assetMiB) assert.equal(row[size + 'MiB'].n, data.rounds * data.forks);
     assert.match(row.revision, /^[a-f0-9]{40}$/);
     for (const kind of ['directory', 'zip']) {
       const stats = row[kind];
-      assert.equal(stats.n, data.rounds * data.packages);
+      assert.equal(stats.n, data.rounds * data.packages * data.forks);
       assert.ok(stats.medianMs > 0 && stats.p95Ms >= stats.medianMs);
       assert.ok(page.includes(stats.medianMs.toFixed(3)));
     }

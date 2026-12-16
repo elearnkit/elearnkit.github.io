@@ -26,6 +26,18 @@ function check(text) {
   assert.ok(text.includes(launch), 'Expected launch path in ' + text);
 }
 
+function rust() {
+  const cwd = join(work, 'inspect-course');
+  run(work, 'cargo', 'new', '--bin', '--vcs', 'none', 'inspect-course');
+  const local = process.env.RUST_PARSER;
+  if (local) run(cwd, 'cargo', 'add', '--path', resolve(local));
+  else run(cwd, 'cargo', 'add', code('rust', 'sh')[1].split('cargo add ')[1].trim());
+  cpSync(sample, join(cwd, 'course.zip'));
+  writeFileSync(join(cwd, 'src/main.rs'), code('rust', 'rust')[0]);
+  check(run(cwd, 'cargo', 'run', '--quiet'));
+  console.log('Rust example passed');
+}
+
 function java() {
   const cwd = join(work, 'java');
   const wrapper = resolve(process.env.JAVA_WRAPPER ?? '../elearning-module-parser/mvnw');
@@ -113,7 +125,7 @@ async function typescript() {
 }
 
 try {
-  const tests = { java, python, typescript };
+  const tests = { java, python, typescript, rust };
   const selected = process.argv[2];
   if (selected) await tests[selected]();
   else for (const task of Object.values(tests)) await task();

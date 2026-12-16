@@ -1,13 +1,13 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@elearnkit/elearning-parser@0.4.0": "0.4.0",
+    "jsr:@elearnkit/elearning-parser@0.4.1": "0.4.1",
     "npm:@zip.js/zip.js@^2.27.0": "2.27.0",
     "npm:saxes@6": "6.0.0"
   },
   "jsr": {
-    "@elearnkit/elearning-parser@0.4.0": {
-      "integrity": "361b50bb15ef6f891bdb3233ac9d172bc08210c0d67a3dc01f8bac807719c4e6",
+    "@elearnkit/elearning-parser@0.4.1": {
+      "integrity": "0976a3bdb7ed3fc28f6dac66872aa74d9b1fb7db125c7fcf60823c3a5690dea2",
       "dependencies": [
         "npm:@zip.js/zip.js",
         "npm:saxes"

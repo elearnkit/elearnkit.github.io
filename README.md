@@ -53,7 +53,7 @@ requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
-To compare every fixture from the shared 0.6.0-draft.1 specification with the
+To compare every fixture from the shared 0.6.0-draft.5 specification with the
 browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh
@@ -88,13 +88,21 @@ An older, malformed or unavailable response leaves the last verified report
 visible. To refresh the offline snapshot, save the published JSON to
 `guides/snapshot.json`, regenerate and review the linked run and revisions.
 
+The performance table uses the `parser-performance` artifact from the linked
+Java parity run. To update it, copy the verified `performance.json` into
+`docs/conformance/`, update the run link and date in `scripts/pages.mjs`,
+and regenerate the pages. Refreshing the compatibility matrix in a browser
+leaves this benchmark snapshot unchanged.
+
 ### Run the examples
 
 The guide test extracts code blocks from Markdown. It compiles a temporary
 Maven project against the published Java artifact and runs the Python
 examples from the hash-pinned GitHub release wheel. TypeScript examples use npm and JSR packages.
 The TypeScript checkout supplies the workerd test harness. Refresh `guides/deno.lock`
-when changing the JSR import. Use Java 17+, Python 3.11+,
+when changing the JSR import. The Rust library example builds against the
+pinned crates.io release. Set `RUST_PARSER` to a checkout for local testing.
+Use stable Rust with Cargo, Java 17+, Python 3.11+,
 Node.js 24, Deno 2.9.8, Bun 1.4.5, Playwright Chromium and the repositories
 specified below. The worker runs locally through workerd.
 

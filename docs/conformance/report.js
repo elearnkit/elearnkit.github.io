@@ -1,6 +1,6 @@
 // Shared by the static snapshot builder and the browser refresh.
 const source = 'https://github.com/elearnkit/elearning-parser-';
-const repos = new Map([['Java', 'java'], ['TypeScript', 'typescript'], ['Python', 'python']]);
+const repos = new Map([['Java', 'java'], ['TypeScript', 'typescript'], ['Python', 'python'], ['Rust', 'rust']]);
 const sha = /^[a-f0-9]{40}$/;
 const label = /^[A-Za-z0-9][A-Za-z0-9 ._#+()-]{0,63}$/;
 

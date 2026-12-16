@@ -23,6 +23,7 @@ button, input { font: inherit }
 button { cursor: pointer; font-weight: 600; border-radius: .5rem }
 button:disabled { opacity: .65 }
 .cards, .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .cards a, .summary > div, .editions > div, .example {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--line);
@@ -108,4 +109,16 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
   #report caption { max-width: calc(88vw - 2px); font-size: 1rem }
   #report th:first-child { position: sticky; left: 0; background: var(--mint) }
   #report th, #report td { padding: .65rem; font-size: .91rem }
+}
+#performance small { display: block; font-weight: 400; max-width: 18rem; overflow-wrap: anywhere }
+#performance td, #performance thead th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#performance .latency {
+  display: block;
+  min-width: 7rem;
+  padding: .25rem .5rem;
+  background: linear-gradient(90deg, #bde9d3 var(--width), transparent var(--width));
 }

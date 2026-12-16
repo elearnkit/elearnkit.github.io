@@ -8,6 +8,10 @@ import { renderReport } from '../docs/conformance/report.js';
 const specRepo = 'https://github.com/elearnkit/elearning-parser-spec';
 const specRoot = process.env.PARSER_SPEC ?? '../elearning-parser-spec';
 const drafts = [
+  { version: '0.6.0-draft.5', revision: '8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a', protocol: 4 },
+  { version: '0.6.0-draft.4', revision: 'c459a11bf029ad7354224f2506388010ebf59320', protocol: 4 },
+  { version: '0.6.0-draft.3', revision: '696c350518f2932f60f1c6337e11872cdbd870b2', protocol: 4 },
+  { version: '0.6.0-draft.2', revision: '1900f5ac8ccf30513fb7605016f533f01ea55d19', protocol: 4 },
   { version: '0.6.0-draft.1', revision: 'd986710f31adb811cba50cc4dbd5ad81e8c6c855', protocol: 4 },
   { version: '0.5.0-draft.1', revision: '7ddb4fb8eab52445d2de7acf3bec778c1bba3068', protocol: 4 },
   { version: '0.4.0-draft.1', revision: '977970b2eac8c4db1216a51f4c2532d5498d7da5', protocol: 3 },
@@ -78,8 +82,9 @@ async function page(path, label, title, description, content, script) {
 
 const guides = [
   ['java', 'Java', 'Maven Central · 1.2.3', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
-  ['typescript', 'TypeScript', 'TypeScript 0.4.0', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
-  ['python', 'Python', 'Python 0.1.0', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.4.1', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
+  ['rust', 'Rust', 'Rust 0.1.0', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
+  ['python', 'Python', 'Python 0.1.1', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
 ];
 
 function article(markdown, draft, extra = '') {
@@ -204,6 +209,37 @@ await page('spec', 'Shared behavior', 'Parser specification',
   <p>Each original package has one expected JSON result. The runner presents the same files as a directory and a ZIP. Both results must match the expectation.</p>
   <p><a href="../conformance/">See the compatibility matrix →</a></p>`);
 
+const performance = JSON.parse(await from('docs/conformance/performance.json'));
+const timings = Object.entries(performance.results);
+const longest = Math.max(...timings.map(([, row]) => row.zip.medianMs));
+const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+function timingRow([name, row]) {
+  const width = (100 * row.zip.medianMs / longest).toFixed(2);
+  const ms = value => value.toFixed(3);
+  return `<tr>
+    <th scope="row">${escapeText(name)}<small>${escapeText(row.runtime)}</small></th>
+    <td>${row.first.medianMs.toFixed(2)}</td>
+    <td>${ms(row.directory.medianMs)}</td>
+    <td><span class="latency" style="--width:${width}%">${ms(row.zip.medianMs)}</span></td>
+    <td>${ms(row.zip.p95Ms)}</td>
+  </tr>`;
+}
+const benchmark = `<section id="performance">
+  <h2>Performance baseline</h2>
+  <p>Measured on a single Linux runner in <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">the December 16, 2026 benchmark run</a>.</p>
+  <p>Milliseconds to return full JSON, including file access and communication with each parser. Lower times are faster. Each response matched the expected bytes.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
+    <table>
+      <caption>${performance.packages} small packages · ${performance.rounds} measured passes · ${escapeText(performance.host.join(' · '))}</caption>
+      <thead><tr><th scope="col">Runtime</th><th scope="col">First ZIP</th><th scope="col">Directory</th><th scope="col">Warm ZIP</th><th scope="col">Warm ZIP p95</th></tr></thead>
+      <tbody>${timings.map(timingRow).join('')}</tbody>
+    </table>
+  </div>
+  <p>First ZIP includes process startup for one SCORM 1.2 package. Directory and warm ZIP timings follow one warm-up pass over the full corpus. Values are medians except p95, the time within which 95% of requests finished.</p>
+  <p>This snapshot measures small synthetic packages, including invalid inputs. Large courses and browser performance can differ. Refresh updates the compatibility matrix only.</p>
+  <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
+</section>`;
+
 const snapshot = JSON.parse(await from('guides/snapshot.json'));
 await page('conformance', 'Compatibility matrix', 'Parser conformance',
   'Compare each implementation against the same specification revision. The matrix counts exact matches to shared expectations across directories and ZIPs.',
@@ -213,4 +249,5 @@ await page('conformance', 'Compatibility matrix', 'Parser conformance',
   <h2>Reading the results</h2>
   <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
   <p>Results apply to the linked source commits and the tested cases. Registry releases may differ. Passing the matrix does not certify standards compliance.</p>
-  <p><a href="../spec/">Read the specification →</a></p>`, 'conformance/load.js');
+  <p><a href="../spec/">Read the specification →</a></p>
+  ${benchmark}`, 'conformance/load.js');

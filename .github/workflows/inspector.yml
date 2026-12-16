@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-spec
-          ref: d986710f31adb811cba50cc4dbd5ad81e8c6c855 # 0.6.0-draft.1
+          ref: 8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a # 0.6.0-draft.5
           path: shared-spec
           fetch-depth: 0
           persist-credentials: false
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-typescript
-          ref: 1aea6e5aa0c14cc953d013538bb666a76c663df0 # v0.4.0 workerd harness
+          ref: ecfdec2dea85fe684c1e37cccfa38343cdb9d799 # v0.4.1 workerd harness
           path: ts-parser
           persist-credentials: false
       - run: npm run test:guides

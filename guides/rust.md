@@ -1,0 +1,90 @@
+## Install the CLI
+
+On macOS or Linux, use the [eLearnKit Homebrew tap](https://github.com/elearnkit/homebrew-tap)
+with `brew install elearnkit/tap/elearning-parser`. Homebrew builds the CLI from
+source. If you already have Rust stable, you can install with Cargo instead.
+
+Save [the sample ZIP](../reading-maps.zip) as `course.zip`. Skip the first line
+if you installed with Homebrew.
+
+```sh
+cargo install elearning-parser --version 0.1.0 --locked
+elearning-parser --summary course.zip
+elearning-parser course.zip
+```
+
+The summary includes the title and launch URL. The command without `--summary` writes the full
+manifest and validation report. A nonzero exit can indicate an invalid course.
+Check stdout for the structured result and stderr for file or usage errors.
+
+## Use the Rust library
+
+Create a Cargo binary project and add the crate.
+
+```sh
+cargo new inspect-course
+cd inspect-course
+cargo add elearning-parser@=0.1.0
+```
+
+Save the sample as `course.zip` in the project directory, replace `src/main.rs`
+with the following example and run `cargo run`.
+
+```rust
+use elearning_parser::parse_path;
+
+fn main() -> std::io::Result<()> {
+    let report = parse_path("course.zip")?;
+    println!("{}", report.summary_json());
+    println!("{}", report.full_json());
+    Ok(())
+}
+```
+
+Pass a directory to the same function, or call `parse_zip(&bytes)` with a ZIP in memory.
+Use the returned JSON strings directly to preserve decimal precision.
+
+## Select a ZIP in the browser
+
+Get the web archive from [the Rust release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0).
+Extract the `pkg` directory next to this HTML page and serve both over HTTP.
+After initialization the browser reads the file locally, before any upload.
+
+```html
+<input type="file" accept=".zip">
+<pre></pre>
+<script type="module">
+  import init, { parseZip } from './pkg/elearning_parser.js';
+  await init();
+  document.querySelector('input').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    document.querySelector('pre').textContent = parseZip(bytes, false);
+  };
+</script>
+```
+
+Pass `true` for the summary. Move parsing to a Web Worker for large inputs.
+
+## Call the C ABI
+
+The [Linux x86-64 release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0)
+includes a header, static library and shared library. Keep the ZIP buffer readable
+during the call. Protocol 4 returns full JSON and protocol 3 returns the summary.
+
+```c
+#include <stdio.h>
+#include "elearning_parser.h"
+
+void inspect(const uint8_t *bytes, size_t length) {
+    char *json = elk_parse_zip(bytes, length, 4);
+    if (json != NULL) {
+        puts(json);
+        elk_free(json);
+    }
+}
+```
+
+See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.0/tests/consumer.c)
+and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.0/README.md#limits-and-checks).

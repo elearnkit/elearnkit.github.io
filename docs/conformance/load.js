@@ -1,3 +1,4 @@
+import bundled from './bundled.js';
 import { renderReport } from './report.js';
 import { benchmarkUrl, renderBenchmark } from './benchmark.js';
 
@@ -5,7 +6,6 @@ const report = document.getElementById('report');
 const status = document.getElementById('status');
 const refresh = document.getElementById('refresh');
 const benchmarkStatus = document.getElementById('benchmark-status');
-const bundled = JSON.parse(document.getElementById('benchmark-seed').textContent);
 
 async function read(url) {
   const response = await fetch(url, {

@@ -98,3 +98,11 @@ void inspect(const uint8_t *bytes, size_t length) {
 
 See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/tests/consumer.c)
 and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/README.md#limits-and-checks).
+
+## Preview custom storage
+
+The [development version](https://github.com/elearnkit/elearning-parser-rust/blob/7d64783c46d350e412b0a7e779cd49d378a83895/README.md#caller-provided-storage)
+adds a storage API beyond version 0.1.1 used in this guide. `parse_access` borrows a provider that implements the `FileAccess` trait.
+Use `CachedFileAccess` for repeated reads of the same package and clear the cache
+when the package changes. `ParserRegistry` lets you register your own detectors
+and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft).

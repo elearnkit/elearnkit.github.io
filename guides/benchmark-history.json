@@ -136,5 +136,51 @@
         "ms": 0.10838
       }
     }
+  },
+  {
+    "run": "49892633612",
+    "createdAt": "2026-12-16T20:06:04Z",
+    "host": [
+      "Linux",
+      "x86_64",
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "packages": 381,
+    "rounds": 5,
+    "forks": 3,
+    "warmups": 15,
+    "workload": "220d6078c0e219553a6996b86209a5aab7cca8ad5e7639f05262786ae3165405",
+    "results": {
+      "Java": {
+        "runtime": "openjdk 17.0.21.1 2026-11-17",
+        "revision": "ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0",
+        "ms": 0.34991
+      },
+      "Python": {
+        "runtime": "Python 3.14.4",
+        "revision": "f4979704727d409c10f11664308953208d36bdcb",
+        "ms": 0.6543
+      },
+      "TypeScript / Node": {
+        "runtime": "v24.22.3",
+        "revision": "f01a54164072adbb2c4602e449c58330e2b4779e",
+        "ms": 0.68751
+      },
+      "TypeScript / Deno": {
+        "runtime": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+        "revision": "f01a54164072adbb2c4602e449c58330e2b4779e",
+        "ms": 0.73168
+      },
+      "TypeScript / Bun": {
+        "runtime": "1.4.5",
+        "revision": "f01a54164072adbb2c4602e449c58330e2b4779e",
+        "ms": 0.49117
+      },
+      "Rust": {
+        "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "revision": "7d64783c46d350e412b0a7e779cd49d378a83895",
+        "ms": 0.0838
+      }
+    }
   }
 ]

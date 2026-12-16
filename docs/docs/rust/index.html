@@ -40,6 +40,7 @@
         <a class="level-2" href="#use-the-rust-library">Use the Rust library</a>
         <a class="level-2" href="#select-a-zip-in-the-browser">Select a ZIP in the browser</a>
         <a class="level-2" href="#call-the-c-abi">Call the C ABI</a>
+        <a class="level-2" href="#preview-custom-storage">Preview custom storage</a>
       </nav>
     </aside>
     <article><h2 id="install-the-cli">Install the CLI</h2>
@@ -119,6 +120,12 @@ during the call. Protocol 4 returns full JSON and protocol 3 returns the summary
 </code></pre>
 </div><p>See the <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/tests/consumer.c">complete C example</a>
 and <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.1.1/README.md#limits-and-checks">input limits</a>.</p>
+<h2 id="preview-custom-storage">Preview custom storage</h2>
+<p>The <a href="https://github.com/elearnkit/elearning-parser-rust/blob/7d64783c46d350e412b0a7e779cd49d378a83895/README.md#caller-provided-storage">development version</a>
+adds a storage API beyond version 0.1.1 used in this guide. <code>parse_access</code> borrows a provider that implements the <code>FileAccess</code> trait.
+Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
+when the package changes. <code>ParserRegistry</code> lets you register your own detectors
+and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>
 
 
     </article>

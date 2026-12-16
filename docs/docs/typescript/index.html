@@ -44,6 +44,7 @@
         <a class="level-2" href="#cloudflare-workers">Cloudflare Workers</a>
         <a class="level-2" href="#choose-an-api">Choose an API</a>
         <a class="level-2" href="#check-the-result">Check the result</a>
+        <a class="level-2" href="#preview-custom-storage">Preview custom storage</a>
       </nav>
     </aside>
     <article><h2 id="install-the-parser">Install the parser</h2>
@@ -185,6 +186,12 @@ If metadata is available, check <code>errors</code> before accepting the package
 <p>Narrow by <code>moduleType</code> to read typed <code>details</code>. For example, SCORM 1.2 provides
 <code>masteryScores</code> and SCORM 2004 provides <code>sequencingLevel</code>. See the
 <a href="https://github.com/elearnkit/elearning-parser-typescript/blob/v0.4.2/src/types.ts">full type definitions</a>.</p>
+<h2 id="preview-custom-storage">Preview custom storage</h2>
+<p>The <a href="https://github.com/elearnkit/elearning-parser-typescript/blob/f01a54164072adbb2c4602e449c58330e2b4779e/README.md#remote-storage">development version</a>
+adds a storage API beyond version 0.4.2 used in this guide. <code>parseRemoteJson</code> accepts a <code>FileAccess</code> provider with asynchronous reads. The existing <code>PackageStorage</code> adapter still works.
+Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
+when the package changes. <code>ParserRegistry</code> lets you register your own detectors
+and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>
 
 
     </article>

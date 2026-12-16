@@ -1,5 +1,5 @@
 import { renderJson } from './json-view.js?v=2';
-import { diagnostics } from './diagnostics.js';
+import { diagnostics, inspectionFailure } from './diagnostics.js?v=2';
 import { enabled, host, website } from '../metrics.js';
 
 const byId = id => document.getElementById(id);
@@ -16,16 +16,17 @@ const picker = byId('picker');
 const report = byId('report');
 const status = byId('status');
 const samples = document.querySelectorAll('[data-sample]');
+const feedback = byId('feedback');
+const issue = byId('report-issue');
 let source;
-let countFile = false;
+let userFile = false;
+let inspecting = false;
+let exportJson = '';
+let available = false;
 
 // Never load the tracker or replay scripts in a document that can read files.
-function countInspection(result) {
-  if (!countFile) return;
-  countFile = false;
-  if (!enabled()) return;
-  const format = Object.hasOwn(formats, result?.moduleType) ? result.moduleType : 'UNKNOWN';
-  const outcome = result && !result.error ? 'success' : 'failure';
+function count(name, data) {
+  if (!userFile || !enabled()) return;
   void fetch(host + '/api/send', {
     method: 'POST',
     credentials: 'omit',
@@ -36,14 +37,36 @@ function countInspection(result) {
       type: 'event',
       payload: {
         website, hostname: 'elearnkit.dev', url: '/inspector/',
-        name: 'inspection', data: { format, outcome },
+        name, data,
       },
     }),
   }).catch(() => {});
 }
 
-let exportJson = '';
-let available = false;
+function offerFeedback(result) {
+  inspecting = false;
+  const type = result?.moduleType;
+  const format = typeof type === 'string' && Object.hasOwn(formats, type) ? type : 'UNKNOWN';
+  const summary = !result || result.error ? inspectionFailure(result) : { format, outcome: 'success' };
+  const version = byId('parser-release').pathname.split('/').pop();
+  const url = new URL(issue.href);
+  url.searchParams.set('body', [
+    'Inspector · TypeScript parser ' + version,
+    'Format: ' + (formats[summary.format] ?? 'Unknown'),
+    '',
+    '## Expected behavior',
+    '',
+    '## Actual behavior',
+    '',
+    '## Steps to reproduce',
+    '<!-- Public issue. Use a minimal example without proprietary or personal data. -->',
+  ].join('\n'));
+  issue.href = url.href;
+  feedback.hidden = false;
+  count('inspection', summary);
+}
+
+issue.addEventListener('click', () => count('report-issue-click'));
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -130,6 +153,7 @@ function setAvailable(value) {
 
 function inspect(file, sample) {
   if (!available || picker.hidden) return;
+  feedback.hidden = true;
   if (!sample && !file?.name.toLowerCase().endsWith('.zip')) {
     status.textContent = 'Choose one course file ending in .zip.';
     return;
@@ -137,7 +161,8 @@ function inspect(file, sample) {
   setAvailable(false);
   source = file?.name ?? formats[sample] + ' sample';
   status.textContent = 'Reading ' + source + ' locally…';
-  countFile = Boolean(file);
+  userFile = Boolean(file);
+  inspecting = true;
   worker.postMessage({ file, sample });
 }
 
@@ -145,16 +170,16 @@ const worker = new Worker('./vendor/parser.js?v=0.4.2');
 worker.onmessage = ({ data }) => {
   if (data.ready) setAvailable(true);
   else if (data.failed) {
-    countInspection();
+    offerFeedback();
     status.textContent = 'Could not inspect this package. Choose another ZIP.';
     setAvailable(true);
   } else {
     showReport(data);
-    countInspection(data.result);
+    offerFeedback(data.result);
   }
 };
 worker.onerror = () => {
-  countInspection();
+  if (inspecting) offerFeedback();
   setAvailable(false);
   status.textContent = 'The parser could not start. Reload this page to try again.';
 };
@@ -189,6 +214,8 @@ byId('compact').addEventListener('change', updateJsonView);
 
 byId('reset').addEventListener('click', () => {
   report.hidden = true;
+  feedback.hidden = true;
+  userFile = false;
   for (const id of ['source', 'title', 'description', 'fields', 'outline', 'issues', 'summary', 'pretty', 'raw']) byId(id).replaceChildren();
   for (const panel of report.querySelectorAll('details')) panel.open = false;
   byId('compact').checked = false;

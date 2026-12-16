@@ -234,10 +234,10 @@ const longest = Math.max(...timings.map(([, row]) => row.zip.medianMs));
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 function timingRow([name, row]) {
   const width = (100 * row.zip.medianMs / longest).toFixed(2);
-  const ms = value => value.toFixed(3);
+  const ms = (value, digits = 3) => value.toFixed(digits) + ' ms';
   return `<tr>
     <th scope="row">${escapeText(name)}<small>${escapeText(row.runtime)}</small></th>
-    <td>${row.first.medianMs.toFixed(2)}</td>
+    <td>${ms(row.first.medianMs, 2)}</td>
     <td>${ms(row.directory.medianMs)}</td>
     <td><span class="latency" style="--width:${width}%">${ms(row.zip.medianMs)}</span></td>
     <td>${ms(row.zip.p95Ms)}</td>
@@ -245,16 +245,27 @@ function timingRow([name, row]) {
 }
 const benchmark = `<section id="performance">
   <h2>Performance baseline</h2>
-  <p>Measured on a single Linux runner in <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">the December 16, 2026 benchmark run</a>.</p>
-  <p>Milliseconds to return full JSON, including file access and communication with each parser. Lower times are faster. Each response matched the expected bytes.</p>
+  <p>Each timing includes reading one course package, parsing it and returning the complete JSON response. Every response matched the expected bytes.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
     <table>
-      <caption>${performance.packages} small packages · ${performance.rounds} measured passes · ${escapeText(performance.host.join(' · '))}</caption>
-      <thead><tr><th scope="col">Runtime</th><th scope="col">First ZIP</th><th scope="col">Directory</th><th scope="col">Warm ZIP</th><th scope="col">Warm ZIP p95</th></tr></thead>
+      <caption>Time to return full JSON for one package
+        <small>Milliseconds (ms) · Lower is faster · Shorter green bars mean faster warm ZIP times.</small>
+      </caption>
+      <thead><tr>
+        <th scope="col">Runtime</th>
+        <th scope="col">First ZIP<small>Median with startup</small></th>
+        <th scope="col">Unzipped folder<small>Median after warm-up</small></th>
+        <th scope="col">Warm ZIP<small>Median</small></th>
+        <th scope="col">Warm ZIP<small>95th percentile (p95)</small></th>
+      </tr></thead>
       <tbody>${timings.map(timingRow).join('')}</tbody>
     </table>
   </div>
-  <p>First ZIP includes process startup for one SCORM 1.2 package. Directory and warm ZIP timings follow one warm-up pass over the full corpus. Values are medians except p95, the time within which 95% of requests finished.</p>
+  <p>The median is the middle time. For example, Java’s warm ZIP median was ${performance.results.Java.zip.medianMs.toFixed(3)} ms.
+    Its p95 was ${performance.results.Java.zip.p95Ms.toFixed(3)} ms, meaning 95% of ZIP requests finished within that time.</p>
+  <p>First ZIP measures startup and the first response for one SCORM 1.2 ZIP.
+    Warm means the parser has already processed every package once. The other columns use ${performance.rounds} measured passes over ${performance.packages} small packages.</p>
+  <p><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">December 16, 2026 benchmark run</a> · ${escapeText(performance.host.join(' · '))}</p>
   <p>This snapshot measures small synthetic packages, including invalid inputs. Large courses and browser performance can differ. Refresh updates the compatibility matrix only.</p>
   <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
 </section>`;

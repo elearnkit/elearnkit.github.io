@@ -141,6 +141,15 @@ test('pages have valid local links, responsive navigation, search, copy and live
 test('the performance table covers each timed runtime and both package forms', async () => {
   const data = JSON.parse(await readFile('docs/conformance/performance.json', 'utf8'));
   const page = await readFile('docs/conformance/index.html', 'utf8');
+  const table = page.split('<section id="performance">')[1].split('</table>')[0];
+  assert.match(table, /<caption>Time to return full JSON for one package/);
+  assert.match(table, /Median with startup/);
+  assert.match(table, /95th percentile/);
+  const cells = [...table.matchAll(/<td>(.*?)<\/td>/g)].map(match => match[1].replace(/<[^>]+>/g, ''));
+  assert.deepEqual(cells, Object.values(data.results).flatMap(row => [
+    row.first.medianMs.toFixed(2), row.directory.medianMs.toFixed(3),
+    row.zip.medianMs.toFixed(3), row.zip.p95Ms.toFixed(3),
+  ].map(value => value + ' ms')));
   assert.deepEqual(Object.keys(data.results).sort(), [
     'Java', 'Python', 'Rust', 'TypeScript / Bun', 'TypeScript / Deno', 'TypeScript / Node',
   ]);

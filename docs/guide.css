@@ -117,6 +117,8 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
   #report th, #report td { padding: .65rem; font-size: .91rem }
 }
 #performance small { display: block; font-weight: 400; max-width: 18rem; overflow-wrap: anywhere }
+#performance caption small { max-width: none }
+#performance thead small, #performance caption small { margin-top: .2rem; color: #405d56 }
 #performance td, #performance thead th:not(:first-child) {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -125,6 +127,13 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
 #performance .latency {
   display: block;
   min-width: 7rem;
-  padding: .25rem .5rem;
+  color: #103d37;
   background: linear-gradient(90deg, #bde9d3 var(--width), transparent var(--width));
+}
+#performance th:first-child { min-width: 10rem }
+@media (max-width: 960px) {
+  #performance th, #performance td { padding: .65rem .5rem; font-size: .91rem }
+  #performance caption { max-width: calc(88vw - 2px); font-size: 1rem }
+  #performance th:first-child { position: sticky; left: 0; background: var(--mint); min-width: 8rem }
+  #performance .latency { min-width: 5rem }
 }

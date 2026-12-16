@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import hljs from 'highlight.js';
+import bash from 'highlight.js/lib/languages/bash';
 import { marked, Renderer } from 'marked';
 import { TextReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js';
 import { renderReport } from '../docs/conformance/report.js';
@@ -87,6 +89,16 @@ const guides = [
   ['python', 'Python', 'Python 0.1.1', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
 ];
 
+// Shell grammars recognize built-ins but leave external programs such as cargo plain.
+hljs.registerLanguage('sh', api => {
+  const shell = bash(api);
+  shell.contains.unshift(
+    { scope: 'built_in', match: /^(?:\.\/)?[\w.-]+(?=\s|$)/m },
+    { scope: 'attr', match: /(?<=\s)--?[a-zA-Z][\w.-]*/ },
+  );
+  return shell;
+});
+
 function article(markdown, draft, extra = '') {
   const links = [];
   const renderer = new Renderer();
@@ -97,6 +109,11 @@ function article(markdown, draft, extra = '') {
     return `<h${depth} id="${id}">${name}</h${depth}>\n`;
   };
   renderer.code = function (token) {
+    const language = token.lang?.trim().split(/\s+/)[0];
+    if (language && hljs.getLanguage(language)) {
+      const { value } = hljs.highlight(token.text, { language });
+      token = { ...token, text: value, escaped: true };
+    }
     return '<div class="code">' + Renderer.prototype.code.call(this, token) + '</div>';
   };
   renderer.table = function (token) {

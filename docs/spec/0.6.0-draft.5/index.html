@@ -350,9 +350,9 @@ preserve query strings and fragments.</p>
 <h4 id="elearnkit-text-extensions">eLearnKit text extensions</h4>
 <p>The following XML vocabulary is an eLearnKit convention specific to this
 contract. It makes no requirement of other Tin Can producers.</p>
-<div class="code"><pre><code class="language-xml">&lt;elk:extensions xmlns:elk=&quot;https://elearnkit.dev/ns/tincan&quot;&gt;
-  &lt;elk:extension key=&quot;https://example.org/level&quot;&gt;basic&lt;/elk:extension&gt;
-&lt;/elk:extensions&gt;
+<div class="code"><pre><code class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">elk:extensions</span> <span class="hljs-attr">xmlns:elk</span>=<span class="hljs-string">&quot;https://elearnkit.dev/ns/tincan&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">elk:extension</span> <span class="hljs-attr">key</span>=<span class="hljs-string">&quot;https://example.org/level&quot;</span>&gt;</span>basic<span class="hljs-tag">&lt;/<span class="hljs-name">elk:extension</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">elk:extensions</span>&gt;</span>
 </code></pre>
 </div><p>Read this container directly on the first activity. Populate <code>extensions</code>
 with the IRI in each <code>key</code> attribute and the element&#39;s decoded text. Trim
@@ -436,14 +436,14 @@ fatal or recoverable depending on whether a usable launch remains. Compare the
 <p>Protocol 3 pairs each validation code with a severity and source filename.
 For example, <a href="https://github.com/elearnkit/elearning-parser-spec/blob/8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a/cases/aicc-renamed-no-title.json">a missing AICC title</a>
 in a package whose course file is named <code>compass.crs</code> yields</p>
-<div class="code"><pre><code class="language-json">{
-  &quot;error&quot;: &quot;PARSE&quot;,
-  &quot;errors&quot;: [&quot;AICC_MISSING_TITLE&quot;],
-  &quot;warnings&quot;: [],
-  &quot;diagnostics&quot;: [
-    {&quot;code&quot;: &quot;AICC_MISSING_TITLE&quot;, &quot;severity&quot;: &quot;ERROR&quot;, &quot;location&quot;: &quot;compass.crs&quot;}
-  ]
-}
+<div class="code"><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PARSE&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;AICC_MISSING_TITLE&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;warnings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;diagnostics&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AICC_MISSING_TITLE&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ERROR&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;location&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;compass.crs&quot;</span><span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
 </code></pre>
 </div><p>Locations in this draft identify the manifest at the package root. Use
 <code>imsmanifest.xml</code> for either SCORM edition, the selected CRS filename for AICC,

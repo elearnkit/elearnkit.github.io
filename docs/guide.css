@@ -70,6 +70,11 @@ code { font-size: .91em }
 article :not(pre) > code { background: #e7eee6; color: #154d3e; padding: .1rem .25rem; border-radius: .2rem }
 .code { position: relative; background: #103d37; color: #f3faf3; border-radius: .85rem; margin: 1.25rem 0; padding: 1rem }
 pre { overflow: auto; margin: 0; line-height: 1.6; tab-size: 2 }
+.code :is(.hljs-keyword, .hljs-literal, .hljs-meta, .hljs-selector-tag) { color: #ffbfa8 }
+.code :is(.hljs-title, .hljs-name, .hljs-built_in, .hljs-type) { color: #8de7ff }
+.code :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #c6ef9d }
+.code :is(.hljs-number, .hljs-symbol, .hljs-variable, .hljs-attr, .hljs-attribute) { color: #ffda85 }
+.code :is(.hljs-comment, .hljs-quote) { color: #afc8bf; font-style: italic }
 .code:has(.copy) pre { padding-top: 2rem }
 .copy { position: absolute; right: .8rem; top: .7rem; color: white; font-size: .82rem; border: 1px solid #78ab9e; background: transparent; padding: .25rem .75rem }
 .copy:hover { background: #16604f }

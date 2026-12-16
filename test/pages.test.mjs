@@ -57,6 +57,14 @@ test('pages have valid local links, responsive navigation, search, copy and live
 
   for (const file of files.filter(name => name.endsWith('index.html'))) {
     await page.goto(site + '/' + file.slice(0, -10));
+    for (const code of await page.locator('pre > code').all()) {
+      const info = await code.evaluate(block => ({
+        language: block.className,
+        colored: [...block.querySelectorAll('span')].some(span =>
+          span.textContent.trim() && getComputedStyle(span).color !== getComputedStyle(block).color),
+      }));
+      assert.ok(info.colored, file + ' has unhighlighted ' + info.language);
+    }
     const links = await page.locator('a').evaluateAll(nodes => nodes.map(node => node.href));
     for (const href of links) {
       const url = new URL(href);

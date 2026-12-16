@@ -47,28 +47,28 @@ with <code>brew install elearnkit/tap/elearning-parser</code>. Homebrew builds t
 source. If you already have Rust stable, you can install with Cargo instead.</p>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code>. Skip the first line
 if you installed with Homebrew.</p>
-<div class="code"><pre><code class="language-sh">cargo install elearning-parser --version 0.1.0 --locked
-elearning-parser --summary course.zip
-elearning-parser course.zip
+<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> install elearning-parser <span class="hljs-attr">--version</span> 0.1.0 <span class="hljs-attr">--locked</span>
+<span class="hljs-built_in">elearning-parser</span> <span class="hljs-attr">--summary</span> course.zip
+<span class="hljs-built_in">elearning-parser</span> course.zip
 </code></pre>
 </div><p>The summary includes the title and launch URL. The command without <code>--summary</code> writes the full
 manifest and validation report. A nonzero exit can indicate an invalid course.
 Check stdout for the structured result and stderr for file or usage errors.</p>
 <h2 id="use-the-rust-library">Use the Rust library</h2>
 <p>Create a Cargo binary project and add the crate.</p>
-<div class="code"><pre><code class="language-sh">cargo new inspect-course
-cd inspect-course
-cargo add elearning-parser@=0.1.0
+<div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> new inspect-course
+<span class="hljs-built_in">cd</span> inspect-course
+<span class="hljs-built_in">cargo</span> add elearning-parser@=0.1.0
 </code></pre>
 </div><p>Save the sample as <code>course.zip</code> in the project directory, replace <code>src/main.rs</code>
 with the following example and run <code>cargo run</code>.</p>
-<div class="code"><pre><code class="language-rust">use elearning_parser::parse_path;
+<div class="code"><pre><code class="language-rust"><span class="hljs-keyword">use</span> elearning_parser::parse_path;
 
-fn main() -&gt; std::io::Result&lt;()&gt; {
-    let report = parse_path(&quot;course.zip&quot;)?;
-    println!(&quot;{}&quot;, report.summary_json());
-    println!(&quot;{}&quot;, report.full_json());
-    Ok(())
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() <span class="hljs-punctuation">-&gt;</span> std::io::<span class="hljs-type">Result</span>&lt;()&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">report</span> = <span class="hljs-title function_ invoke__">parse_path</span>(<span class="hljs-string">&quot;course.zip&quot;</span>)?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{}&quot;</span>, report.<span class="hljs-title function_ invoke__">summary_json</span>());
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{}&quot;</span>, report.<span class="hljs-title function_ invoke__">full_json</span>());
+    <span class="hljs-title function_ invoke__">Ok</span>(())
 }
 </code></pre>
 </div><p>Pass a directory to the same function, or call <code>parse_zip(&amp;bytes)</code> with a ZIP in memory.
@@ -77,41 +77,41 @@ Use the returned JSON strings directly to preserve decimal precision.</p>
 <p>Get the web archive from <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0">the Rust release</a>.
 Extract the <code>pkg</code> directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.</p>
-<div class="code"><pre><code class="language-html">&lt;input type=&quot;file&quot; accept=&quot;.zip&quot; disabled&gt;
-&lt;pre&gt;&lt;/pre&gt;
-&lt;script type=&quot;module&quot;&gt;
-  import init, { parseZip } from &#39;./pkg/elearning_parser.js&#39;;
-  const input = document.querySelector(&#39;input&#39;);
-  const output = document.querySelector(&#39;pre&#39;);
-  let selection = 0;
-  await init();
-  input.onchange = async () =&gt; {
-    const current = ++selection;
-    const file = input.files[0];
-    output.textContent = &#39;&#39;;
-    if (!file) return;
-    try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      if (current === selection) output.textContent = parseZip(bytes, false);
-    } catch (error) {
-      if (current === selection) output.textContent = String(error);
+<div class="code"><pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;file&quot;</span> <span class="hljs-attr">accept</span>=<span class="hljs-string">&quot;.zip&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">pre</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> init, { parseZip } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./pkg/elearning_parser.js&#x27;</span>;
+  <span class="hljs-keyword">const</span> input = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;input&#x27;</span>);
+  <span class="hljs-keyword">const</span> output = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;pre&#x27;</span>);
+  <span class="hljs-keyword">let</span> selection = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">init</span>();
+  input.<span class="hljs-property">onchange</span> = <span class="hljs-title function_">async</span> () =&gt; {
+    <span class="hljs-keyword">const</span> current = ++selection;
+    <span class="hljs-keyword">const</span> file = input.<span class="hljs-property">files</span>[<span class="hljs-number">0</span>];
+    output.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+    <span class="hljs-keyword">if</span> (!file) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">const</span> bytes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Uint8Array</span>(<span class="hljs-keyword">await</span> file.<span class="hljs-title function_">arrayBuffer</span>());
+      <span class="hljs-keyword">if</span> (current === selection) output.<span class="hljs-property">textContent</span> = <span class="hljs-title function_">parseZip</span>(bytes, <span class="hljs-literal">false</span>);
+    } <span class="hljs-keyword">catch</span> (error) {
+      <span class="hljs-keyword">if</span> (current === selection) output.<span class="hljs-property">textContent</span> = <span class="hljs-title class_">String</span>(error);
     }
   };
-  input.disabled = false;
-&lt;/script&gt;
+  input.<span class="hljs-property">disabled</span> = <span class="hljs-literal">false</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre>
 </div><p>Pass <code>true</code> for the summary. Move parsing to a Web Worker for large inputs.</p>
 <h2 id="call-the-c-abi">Call the C ABI</h2>
 <p>The <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0">Linux x86-64 release</a>
 includes a header, static library and shared library. Keep the ZIP buffer readable
 during the call. Protocol 4 returns full JSON and protocol 3 returns the summary.</p>
-<div class="code"><pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &quot;elearning_parser.h&quot;
+<div class="code"><pre><code class="language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;elearning_parser.h&quot;</span></span>
 
-void inspect(const uint8_t *bytes, size_t length) {
-    char *json = elk_parse_zip(bytes, length, 4);
-    if (json != NULL) {
-        puts(json);
+<span class="hljs-type">void</span> <span class="hljs-title function_">inspect</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> *bytes, <span class="hljs-type">size_t</span> length)</span> {
+    <span class="hljs-type">char</span> *json = elk_parse_zip(bytes, length, <span class="hljs-number">4</span>);
+    <span class="hljs-keyword">if</span> (json != <span class="hljs-literal">NULL</span>) {
+        <span class="hljs-built_in">puts</span>(json);
         elk_free(json);
     }
 }

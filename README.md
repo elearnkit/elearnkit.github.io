@@ -6,11 +6,10 @@ Run `python3 -m http.server 8080 --directory docs` and open http://localhost:808
 ## Analytics
 
 Production pages use the public Umami host and website ID in `docs/metrics.js`.
-The homepage, guides, specifications and dashboard send events directly to
-Umami's JSON API. The proxy currently rejects two headers used by the standard
-tracker. The recorder loads after Umami accepts the pageview and provides a
-session, except on URLs with a query string. Umami controls replay sampling
-and input masking. The site records
+The homepage, guides, specifications and dashboard load Umami's standard
+tracker, excluding query strings and fragments from pageviews. The recorder
+loads after the tracker except on URLs with a query string. Umami controls
+replay sampling and input masking. The site records
 navigation destinations, outbound domains and code-copy languages. Local
 previews, Do Not Track and Global Privacy Control disable analytics.
 

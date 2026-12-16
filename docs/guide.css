@@ -1,13 +1,5 @@
-:root { --line: #c6d6cb; --paper: #fffef9; --mint: #ebf5ed; --accent: #086955 }
 main { padding-bottom: 4.5rem; overflow-wrap: anywhere }
 footer { border-top: 1px solid var(--line) }
-.skip {
-  position: absolute;
-  transform: translateY(-120%);
-  padding: .65rem;
-  background: var(--paper);
-}
-.skip:focus { transform: none }
 .lead { margin: clamp(2.4rem, 6vw, 4.5rem) 0 2.4rem }
 .lead p:last-child { font-size: 1.15rem; max-width: 64ch }
 h1 { font-size: clamp(2.65rem, 5.5vw, 4.9rem) }
@@ -16,7 +8,7 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -.04em }
 h3 { font-size: 1.35rem; letter-spacing: -.02em }
 p { max-width: 74ch }
 p + p { margin-top: 1rem }
-main a:not(.button, .cards a, aside a) { text-decoration: underline; text-decoration-color: #8db5a9; text-underline-offset: .18em }
+main a:not(.button, .cards a, aside a) { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .18em }
 main a:hover { text-decoration-color: currentColor }
 main strong { display: inline; font-size: inherit; letter-spacing: inherit }
 button, input { font: inherit }
@@ -30,21 +22,21 @@ button:disabled { opacity: .65 }
   border-radius: 1rem;
   background: var(--paper);
 }
-.cards a:hover { text-decoration: none; background: var(--mint); border-color: #168675 }
+.cards a:hover { text-decoration: none; background: var(--mint); border-color: var(--highlight) }
 .cards h2, .editions h2, .example h2 { margin: .95rem 0 .65rem }
 .cards h2 { display: flex; justify-content: space-between; gap: .5rem }
 .cards p { font-weight: 400 }
-.tag { display: inline-block; font-weight: 600; font-size: .86rem; background: #e7f2ea; color: var(--accent); border-radius: 2rem; padding: .2rem .7rem }
+.tag { display: inline-block; font-weight: 600; font-size: .86rem; background: light-dark(#e7f2ea, #23483f); color: var(--accent); border-radius: 2rem; padding: .2rem .7rem }
 .example, .editions > div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center }
 .example, .editions > div:first-child { background: var(--mint) }
 .example { margin: 2rem 0 .9rem }
-dl { padding: 1.5rem; margin: 0; background: #103d37; color: var(--paper); border-radius: .8rem }
+dl { padding: 1.5rem; margin: 0; background: var(--code); color: #fffef9; border-radius: .8rem }
 dt { color: #b9e8d5; font-size: .87rem }
 dd { margin: 0; font-weight: 600 }
 dd + dt { margin-top: .65rem }
 .editions { display: grid; gap: 1rem }
 .editions nav { display: grid; gap: .65rem }
-.credit, .provenance, .refresh { font-size: .91rem; color: #405d56 }
+.credit, .provenance, .refresh { font-size: .91rem; color: var(--muted) }
 .reading { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 5vw, 5rem) }
 aside { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); align-self: start; overflow: auto; font-size: .93rem; padding: .5rem }
 aside input {
@@ -53,7 +45,7 @@ aside input {
   background: var(--paper);
   margin: .35rem 0 .75rem;
   border-radius: .5rem;
-  border: 1px solid #83a499;
+  border: 1px solid var(--control);
   padding: .5rem;
 }
 aside a { display: block; padding: .32rem 0 }
@@ -67,8 +59,8 @@ article .credit { margin-top: 3rem; border-top: 1px solid var(--line); padding-t
 article li { margin-top: .55rem }
 article ul, article ol { padding-left: 1.6rem }
 code { font-size: .91em }
-article :not(pre) > code { background: #e7eee6; color: #154d3e; padding: .1rem .25rem; border-radius: .2rem }
-.code { position: relative; background: #103d37; color: #f3faf3; border-radius: .85rem; margin: 1.25rem 0; padding: 1rem }
+article :not(pre) > code { background: light-dark(#e7eee6, #20443c); color: light-dark(#154d3e, #bcf5dc); padding: .1rem .25rem; border-radius: .2rem }
+.code { position: relative; background: var(--code); color: #f3faf3; border-radius: .85rem; margin: 1.25rem 0; padding: 1rem }
 pre { overflow: auto; margin: 0; line-height: 1.6; tab-size: 2 }
 .code span { color: inherit }
 .code :is(.hljs-keyword, .hljs-literal, .hljs-meta, .hljs-selector-tag) { color: #ffbfa8 }
@@ -83,14 +75,14 @@ pre { overflow: auto; margin: 0; line-height: 1.6; tab-size: 2 }
 .scroll { overflow: auto; margin: 1.25rem 0; border-radius: .9rem; border: 1px solid var(--line); background: var(--paper) }
 table { border-collapse: collapse; width: 100%; text-align: left }
 th, td, caption { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top }
-thead th, caption { color: #103d37; background: var(--mint) }
+thead th, caption { color: var(--ink); background: var(--mint) }
 article table { font-size: .95rem; min-width: min-content }
 article td { min-width: 9rem; overflow-wrap: break-word }
 article td:last-child { min-width: 15rem }
 tbody:last-child tr:last-child > *, tfoot tr:last-child > * { border: none }
 .refresh, .provenance { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: center }
 .refresh { justify-content: space-between; margin-bottom: 1rem }
-.refresh button { padding: .5rem 1rem; color: #103d37; border: 1px solid #83a499; background: var(--paper) }
+.refresh button { padding: .5rem 1rem; color: var(--ink); border: 1px solid var(--control); background: var(--paper) }
 .refresh button:hover { background: var(--mint) }
 .summary > div { padding: 1.3rem }
 .summary b, .summary a { display: block; font-size: clamp(1.2rem, 2.5vw, 1.7rem); letter-spacing: -.04em; margin-top: .5rem }
@@ -98,8 +90,8 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
 #report td, #report th { white-space: nowrap }
 #report td, #report th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums }
 #report tfoot tr:first-child { background: var(--mint); font-weight: 600 }
-.match { color: #086955 }
-.miss, .miss span { color: #8d3016; background: #ffefe8; font-weight: 700 }
+.match { color: var(--accent) }
+.miss, .miss span { color: light-dark(#8d3016, #ffbfae); background: light-dark(#ffefe8, #47291f); font-weight: 700 }
 @media (max-width: 790px) {
   .lead p:last-child { font-size: 1.04rem }
   .cards, .summary, .example, .editions > div, .reading { grid-template-columns: minmax(0, 1fr) }
@@ -118,7 +110,7 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
 }
 #performance small { display: block; font-weight: 400; max-width: 18rem; overflow-wrap: anywhere }
 #performance caption small { max-width: none }
-#performance thead small, #performance caption small { margin-top: .2rem; color: #405d56 }
+#performance thead small, #performance caption small { margin-top: .2rem; color: var(--muted) }
 #performance td, #performance thead th:not(:first-child) {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -127,8 +119,8 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
 #performance .latency {
   display: block;
   min-width: 7rem;
-  color: #103d37;
-  background: linear-gradient(90deg, #bde9d3 var(--width), transparent var(--width));
+  color: var(--ink);
+  background: linear-gradient(90deg, light-dark(#bde9d3, #286453) var(--width), transparent var(--width));
 }
 #performance th:first-child { min-width: 10rem }
 @media (max-width: 960px) {
@@ -143,3 +135,5 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
 @media (max-width: 600px) {
   #performance #history th:first-child { min-width: 9rem; max-width: 9rem }
 }
+
+.code pre:focus-visible { outline-color: #fbd78e }

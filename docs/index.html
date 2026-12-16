@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>eLearnKit · Open-source tools for learning platforms</title>
   <meta name="description" content="Inspect eLearning packages in Java, TypeScript, Python or Rust and run SCORM courses in the browser with eLearnKit’s open-source libraries.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="analytics.js"></script>
   <link rel="icon" href="mark.svg">
 </head>
 <body>
+  <a href="#main" class="skip">Skip to content</a>
   <header>
     <a href="./" class="brand"><img src="./mark.svg" alt="" width="36" height="36">eLearnKit</a>
     <nav aria-label="Main">
@@ -18,9 +20,14 @@
       <a href="./spec/">Spec</a>
       <a href="./conformance/">Conformance</a>
       <a href="https://github.com/elearnkit">GitHub ↗</a>
+      <select id="theme" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light theme</option>
+        <option value="dark">Dark theme</option>
+      </select>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="intro">
       <div>
         <p class="label">Open-source developer tools</p>

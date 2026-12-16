@@ -118,6 +118,9 @@ test('pages have valid local links, responsive navigation, search, copy and live
     await page.getByRole('link', { name: label + ' →', exact: true }).first().click();
     const section = page.getByRole('heading', { name: heading, exact: true });
     await section.waitFor();
+    const article = page.locator('article');
+    assert.doesNotMatch(await article.innerText(), /0\.6\.0-draft\.6/);
+    assert.equal(await article.locator('a[href$="/README.md#run-the-checks"]').count(), 2);
     assert.equal(new URL(page.url()).hash, '#' + await section.getAttribute('id'));
     await page.getByRole('link', { name: 'All drafts' }).click();
   }

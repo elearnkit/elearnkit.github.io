@@ -72,7 +72,7 @@
         <a class="level-3" href="#registry-and-cache-requests">Registry and cache requests</a>
       </nav>
     </aside>
-    <article><p>Draft 0.6.0-draft.6 · © 2026 eLearnKit contributors · <a href="https://github.com/elearnkit/elearning-parser-spec/blob/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/LICENSE">CC BY 4.0</a></p>
+    <article><p>Draft 0.6.0-draft.7 · © 2026 eLearnKit contributors · <a href="https://github.com/elearnkit/elearning-parser-spec/blob/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/LICENSE">CC BY 4.0</a></p>
 <h2 id="scope">Scope</h2>
 <p>Every case requires two responses for both its directory and its ZIP.
 Protocol 3 checks the portable summary, including convenience values such as
@@ -545,7 +545,7 @@ An unreadable IMS manifest yields DETECTION because the version cannot be identi
 Never invent a validation code from an exception message.</p>
 <h2 id="feature-inventory">Feature inventory</h2>
 <p>Coverage here means that the contract includes an executable example. The counts
-describe the corpus in 0.6.0-draft.6. Results for any library belong in a separate
+describe the corpus in 0.6.0-draft.7. Results for any library belong in a separate
 compatibility report. Every linked case has a matching package under
 <a href="https://github.com/elearnkit/elearning-parser-spec/tree/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/fixtures">fixtures</a> and runs in directory and ZIP form.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -750,6 +750,7 @@ a course can be parsed. Use the existing canonical module type names.</p>
 bytes of their corresponding protocol 4 object. Fatal errors preserve the entire
 protocol 4 error response, including validation when present. A caller must be
 able to distinguish skipped validation from a successful validation result.</p>
+<p>From the <a href="https://github.com/elearnkit/elearning-parser-spec/tree/145598a621b1f3fcc4ccf386b421fc02fe7ec97f">pinned spec checkout</a>, <a href="https://github.com/elearnkit/elearning-parser-spec/blob/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/README.md#run-the-checks">install the runner dependencies</a> with Python 3.11 or later. Run the command from the repository root.</p>
 <p>Run <code>python3 runner/capabilities.py &lt;adapter&gt; [args...]</code>. Each UTF-8 JSON line
 maps package-relative names to decoded text. Return one LF-terminated array
 containing the detected type (or null), metadata JSON string and validation
@@ -801,6 +802,7 @@ stream on success and failure. The caller retains ownership of the provider.
 Return normal parser diagnostics for course errors and propagate provider I/O
 failures separately. Protocol 4 output remains byte identical for the same root.</p>
 <h3 id="recording-adapter">Recording adapter</h3>
+<p>From the <a href="https://github.com/elearnkit/elearning-parser-spec/tree/145598a621b1f3fcc4ccf386b421fc02fe7ec97f">pinned spec checkout</a>, <a href="https://github.com/elearnkit/elearning-parser-spec/blob/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/README.md#run-the-checks">install the runner dependencies</a> with Python 3.11 or later. Run the command from the repository root.</p>
 <p>Run <code>python3 runner/storage.py &lt;command&gt; [args...]</code> independently of the path
 runner. Each UTF-8 JSON line is an array containing the root, a dictionary of
 relative names to byte arrays, a nullable name whose open must fail with an

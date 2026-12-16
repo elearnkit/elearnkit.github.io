@@ -200,7 +200,16 @@ for (const draft of drafts) {
   const chapters = ['contract', 'diagnostics', 'coverage'];
   if (draft.profiles) chapters.push('capabilities', 'storage');
   const markdown = chapters.map(name => {
-    const text = source(draft, 'specification/' + name + '.md');
+    let text = source(draft, 'specification/' + name + '.md');
+    // The pinned draft 7 contract and inventory retained draft 6 labels.
+    if (version === '0.6.0-draft.7' && (name === 'contract' || name === 'coverage')) {
+      text = text.replace('0.6.0-draft.6', version);
+    }
+    if (name === 'capabilities' || name === 'storage') {
+      const setup = `From the [pinned spec checkout](${specRepo}/tree/${revision}), ` +
+        `[install the runner dependencies](${specRepo}/blob/${revision}/README.md#run-the-checks) with Python 3.11 or later. Run the command from the repository root.`;
+      text = text.replace(/^Run `python3 runner\//m, setup + '\n\n$&');
+    }
     if (name === 'contract') return text.replace(/^# .*\n/, '');
     return text.replace(/^(#{1,3}) /gm, '#$1 ');
   }).join('\n\n');

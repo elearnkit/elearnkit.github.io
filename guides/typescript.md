@@ -149,4 +149,4 @@ The [development version](https://github.com/elearnkit/elearning-parser-typescri
 adds a storage API beyond version 0.4.2 used in this guide. `parseRemoteJson` accepts a `FileAccess` provider with asynchronous reads. The existing `PackageStorage` adapter still works.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
-and parsers. See the [file access contract](../../spec/0.6.0-draft.7/#file-access-profile-draft).
+and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft).

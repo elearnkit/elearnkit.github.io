@@ -53,7 +53,7 @@ requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
-To compare every fixture from the shared 0.6.0-draft.5 specification with the
+To compare every fixture from the shared 0.6.0-draft.6 specification with the
 browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh

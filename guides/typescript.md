@@ -1,14 +1,14 @@
 ## Install the parser
 
 For Node.js 24, Bun, browser projects and Cloudflare Workers, install
-[0.4.1 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.4.1)
+[0.4.2 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.4.2)
 in your project directory.
 
 ```sh
-npm install @elearnkit/elearning-parser@0.4.1
+npm install @elearnkit/elearning-parser@0.4.2
 ```
 
-The [Deno example](#deno) imports [0.4.1 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.4.1)
+The [Deno example](#deno) imports [0.4.2 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.4.2)
 directly. It needs no npm install.
 
 Save [the sample ZIP](../reading-maps.zip) as `course.zip` alongside your example
@@ -82,7 +82,7 @@ If Deno reports a minimum dependency age, wait until the release meets that poli
 Deno reads the archive and the portable ZIP entry point accepts its bytes.
 
 ```ts
-import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.4.1/zip';
+import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.4.2/zip';
 
 const result = await parseZip(await Deno.readFile('./course.zip'));
 console.log(JSON.stringify(result));
@@ -141,4 +141,4 @@ If metadata is available, check `errors` before accepting the package. The
 
 Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
-[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.4.1/src/types.ts).
+[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.4.2/src/types.ts).

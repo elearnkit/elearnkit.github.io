@@ -114,7 +114,7 @@ function inspect(file, sample) {
   worker.postMessage({ file, sample });
 }
 
-const worker = new Worker('./vendor/parser.js?v=0.4.1');
+const worker = new Worker('./vendor/parser.js?v=0.4.2');
 worker.onmessage = ({ data }) => {
   if (data.ready) setAvailable(true);
   else if (data.failed) {

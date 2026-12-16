@@ -35,6 +35,11 @@ function header(base, current) {
       ${Object.entries(navigation).map(([path, label]) =>
         `<a href="${base}${path}/"${path === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
       <a href="https://github.com/elearnkit">GitHub ↗</a>
+      <select id="theme" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light theme</option>
+        <option value="dark">Dark theme</option>
+      </select>
     </nav>
   </header>`;
 }
@@ -59,6 +64,7 @@ async function page(path, label, title, description, content, script) {
   <title>${title} · eLearnKit</title>
   <meta name="description" content="${description}">
   <link rel="icon" href="${base}mark.svg">
+  <script src="${base}theme.js"></script>
   <link rel="stylesheet" href="${base}style.css">
   <link rel="stylesheet" href="${base}guide.css">
   <script type="module" src="${base}analytics.js"></script>

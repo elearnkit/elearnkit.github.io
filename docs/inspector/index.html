@@ -7,11 +7,13 @@
   <meta name="description" content="Inspect SCORM, AICC, cmi5 and Tin Can ZIPs before import. Read course metadata and check for manifest issues locally, with no upload.">
   <title>Course package inspector · eLearnKit</title>
   <link rel="icon" href="../mark.svg">
+  <script src="../theme.js"></script>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="inspector.css?v=0.4.2">
   <script type="module" src="inspector.js?v=0.4.2"></script>
 </head>
 <body>
+  <a href="#main" class="skip">Skip to content</a>
   <header>
     <a href="../" class="brand"><img src="../mark.svg" alt="" width="36" height="36">eLearnKit</a>
     <nav aria-label="Main">
@@ -20,9 +22,14 @@
       <a href="../spec/">Spec</a>
       <a href="../conformance/">Conformance</a>
       <a href="https://github.com/elearnkit">GitHub ↗</a>
+      <select id="theme" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light theme</option>
+        <option value="dark">Dark theme</option>
+      </select>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <div class="heading">
       <h1>Course package inspector<span>.</span></h1>
       <p>Check a course before import. Read its metadata, explore its structure and find the launch URL.</p>
@@ -88,13 +95,13 @@
       <details class="card">
         <summary>Summary JSON</summary>
         <p>The summary can include additional checks. The validation panel and export use the full result.</p>
-        <pre id="summary"></pre>
+        <pre tabindex="0" id="summary"></pre>
       </details>
       <details class="card" id="full-json">
         <summary>Full JSON</summary>
         <label><input type="checkbox" id="compact"> Show exact export (compact)</label>
-        <pre id="pretty"></pre>
-        <pre id="raw" hidden></pre>
+        <pre tabindex="0" id="pretty"></pre>
+        <pre tabindex="0" id="raw" hidden></pre>
       </details>
     </section>
     <aside class="card" id="feedback" hidden>

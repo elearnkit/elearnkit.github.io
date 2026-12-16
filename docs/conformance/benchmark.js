@@ -1,5 +1,7 @@
 export const benchmarkUrl = 'https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/performance.json';
 
+export const appleUrl = benchmarkUrl.replace('performance.json', 'performance-apple.json');
+
 const positive = n => Number.isFinite(n) && n > 0;
 const count = n => Number.isSafeInteger(n) && n > 0;
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -41,17 +43,20 @@ function validate(data, latest) {
   }
 }
 
-export function renderBenchmark(performance, bundled, live = false) {
-  const { releases, history: seed } = bundled;
+export function renderBenchmark(performance, bundled, live = false, apple = false) {
+  const { releases } = bundled;
+  const seed = apple ? [] : bundled.history;
+  const [system, arch] = apple ? ['Darwin', 'arm64'] : ['Linux', 'x86_64'];
   const incoming = live ? performance.history : seed;
   requireValid(Array.isArray(incoming) && incoming.length > 0 && (!live || incoming.length <= 90));
   for (const [index, item] of incoming.entries()) {
     validateSummary(item);
+    requireValid(item.host[0] === system && item.host[1] === arch);
     if (index) requireValid(BigInt(item.run) > BigInt(incoming[index - 1].run));
   }
   const latestRun = incoming.at(-1);
   validate(performance, latestRun);
-  for (const name of Object.keys(seed.at(-1).results)) requireValid(Object.hasOwn(performance.results, name));
+  for (const name of Object.keys(bundled.history.at(-1).results)) requireValid(Object.hasOwn(performance.results, name));
   const runs = new Map([...seed, ...incoming].map(item => [item.run, item]));
   const history = Array.from(runs.values()).sort((a, b) => a.createdAt.localeCompare(b.createdAt)).slice(-90);
   requireValid(history.at(-1).run === latestRun.run);
@@ -110,7 +115,7 @@ export function renderBenchmark(performance, bundled, live = false) {
       Its p95 was ${performance.results.Java.zip.p95Ms.toFixed(3)} ms, meaning 95% of ZIP requests finished within that time.</p>
   <p>First ZIP includes startup and one SCORM 1.2 response. Each of ${performance.forks} fresh processes
       ran ${performance.warmups} warm-up passes and ${performance.rounds} measured passes over ${performance.packages} small synthetic packages, including invalid inputs.
-      Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.</p>
+      ${apple ? 'Peak RSS is unavailable on macOS.' : 'Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.'}</p>
   <h3>How does archive size affect parsing?</h3>
   <p>Each ZIP contains the same SCORM 1.2 manifest and one extra uncompressed file.
       The test changes asset size while keeping the metadata identical. Browser performance can differ.</p>
@@ -134,6 +139,6 @@ export function renderBenchmark(performance, bundled, live = false) {
       </table>
   </div>
   <p>CI flags median increases of at least 20% and 0.05 ms for review. The daily benchmark runs separately from the compatibility matrix. Refresh results checks both reports independently.</p>
-  <p><a href="${live ? benchmarkUrl : 'performance.json'}">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
+  <p><a href="${apple ? appleUrl : live ? benchmarkUrl : 'performance.json'}">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
   </div>`;
 }

@@ -135,8 +135,10 @@ visible. To refresh the offline snapshot, save the published JSON to
 The performance tables use the `parser-performance` artifact from successful
 Java parity workflows. The workflow is scheduled daily at 05:19 UTC.
 Page load and **Refresh results** independently retrieve the
-[benchmark feed](https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/performance.json)
-and compatibility report. The site displays the latest measurements, CI
+[Linux feed](https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/performance.json),
+[Apple Silicon feed](https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/performance-apple.json)
+and compatibility report. Each platform retains its own history. Only Linux has
+a bundled offline fallback. The site displays the latest measurements, CI
 regression warnings and up to 90 runs. An unavailable, stale or invalid feed
 leaves the previous table intact.
 

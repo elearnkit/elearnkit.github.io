@@ -192,6 +192,7 @@ export default {
     "ecfdec2dea85fe684c1e37cccfa38343cdb9d799": "v0.4.1",
     "607ff055b994fe7429270fe4da4676982a8a5728": "v0.4.2",
     "04950d8e426140dcefbd3031bb69589dcca417db": "v0.1.0",
-    "eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96": "v0.1.1"
+    "eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96": "v0.1.1",
+    "288c76ab708f8b384b9c945b51a0344c6e7d2789": "v0.2.0"
   }
 };

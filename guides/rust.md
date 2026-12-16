@@ -51,17 +51,27 @@ Extract the `pkg` directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.
 
 ```html
-<input type="file" accept=".zip">
+<input type="file" accept=".zip" disabled>
 <pre></pre>
 <script type="module">
   import init, { parseZip } from './pkg/elearning_parser.js';
+  const input = document.querySelector('input');
+  const output = document.querySelector('pre');
+  let selection = 0;
   await init();
-  document.querySelector('input').onchange = async event => {
-    const file = event.target.files[0];
+  input.onchange = async () => {
+    const current = ++selection;
+    const file = input.files[0];
+    output.textContent = '';
     if (!file) return;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    document.querySelector('pre').textContent = parseZip(bytes, false);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (current === selection) output.textContent = parseZip(bytes, false);
+    } catch (error) {
+      if (current === selection) output.textContent = String(error);
+    }
   };
+  input.disabled = false;
 </script>
 ```
 

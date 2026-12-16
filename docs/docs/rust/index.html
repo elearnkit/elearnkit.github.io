@@ -77,17 +77,27 @@ Use the returned JSON strings directly to preserve decimal precision.</p>
 <p>Get the web archive from <a href="https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.1.0">the Rust release</a>.
 Extract the <code>pkg</code> directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.</p>
-<div class="code"><pre><code class="language-html">&lt;input type=&quot;file&quot; accept=&quot;.zip&quot;&gt;
+<div class="code"><pre><code class="language-html">&lt;input type=&quot;file&quot; accept=&quot;.zip&quot; disabled&gt;
 &lt;pre&gt;&lt;/pre&gt;
 &lt;script type=&quot;module&quot;&gt;
   import init, { parseZip } from &#39;./pkg/elearning_parser.js&#39;;
+  const input = document.querySelector(&#39;input&#39;);
+  const output = document.querySelector(&#39;pre&#39;);
+  let selection = 0;
   await init();
-  document.querySelector(&#39;input&#39;).onchange = async event =&gt; {
-    const file = event.target.files[0];
+  input.onchange = async () =&gt; {
+    const current = ++selection;
+    const file = input.files[0];
+    output.textContent = &#39;&#39;;
     if (!file) return;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    document.querySelector(&#39;pre&#39;).textContent = parseZip(bytes, false);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (current === selection) output.textContent = parseZip(bytes, false);
+    } catch (error) {
+      if (current === selection) output.textContent = String(error);
+    }
   };
+  input.disabled = false;
 &lt;/script&gt;
 </code></pre>
 </div><p>Pass <code>true</code> for the summary. Move parsing to a Web Worker for large inputs.</p>

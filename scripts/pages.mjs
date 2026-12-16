@@ -10,6 +10,7 @@ import { renderReport } from '../docs/conformance/report.js';
 const specRepo = 'https://github.com/elearnkit/elearning-parser-spec';
 const specRoot = process.env.PARSER_SPEC ?? '../elearning-parser-spec';
 const drafts = [
+  { version: '0.6.0-draft.7', revision: '145598a621b1f3fcc4ccf386b421fc02fe7ec97f', protocol: 4, profiles: true },
   { version: '0.6.0-draft.6', revision: 'aa2e8474a955216b39f850b7551de6689d603372', protocol: 4 },
   { version: '0.6.0-draft.5', revision: '8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a', protocol: 4 },
   { version: '0.6.0-draft.4', revision: 'c459a11bf029ad7354224f2506388010ebf59320', protocol: 4 },
@@ -125,7 +126,9 @@ function article(markdown, draft, extra = '') {
   renderer.link = function (token) {
     let href = token.href;
     if (draft && !href.startsWith('https:')) {
-      if (href === 'coverage.md') href = '#feature-inventory';
+      if (draft.profiles && href === 'capabilities.md') href = '#independent-parser-operations-draft';
+      else if (draft.profiles && href === 'storage.md') href = '#file-access-profile-draft';
+      else if (href === 'coverage.md') href = '#feature-inventory';
       else if (href === 'diagnostics.md') href = '#diagnostic-catalog';
       else {
         const path = new URL(href, 'https://local/specification/').pathname;
@@ -194,7 +197,9 @@ for (const draft of drafts) {
   const { revision, version, protocol } = draft;
   if (source(draft, 'VERSION').trim() !== version) throw new Error('Version mismatch for ' + revision);
   draft.cases = git('ls-tree', '--name-only', revision + ':cases').trim().split('\n').length;
-  const markdown = ['contract', 'diagnostics', 'coverage'].map(name => {
+  const chapters = ['contract', 'diagnostics', 'coverage'];
+  if (draft.profiles) chapters.push('capabilities', 'storage');
+  const markdown = chapters.map(name => {
     const text = source(draft, 'specification/' + name + '.md');
     if (name === 'contract') return text.replace(/^# .*\n/, '');
     return text.replace(/^(#{1,3}) /gm, '#$1 ');
@@ -212,7 +217,7 @@ for (const draft of drafts) {
 await page('spec', 'Shared behavior', 'Parser specification',
   'The specification defines how parsers detect a package, select metadata and report problems. Compare a rule with its test cases or browse an earlier draft.',
   `<section class="editions" aria-label="Available drafts">
-    ${drafts.map(({ version, protocol, cases, revision }, index) => `<div>
+    ${drafts.map(({ version, protocol, cases, revision, profiles }, index) => `<div>
       <div><p class="label">${index ? 'Archive' : 'Current draft'} · Protocol ${protocol}</p>
         <h2><a href="${version}/">${version} →</a></h2>
         <p>${cases} fixtures · <a href="${specRepo}/tree/${revision}">${revision.slice(0, 8)} ↗</a></p>
@@ -220,7 +225,9 @@ await page('spec', 'Shared behavior', 'Parser specification',
       <nav aria-label="Sections for ${version}">
         <a href="${version}/#adapter-protocol">Adapter protocol →</a>
         <a href="${version}/#diagnostic-catalog">Diagnostics →</a>
-        <a href="${version}/#feature-inventory">Feature inventory →</a>
+        <a href="${version}/#feature-inventory">Feature inventory →</a>${profiles ? `
+        <a href="${version}/#independent-parser-operations-draft">Parser operations →</a>
+        <a href="${version}/#file-access-profile-draft">File access →</a>` : ''}
       </nav>
     </div>`).join('\n    ')}
   </section>
@@ -309,7 +316,7 @@ const benchmark = `<section id="performance">
         ${timings.map(([name]) => historicalCell(item, name)).join('')}</tr>`).join('')}</tbody>
     </table>
   </div>
-  <p>CI flags median increases of at least 20% and 0.05 ms for review. Refresh results updates the compatibility matrix only.</p>
+  <p>CI flags median increases of at least 20% and 0.05 ms for review. The daily benchmark runs separately from the compatibility matrix. This page shows the most recent measurements published with the site. The refresh button updates only the matrix.</p>
   <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
 </section>`;
 
@@ -321,6 +328,10 @@ await page('conformance', 'Compatibility matrix', 'Parser conformance',
   <div id="report">${renderReport(snapshot)}</div>
   <h2>Reading the results</h2>
   <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
+  <p>The matrix counts directory and ZIP checks. Draft 7 separately tests
+    <a href="../spec/0.6.0-draft.7/#independent-parser-operations-draft">independent parser operations</a>
+    and <a href="../spec/0.6.0-draft.7/#file-access-profile-draft">custom storage and caching</a>.
+    Those checks are outside the totals above.</p>
   <p>Results apply to the linked source commits and the tested cases. Registry releases may differ. Passing the matrix does not certify standards compliance.</p>
   <p><a href="../spec/">Read the specification →</a></p>
   ${benchmark}`, 'conformance/load.js');

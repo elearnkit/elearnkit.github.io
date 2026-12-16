@@ -142,3 +142,11 @@ If metadata is available, check `errors` before accepting the package. The
 Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
 [full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.4.2/src/types.ts).
+
+## Preview custom storage
+
+The [development version](https://github.com/elearnkit/elearning-parser-typescript/blob/f01a54164072adbb2c4602e449c58330e2b4779e/README.md#remote-storage)
+adds a storage API beyond version 0.4.2 used in this guide. `parseRemoteJson` accepts a `FileAccess` provider with asynchronous reads. The existing `PackageStorage` adapter still works.
+Use `CachedFileAccess` for repeated reads of the same package and clear the cache
+when the package changes. `ParserRegistry` lets you register your own detectors
+and parsers. See the [file access contract](../../spec/0.6.0-draft.7/#file-access-profile-draft).

@@ -80,7 +80,7 @@ requests. It exercises a real file input, drag and drop, all five samples,
 validation diagnostics, JSON download, reset, a malformed archive and a narrow
 mobile viewport.
 
-To compare every fixture from the shared 0.6.0-draft.6 specification with the
+To compare every fixture from the shared 0.6.0-draft.7 specification with the
 browser summary, full JSON and exported bytes, point `PARSER_SPEC` at the root of that checkout.
 
 ```sh
@@ -105,7 +105,7 @@ PARSER_SPEC=../elearning-parser-spec npm test
 ```
 
 The generator combines the contract, diagnostic catalog and feature inventory
-for each version. Specification prose is © 2026 eLearnKit contributors,
+for each version. Draft 7 also includes the API and storage profiles. Specification prose is © 2026 eLearnKit contributors,
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sample ZIP
 contains the original nested SCORM manifest under [Apache 2.0](docs/docs/Apache-2.0.txt).
 
@@ -116,7 +116,8 @@ visible. To refresh the offline snapshot, save the published JSON to
 `guides/snapshot.json`, regenerate and review the linked run and revisions.
 
 The performance tables use the `parser-performance` artifact from successful
-Java parity workflows. Download the artifact and record the run using its
+Java parity workflows. The workflow is scheduled daily at 05:19 UTC.
+Publishing a new table requires a site rebuild and deployment. Download the artifact and record the run using its
 GitHub ID and creation time in UTC, then regenerate the pages.
 
 ```sh

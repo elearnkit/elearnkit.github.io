@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-spec
-          ref: aa2e8474a955216b39f850b7551de6689d603372 # 0.6.0-draft.6
+          ref: 145598a621b1f3fcc4ccf386b421fc02fe7ec97f # 0.6.0-draft.7
           path: shared-spec
           fetch-depth: 0
           persist-credentials: false

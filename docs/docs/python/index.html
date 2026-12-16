@@ -41,6 +41,7 @@
         <a class="level-2" href="#choose-an-input">Choose an input</a>
         <a class="level-2" href="#export-json">Export JSON</a>
         <a class="level-2" href="#handle-failures">Handle failures</a>
+        <a class="level-2" href="#preview-custom-storage">Preview custom storage</a>
       </nav>
     </aside>
     <article><h2 id="install-the-wheel">Install the wheel</h2>
@@ -110,6 +111,12 @@ course = parse_bytes(Path(<span class="hljs-string">&quot;course.zip&quot;</span
 can still report errors, so check <code>errors</code> before importing a course.</p>
 <p>Read the <a href="https://github.com/elearnkit/elearning-parser-python">Python source</a>
 or compare its output with the <a href="../../spec/">shared specification</a>.</p>
+<h2 id="preview-custom-storage">Preview custom storage</h2>
+<p>The <a href="https://github.com/elearnkit/elearning-parser-python/blob/f4979704727d409c10f11664308953208d36bdcb/README.md#caller-provided-storage">development version</a>
+adds a storage API beyond version 0.1.2 used in this guide. <code>parse_access_json</code> accepts a <code>FileAccess</code> provider that opens binary streams.
+Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
+when the package changes. <code>ParserRegistry</code> lets you register your own detectors
+and parsers. See the <a href="../../spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>
 
 
     </article>

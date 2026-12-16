@@ -65,3 +65,11 @@ can still report errors, so check `errors` before importing a course.
 
 Read the [Python source](https://github.com/elearnkit/elearning-parser-python)
 or compare its output with the [shared specification](../../spec/).
+
+## Preview custom storage
+
+The [development version](https://github.com/elearnkit/elearning-parser-python/blob/f4979704727d409c10f11664308953208d36bdcb/README.md#caller-provided-storage)
+adds a storage API beyond version 0.1.2 used in this guide. `parse_access_json` accepts a `FileAccess` provider that opens binary streams.
+Use `CachedFileAccess` for repeated reads of the same package and clear the cache
+when the package changes. `ParserRegistry` lets you register your own detectors
+and parsers. See the [file access contract](../../spec/0.6.0-draft.7/#file-access-profile-draft).

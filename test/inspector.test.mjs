@@ -96,7 +96,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 test('inspect, preview and export entirely in Chromium after loading the page', async t => {
   const assets = new Map();
   for (const file of [
-    'index.html', 'style.css', 'mark.svg', 'inspector/index.html',
+    'index.html', 'style.css', 'analytics.js', 'metrics.js', 'mark.svg', 'inspector/index.html',
     'inspector/inspector.css', 'inspector/inspector.js', 'inspector/diagnostics.js', 'inspector/json-view.js',
     'inspector/vendor/parser.js',
   ]) {

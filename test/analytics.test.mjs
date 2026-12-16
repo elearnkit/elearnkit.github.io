@@ -20,24 +20,31 @@ test('public tracking stays separate from anonymous ZIP counts', async t => {
       return route.fulfill({ path: 'docs' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
     }
     requests.push(request);
-    if (request.url() === stats + '/api/send') {
-      if (request.postDataJSON().payload.name === 'inspection') return route.abort();
-      return route.fulfill({ json: { cache: 'test' }, headers: { 'Access-Control-Allow-Origin': '*' } });
+    if (url.pathname === '/api/send') return route.abort();
+    if (url.pathname === '/script.js') {
+      return route.fulfill({ contentType: 'application/javascript', body: `
+        window.events = [];
+        window.umami = { track: (name, data) => window.events.push({ name, data }) };
+      ` });
     }
     return route.fulfill({ contentType: 'application/javascript', body: 'window.recorderReady = true;' });
   });
 
   await page.goto(site + '/docs/typescript/');
   await page.waitForFunction(() => window.recorderReady);
-  assert.deepEqual(requests.map(r => r.url()), [stats + '/api/send', stats + '/recorder.js']);
-  assert.equal(requests[0].postDataJSON().payload.url, '/docs/typescript/');
-  assert.equal(await page.locator('script[data-website-id]').getAttribute('data-website-id'), website);
-  assert.equal(await page.evaluate(() => window.umami.getSession().cache), 'test');
-  const copy = page.waitForRequest(stats + '/api/send');
+  assert.deepEqual(requests.map(r => r.url()), [stats + '/script.js', stats + '/recorder.js']);
+  assert.deepEqual(await page.locator('script[data-website-id]').evaluateAll(
+    scripts => scripts.map(script => script.dataset.websiteId)), [website, website]);
   await page.locator('button.copy').first().click();
-  const event = (await copy).postDataJSON().payload;
-  assert.equal(event.name, 'code-copy');
-  assert.deepEqual(event.data, { language: 'sh' });
+  assert.deepEqual(await page.evaluate(() => window.events), [{ name: 'code-copy', data: { language: 'sh' } }]);
+
+  requests.length = 0;
+  await page.goto(site + '/?query=private#hidden');
+  await page.waitForFunction(() => window.umami);
+  assert.deepEqual(requests.map(r => r.url()), [stats + '/script.js']);
+  const tracker = page.locator('script[data-website-id]');
+  assert.equal(await tracker.getAttribute('data-exclude-search'), 'true');
+  assert.equal(await tracker.getAttribute('data-exclude-hash'), 'true');
   requests.length = 0;
 
   await page.goto(site + '/inspector/?private=secret#hidden');

@@ -89,124 +89,129 @@
   <p><a href="../spec/">Read the specification →</a></p>
   <section id="performance">
   <h2>Parser performance</h2>
+  <p id="benchmark-status" role="status">Bundled benchmark</p>
+  <script type="application/json" id="benchmark-seed">{"history":[{"run":"49727816144","createdAt":"2026-12-16T05:36:27Z","host":["Linux","x86_64","AMD EPYC 9V45 96-Core Processor"],"packages":378,"rounds":5,"forks":1,"warmups":1,"workload":"34ca5e8fd13229ce62383b533fbdc007588bff26f07ef01e78a7f715e6837aef","results":{"Java":{"runtime":"openjdk 17.0.21.1 2026-11-17","revision":"aa51b7ec1cdced4d3ba70cac547f8f4cd37e7c0e","ms":0.71159},"Python":{"runtime":"Python 3.14.4","revision":"bc1f44d41de86b18125198c6e661dd65a52db1de","ms":0.61821},"TypeScript / Node":{"runtime":"v24.22.3","revision":"ecfdec2dea85fe684c1e37cccfa38343cdb9d799","ms":0.67093},"TypeScript / Deno":{"runtime":"deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)","revision":"ecfdec2dea85fe684c1e37cccfa38343cdb9d799","ms":0.64531},"TypeScript / Bun":{"runtime":"1.4.5","revision":"ecfdec2dea85fe684c1e37cccfa38343cdb9d799","ms":0.45001},"Rust":{"runtime":"rustc 1.100.1 (20ddd0171 2026-11-25)","revision":"04950d8e426140dcefbd3031bb69589dcca417db","ms":0.07784}}},{"run":"49842012099","createdAt":"2026-12-16T16:08:39Z","host":["Linux","x86_64","AMD EPYC 7763 64-Core Processor"],"packages":381,"rounds":5,"forks":3,"warmups":15,"workload":"83c800140167d55f444aab2ef1c965aef4c8b72d1925c710381534d85ebce3a0","results":{"Java":{"runtime":"openjdk 17.0.21.1 2026-11-17","revision":"ee4db6ee7858454aa5bce31de04dd3aaee9217e2","ms":0.5959},"Python":{"runtime":"Python 3.14.4","revision":"ec30e8c7c293d75854ea79e13602fa03ea83bdcc","ms":0.97614},"TypeScript / Node":{"runtime":"v24.22.3","revision":"607ff055b994fe7429270fe4da4676982a8a5728","ms":0.93955},"TypeScript / Deno":{"runtime":"deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)","revision":"607ff055b994fe7429270fe4da4676982a8a5728","ms":0.83742},"TypeScript / Bun":{"runtime":"1.4.5","revision":"607ff055b994fe7429270fe4da4676982a8a5728","ms":0.6073},"Rust":{"runtime":"rustc 1.100.1 (20ddd0171 2026-11-25)","revision":"eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96","ms":0.1354}}},{"run":"49848151173","createdAt":"2026-12-16T16:36:12Z","host":["Linux","x86_64","AMD EPYC 9V74 80-Core Processor"],"packages":381,"rounds":5,"forks":3,"warmups":15,"workload":"220d6078c0e219553a6996b86209a5aab7cca8ad5e7639f05262786ae3165405","results":{"Java":{"runtime":"openjdk 17.0.21.1 2026-11-17","revision":"ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0","ms":0.36777},"Python":{"runtime":"Python 3.14.4","revision":"ec30e8c7c293d75854ea79e13602fa03ea83bdcc","ms":0.74776},"TypeScript / Node":{"runtime":"v24.22.3","revision":"2f64d133b7cdbb6f0c6e1000c34bb61601400e72","ms":0.71906},"TypeScript / Deno":{"runtime":"deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)","revision":"2f64d133b7cdbb6f0c6e1000c34bb61601400e72","ms":0.77758},"TypeScript / Bun":{"runtime":"1.4.5","revision":"2f64d133b7cdbb6f0c6e1000c34bb61601400e72","ms":0.53209},"Rust":{"runtime":"rustc 1.100.1 (20ddd0171 2026-11-25)","revision":"eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96","ms":0.10838}}},{"run":"49892633612","createdAt":"2026-12-16T20:06:04Z","host":["Linux","x86_64","AMD EPYC 9V45 96-Core Processor"],"packages":381,"rounds":5,"forks":3,"warmups":15,"workload":"220d6078c0e219553a6996b86209a5aab7cca8ad5e7639f05262786ae3165405","results":{"Java":{"runtime":"openjdk 17.0.21.1 2026-11-17","revision":"ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0","ms":0.34991},"Python":{"runtime":"Python 3.14.4","revision":"f4979704727d409c10f11664308953208d36bdcb","ms":0.6543},"TypeScript / Node":{"runtime":"v24.22.3","revision":"f01a54164072adbb2c4602e449c58330e2b4779e","ms":0.68751},"TypeScript / Deno":{"runtime":"deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)","revision":"f01a54164072adbb2c4602e449c58330e2b4779e","ms":0.73168},"TypeScript / Bun":{"runtime":"1.4.5","revision":"f01a54164072adbb2c4602e449c58330e2b4779e","ms":0.49117},"Rust":{"runtime":"rustc 1.100.1 (20ddd0171 2026-11-25)","revision":"7d64783c46d350e412b0a7e779cd49d378a83895","ms":0.0838}}}],"releases":{"bc1f44d41de86b18125198c6e661dd65a52db1de":"v0.1.1","ec30e8c7c293d75854ea79e13602fa03ea83bdcc":"v0.1.2","ecfdec2dea85fe684c1e37cccfa38343cdb9d799":"v0.4.1","607ff055b994fe7429270fe4da4676982a8a5728":"v0.4.2","04950d8e426140dcefbd3031bb69589dcca417db":"v0.1.0","eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96":"v0.1.1"}}</script>
+  <div id="benchmark" data-run="49892633612">
+
   <p>Each timing includes reading one course package, parsing it and returning the complete JSON response. Every response matched the expected bytes.</p>
   <p><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a> · Linux · x86_64 · AMD EPYC 9V45 96-Core Processor</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
-    <table>
-      <caption>Time to return full JSON for one package
-        <small>Milliseconds (ms) · Lower is faster · Shorter green bars mean faster warm ZIP times.</small>
-      </caption>
-      <thead><tr>
-        <th scope="col">Runtime</th>
-        <th scope="col">First ZIP<small>Median with startup</small></th>
-        <th scope="col">Unzipped folder<small>Median after warm-up</small></th>
-        <th scope="col">Warm ZIP<small>Median</small></th>
-        <th scope="col">Warm ZIP<small>95th percentile (p95)</small></th>
-        <th scope="col">Peak RSS<small>Process memory</small></th>
-      </tr></thead>
-      <tbody><tr>
-    <th scope="row">Java<small>openjdk 17.0.21.1 2026-11-17</small></th>
-    <td>560.94 ms</td>
-    <td>0.392 ms</td>
-    <td><span class="latency" style="--width:47.82%">0.350 ms</span></td>
-    <td>1.245 ms</td>
-    <td>475.0 MiB</td>
+      <table>
+        <caption>Time to return full JSON for one package
+          <small>Milliseconds (ms) · Lower is faster · Shorter green bars mean faster warm ZIP times.</small>
+        </caption>
+        <thead><tr>
+          <th scope="col">Runtime</th>
+          <th scope="col">First ZIP<small>Median with startup</small></th>
+          <th scope="col">Unzipped folder<small>Median after warm-up</small></th>
+          <th scope="col">Warm ZIP<small>Median</small></th>
+          <th scope="col">Warm ZIP<small>95th percentile (p95)</small></th>
+          <th scope="col">Peak RSS<small>Process memory</small></th>
+        </tr></thead>
+        <tbody><tr>
+      <th scope="row">Java<small>openjdk 17.0.21.1 2026-11-17</small></th>
+      <td>560.94 ms</td>
+      <td>0.392 ms</td>
+      <td><span class="latency" style="--width:47.82%">0.350 ms</span></td>
+      <td>1.245 ms</td>
+      <td>475.0 MiB</td>
   </tr><tr>
-    <th scope="row">Python<small>Python 3.14.4</small></th>
-    <td>51.97 ms</td>
-    <td>0.639 ms</td>
-    <td><span class="latency" style="--width:89.42%">0.654 ms</span></td>
-    <td>1.008 ms</td>
-    <td>19.1 MiB</td>
+      <th scope="row">Python<small>Python 3.14.4</small></th>
+      <td>51.97 ms</td>
+      <td>0.639 ms</td>
+      <td><span class="latency" style="--width:89.42%">0.654 ms</span></td>
+      <td>1.008 ms</td>
+      <td>19.1 MiB</td>
   </tr><tr>
-    <th scope="row">TypeScript / Node<small>v24.22.3</small></th>
-    <td>84.79 ms</td>
-    <td>0.399 ms</td>
-    <td><span class="latency" style="--width:93.96%">0.688 ms</span></td>
-    <td>1.539 ms</td>
-    <td>244.3 MiB</td>
+      <th scope="row">TypeScript / Node<small>v24.22.3</small></th>
+      <td>84.79 ms</td>
+      <td>0.399 ms</td>
+      <td><span class="latency" style="--width:93.96%">0.688 ms</span></td>
+      <td>1.539 ms</td>
+      <td>244.3 MiB</td>
   </tr><tr>
-    <th scope="row">TypeScript / Deno<small>deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)</small></th>
-    <td>63.37 ms</td>
-    <td>0.450 ms</td>
-    <td><span class="latency" style="--width:100.00%">0.732 ms</span></td>
-    <td>1.499 ms</td>
-    <td>186.8 MiB</td>
+      <th scope="row">TypeScript / Deno<small>deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)</small></th>
+      <td>63.37 ms</td>
+      <td>0.450 ms</td>
+      <td><span class="latency" style="--width:100.00%">0.732 ms</span></td>
+      <td>1.499 ms</td>
+      <td>186.8 MiB</td>
   </tr><tr>
-    <th scope="row">TypeScript / Bun<small>1.4.5</small></th>
-    <td>54.98 ms</td>
-    <td>0.327 ms</td>
-    <td><span class="latency" style="--width:67.13%">0.491 ms</span></td>
-    <td>1.239 ms</td>
-    <td>124.1 MiB</td>
+      <th scope="row">TypeScript / Bun<small>1.4.5</small></th>
+      <td>54.98 ms</td>
+      <td>0.327 ms</td>
+      <td><span class="latency" style="--width:67.13%">0.491 ms</span></td>
+      <td>1.239 ms</td>
+      <td>124.1 MiB</td>
   </tr><tr>
-    <th scope="row">Rust<small>rustc 1.100.1 (20ddd0171 2026-11-25)</small></th>
-    <td>1.97 ms</td>
-    <td>0.081 ms</td>
-    <td><span class="latency" style="--width:11.45%">0.084 ms</span></td>
-    <td>0.219 ms</td>
-    <td>5.4 MiB</td>
+      <th scope="row">Rust<small>rustc 1.100.1 (20ddd0171 2026-11-25)</small></th>
+      <td>1.97 ms</td>
+      <td>0.081 ms</td>
+      <td><span class="latency" style="--width:11.45%">0.084 ms</span></td>
+      <td>0.219 ms</td>
+      <td>5.4 MiB</td>
   </tr></tbody>
-    </table>
+      </table>
   </div>
   <p>The median is the middle time. For example, Java’s warm ZIP median was 0.350 ms.
-    Its p95 was 1.245 ms, meaning 95% of ZIP requests finished within that time.</p>
+      Its p95 was 1.245 ms, meaning 95% of ZIP requests finished within that time.</p>
   <p>First ZIP includes startup and one SCORM 1.2 response. Each of 3 fresh processes
-    ran 15 warm-up passes and 5 measured passes over 381 small synthetic packages, including invalid inputs.
-    Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.</p>
+      ran 15 warm-up passes and 5 measured passes over 381 small synthetic packages, including invalid inputs.
+      Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.</p>
   <h3>How does archive size affect parsing?</h3>
   <p>Each ZIP contains the same SCORM 1.2 manifest and one extra uncompressed file.
-    The test changes asset size while keeping the metadata identical. Browser performance can differ.</p>
+      The test changes asset size while keeping the metadata identical. Browser performance can differ.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Asset size comparison">
-    <table id="assets"><caption>Warm ZIP median by added asset size <small>Milliseconds per package · Lower is faster</small></caption>
-      <thead><tr><th scope="col">Runtime</th><th scope="col">1 MiB</th><th scope="col">10 MiB</th><th scope="col">100 MiB</th></tr></thead>
-      <tbody><tr><th scope="row">Java</th><td>0.121 ms</td><td>0.121 ms</td><td>0.120 ms</td></tr><tr><th scope="row">Python</th><td>0.520 ms</td><td>0.516 ms</td><td>0.524 ms</td></tr><tr><th scope="row">TypeScript / Node</th><td>0.890 ms</td><td>0.867 ms</td><td>0.877 ms</td></tr><tr><th scope="row">TypeScript / Deno</th><td>0.872 ms</td><td>0.842 ms</td><td>0.850 ms</td></tr><tr><th scope="row">TypeScript / Bun</th><td>0.640 ms</td><td>0.674 ms</td><td>0.700 ms</td></tr><tr><th scope="row">Rust</th><td>0.060 ms</td><td>0.060 ms</td><td>0.060 ms</td></tr></tbody>
-    </table>
+      <table id="assets"><caption>Warm ZIP median by added asset size <small>Milliseconds per package · Lower is faster</small></caption>
+        <thead><tr><th scope="col">Runtime</th><th scope="col">1 MiB</th><th scope="col">10 MiB</th><th scope="col">100 MiB</th></tr></thead>
+        <tbody><tr><th scope="row">Java</th><td>0.121 ms</td><td>0.121 ms</td><td>0.120 ms</td></tr><tr><th scope="row">Python</th><td>0.520 ms</td><td>0.516 ms</td><td>0.524 ms</td></tr><tr><th scope="row">TypeScript / Node</th><td>0.890 ms</td><td>0.867 ms</td><td>0.877 ms</td></tr><tr><th scope="row">TypeScript / Deno</th><td>0.872 ms</td><td>0.842 ms</td><td>0.850 ms</td></tr><tr><th scope="row">TypeScript / Bun</th><td>0.640 ms</td><td>0.674 ms</td><td>0.700 ms</td></tr><tr><th scope="row">Rust</th><td>0.060 ms</td><td>0.060 ms</td><td>0.060 ms</td></tr></tbody>
+      </table>
   </div>
   <h3>Benchmark history</h3>
   <p>Each time links to its workflow run. Links below each measurement show a verified release tag or the tested commit.
-    Percentages compare against the last matching CPU, platform, runtime, workload and measurement settings.
-    When any of these differ, the times alone cannot establish a regression.</p>
+      Percentages compare against the last matching CPU, platform, runtime, workload and measurement settings.
+      When any of these differ, the times alone cannot establish a regression.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Benchmark history">
-    <table id="history"><caption>Warm ZIP median by run <small>Milliseconds per package · Newest first</small></caption>
-      <thead><tr><th scope="col">Run and workload</th><th scope="col">Java</th><th scope="col">Python</th><th scope="col">TypeScript / Node</th><th scope="col">TypeScript / Deno</th><th scope="col">TypeScript / Bun</th><th scope="col">Rust</th></tr></thead>
-      <tbody><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a>
-        <small>AMD EPYC 9V45 96-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
-        <td>0.350 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.654 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb">f497970</a></small></td><td>0.688 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.732 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.491 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.084 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/7d64783c46d350e412b0a7e779cd49d378a83895">7d64783</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49848151173">2026-12-16 16:36 UTC</a>
-        <small>AMD EPYC 9V74 80-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
-        <td>0.368 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.748 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/ec30e8c7c293d75854ea79e13602fa03ea83bdcc">v0.1.2</a></small></td><td>0.719 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.778 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.532 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.108 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96">v0.1.1</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49842012099">2026-12-16 16:08 UTC</a>
-        <small>AMD EPYC 7763 64-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
-        <td>0.596 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ee4db6ee7858454aa5bce31de04dd3aaee9217e2">ee4db6e</a></small></td><td>0.976 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/ec30e8c7c293d75854ea79e13602fa03ea83bdcc">v0.1.2</a></small></td><td>0.940 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.837 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.607 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.135 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96">v0.1.1</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">2026-12-16 05:36 UTC</a>
-        <small>AMD EPYC 9V45 96-Core Processor · 378 packages · 1 × 5 passes · 1 warm-up</small></th>
-        <td>0.712 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/aa51b7ec1cdced4d3ba70cac547f8f4cd37e7c0e">aa51b7e</a></small></td><td>0.618 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/bc1f44d41de86b18125198c6e661dd65a52db1de">v0.1.1</a></small></td><td>0.671 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.645 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.450 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.078 ms
-    <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/04950d8e426140dcefbd3031bb69589dcca417db">v0.1.0</a></small></td></tr></tbody>
-    </table>
+      <table id="history"><caption>Warm ZIP median by run <small>Milliseconds per package · Newest first</small></caption>
+        <thead><tr><th scope="col">Run and workload</th><th scope="col">Java</th><th scope="col">Python</th><th scope="col">TypeScript / Node</th><th scope="col">TypeScript / Deno</th><th scope="col">TypeScript / Bun</th><th scope="col">Rust</th></tr></thead>
+        <tbody><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a>
+          <small>AMD EPYC 9V45 96-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.350 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.654 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb">f497970</a></small></td><td>0.688 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.732 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.491 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.084 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/7d64783c46d350e412b0a7e779cd49d378a83895">7d64783</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49848151173">2026-12-16 16:36 UTC</a>
+          <small>AMD EPYC 9V74 80-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.368 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.748 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/ec30e8c7c293d75854ea79e13602fa03ea83bdcc">v0.1.2</a></small></td><td>0.719 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.778 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.532 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/2f64d133b7cdbb6f0c6e1000c34bb61601400e72">2f64d13</a></small></td><td>0.108 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96">v0.1.1</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49842012099">2026-12-16 16:08 UTC</a>
+          <small>AMD EPYC 7763 64-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.596 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ee4db6ee7858454aa5bce31de04dd3aaee9217e2">ee4db6e</a></small></td><td>0.976 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/ec30e8c7c293d75854ea79e13602fa03ea83bdcc">v0.1.2</a></small></td><td>0.940 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.837 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.607 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/607ff055b994fe7429270fe4da4676982a8a5728">v0.4.2</a></small></td><td>0.135 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/eba92eb2d5148a8841d3f24bcdd96f95d5bdbf96">v0.1.1</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49727816144">2026-12-16 05:36 UTC</a>
+          <small>AMD EPYC 9V45 96-Core Processor · 378 packages · 1 × 5 passes · 1 warm-up</small></th>
+          <td>0.712 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/aa51b7ec1cdced4d3ba70cac547f8f4cd37e7c0e">aa51b7e</a></small></td><td>0.618 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/bc1f44d41de86b18125198c6e661dd65a52db1de">v0.1.1</a></small></td><td>0.671 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.645 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.450 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ecfdec2dea85fe684c1e37cccfa38343cdb9d799">v0.4.1</a></small></td><td>0.078 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/04950d8e426140dcefbd3031bb69589dcca417db">v0.1.0</a></small></td></tr></tbody>
+      </table>
   </div>
-  <p>CI flags median increases of at least 20% and 0.05 ms for review. The daily benchmark runs separately from the compatibility matrix. This page shows the most recent measurements published with the site. The refresh button updates only the matrix.</p>
+  <p>CI flags median increases of at least 20% and 0.05 ms for review. The daily benchmark runs separately from the compatibility matrix. Refresh results checks both reports independently.</p>
   <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
+  </div>
 </section>
   </main>
   <footer>

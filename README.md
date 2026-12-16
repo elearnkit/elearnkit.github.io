@@ -117,7 +117,13 @@ visible. To refresh the offline snapshot, save the published JSON to
 
 The performance tables use the `parser-performance` artifact from successful
 Java parity workflows. The workflow is scheduled daily at 05:19 UTC.
-Publishing a new table requires a site rebuild and deployment. Download the artifact and record the run using its
+Page load and **Refresh results** independently retrieve the
+[benchmark feed](https://raw.githubusercontent.com/elearnkit/elearning-parser-conformance/reports/performance.json)
+and compatibility report. The site displays the latest measurements, CI
+regression warnings and up to 90 runs. An unavailable, stale or invalid feed
+leaves the previous table intact.
+
+To update the offline fallback, download the artifact and record the run using its
 GitHub ID and creation time in UTC, then regenerate the pages.
 
 ```sh

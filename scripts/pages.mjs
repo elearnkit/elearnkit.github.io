@@ -1,3 +1,4 @@
+import { renderBenchmark } from '../docs/conformance/benchmark.js';
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -245,88 +246,15 @@ await page('spec', 'Shared behavior', 'Parser specification',
   <p><a href="../conformance/">See the compatibility matrix →</a></p>`);
 
 const performance = JSON.parse(await from('docs/conformance/performance.json'));
-const timings = Object.entries(performance.results);
-const longest = Math.max(...timings.map(([, row]) => row.zip.medianMs));
-const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const history = JSON.parse(await from('guides/benchmark-history.json'));
-const latestRun = history.at(-1);
-const releases = JSON.parse(await from('guides/benchmark-releases.json'));
-const ms = (value, digits = 3) => value.toFixed(digits) + ' ms';
-const runLink = snapshot => `<a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/${snapshot.run}">${snapshot.createdAt.slice(0, 16).replace('T', ' ')} UTC</a>`;
-function historicalCell(snapshot, name) {
-  const current = snapshot.results[name];
-  if (!current) return '<td>—</td>';
-  const prev = history.findLast(item => item.createdAt < snapshot.createdAt &&
-    item.workload && item.workload === snapshot.workload &&
-    item.host.join('/') === snapshot.host.join('/') && item.rounds === snapshot.rounds &&
-    item.warmups === snapshot.warmups && item.forks === snapshot.forks &&
-    item.results[name]?.runtime === current.runtime);
-  const delta = prev ? 100 * (current.ms / prev.results[name].ms - 1) : null;
-  const repo = name.split(' ')[0].toLowerCase();
-  return `<td>${ms(current.ms)}${delta === null ? '' : `<small>${delta > 0 ? '+' : ''}${delta.toFixed(1)}%</small>`}
-    <small><a href="https://github.com/elearnkit/elearning-parser-${repo}/commit/${current.revision}">${escapeText(releases[current.revision] ?? current.revision.slice(0, 7))}</a></small></td>`;
-}
-function timingRow([name, row]) {
-  const width = (100 * row.zip.medianMs / longest).toFixed(2);
-  const peaks = row.processes.map(p => p.peakRssKiB).filter(Number.isFinite);
-  return `<tr>
-    <th scope="row">${escapeText(name)}<small>${escapeText(row.runtime)}</small></th>
-    <td>${ms(row.first.medianMs, 2)}</td>
-    <td>${ms(row.directory.medianMs)}</td>
-    <td><span class="latency" style="--width:${width}%">${ms(row.zip.medianMs)}</span></td>
-    <td>${ms(row.zip.p95Ms)}</td>
-    <td>${peaks.length ? (Math.max(...peaks) / 1024).toFixed(1) + ' MiB' : '—'}</td>
-  </tr>`;
-}
+const bundled = {
+  history: JSON.parse(await from('guides/benchmark-history.json')),
+  releases: JSON.parse(await from('guides/benchmark-releases.json')),
+};
 const benchmark = `<section id="performance">
   <h2>Parser performance</h2>
-  <p>Each timing includes reading one course package, parsing it and returning the complete JSON response. Every response matched the expected bytes.</p>
-  <p>${runLink(latestRun)} · ${escapeText(performance.host.join(' · '))}</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
-    <table>
-      <caption>Time to return full JSON for one package
-        <small>Milliseconds (ms) · Lower is faster · Shorter green bars mean faster warm ZIP times.</small>
-      </caption>
-      <thead><tr>
-        <th scope="col">Runtime</th>
-        <th scope="col">First ZIP<small>Median with startup</small></th>
-        <th scope="col">Unzipped folder<small>Median after warm-up</small></th>
-        <th scope="col">Warm ZIP<small>Median</small></th>
-        <th scope="col">Warm ZIP<small>95th percentile (p95)</small></th>
-        <th scope="col">Peak RSS<small>Process memory</small></th>
-      </tr></thead>
-      <tbody>${timings.map(timingRow).join('')}</tbody>
-    </table>
-  </div>
-  <p>The median is the middle time. For example, Java’s warm ZIP median was ${performance.results.Java.zip.medianMs.toFixed(3)} ms.
-    Its p95 was ${performance.results.Java.zip.p95Ms.toFixed(3)} ms, meaning 95% of ZIP requests finished within that time.</p>
-  <p>First ZIP includes startup and one SCORM 1.2 response. Each of ${performance.forks} fresh processes
-    ran ${performance.warmups} warm-up passes and ${performance.rounds} measured passes over ${performance.packages} small synthetic packages, including invalid inputs.
-    Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.</p>
-  <h3>How does archive size affect parsing?</h3>
-  <p>Each ZIP contains the same SCORM 1.2 manifest and one extra uncompressed file.
-    The test changes asset size while keeping the metadata identical. Browser performance can differ.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Asset size comparison">
-    <table id="assets"><caption>Warm ZIP median by added asset size <small>Milliseconds per package · Lower is faster</small></caption>
-      <thead><tr><th scope="col">Runtime</th>${performance.assetMiB.map(size => `<th scope="col">${size} MiB</th>`).join('')}</tr></thead>
-      <tbody>${timings.map(([name, row]) => `<tr><th scope="row">${escapeText(name)}</th>${performance.assetMiB.map(size =>
-        `<td>${ms(row[size + 'MiB'].medianMs)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table>
-  </div>
-  <h3>Benchmark history</h3>
-  <p>Each time links to its workflow run. Links below each measurement show a verified release tag or the tested commit.
-    Percentages compare against the last matching CPU, platform, runtime, workload and measurement settings.
-    When any of these differ, the times alone cannot establish a regression.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Benchmark history">
-    <table id="history"><caption>Warm ZIP median by run <small>Milliseconds per package · Newest first</small></caption>
-      <thead><tr><th scope="col">Run and workload</th>${timings.map(([name]) => `<th scope="col">${escapeText(name)}</th>`).join('')}</tr></thead>
-      <tbody>${history.slice().reverse().map(item => `<tr><th scope="row">${runLink(item)}
-        <small>${escapeText(item.host[2])} · ${item.packages} packages · ${item.forks} × ${item.rounds} passes · ${item.warmups} warm-up</small></th>
-        ${timings.map(([name]) => historicalCell(item, name)).join('')}</tr>`).join('')}</tbody>
-    </table>
-  </div>
-  <p>CI flags median increases of at least 20% and 0.05 ms for review. The daily benchmark runs separately from the compatibility matrix. This page shows the most recent measurements published with the site. The refresh button updates only the matrix.</p>
-  <p><a href="performance.json">Download measurements and revisions</a> · <a href="https://github.com/elearnkit/elearning-parser-conformance#compare-runtime-performance">Reproduce the benchmark</a></p>
+  <p id="benchmark-status" role="status">Bundled benchmark</p>
+  <script type="application/json" id="benchmark-seed">${JSON.stringify(bundled).replaceAll('<', '\\u003c')}</script>
+  ${renderBenchmark(performance, bundled)}
 </section>`;
 
 const snapshot = JSON.parse(await from('guides/snapshot.json'));

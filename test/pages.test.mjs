@@ -1,3 +1,4 @@
+import { benchmarkUrl, renderBenchmark } from '../docs/conformance/benchmark.js';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
@@ -38,12 +39,14 @@ test('pages have valid local links, responsive navigation, search, copy and live
   page.on('pageerror', error => failures.push(error.message));
   const files = await readdir('docs', { recursive: true });
   let feed = null;
+  let measurements = null;
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.href === endpoint) {
+    if (url.href === endpoint || url.href === benchmarkUrl) {
+      const body = url.href === endpoint ? feed : measurements;
       return route.fulfill({
-        status: feed ? 200 : 404,
-        json: feed,
+        status: body ? 200 : 404,
+        json: body,
         headers: { 'Access-Control-Allow-Origin': '*' },
       });
     }
@@ -170,7 +173,41 @@ test('pages have valid local links, responsive navigation, search, copy and live
     await page.getByText(/Refresh unavailable/).waitFor();
     assert.equal(await page.locator('#report time').getAttribute('datetime'), next.generatedAt);
   }
+  const latest = { ...runs.at(-1), run: '60000000000', createdAt: '2027-02-01T00:00:00Z' };
+  measurements = { ...data, history: [latest], warnings: ['Java zip median rose <example>'] };
+  await page.getByRole('button', { name: /Refresh results/ }).click();
+  await page.getByText('Latest published benchmark').waitFor();
+  await page.getByText('Java zip median rose <example>').waitFor();
+  assert.equal(await page.locator('#history tbody tr').count(), runs.length + 1);
+  assert.equal(await page.locator('#benchmark a').first().getAttribute('href'),
+    'https://github.com/elearnkit/elearning-parser-conformance/actions/runs/' + latest.run);
+  assert.equal(await page.getByText('Download measurements and revisions').getAttribute('href'), benchmarkUrl);
+  for (const invalid of [{ ...data, history: runs }, { ...data, history: [latest], packages: 0 }]) {
+    measurements = invalid;
+    await page.getByRole('button', { name: /Refresh results/ }).click();
+    await page.getByText(/Benchmark update unavailable/).waitFor();
+    assert.equal(await page.locator('#benchmark').getAttribute('data-run'), latest.run);
+  }
   assert.deepEqual(failures, []);
+});
+
+test('benchmark feed must match the published summary and verified sample counts', async () => {
+  const history = JSON.parse(await readFile('guides/benchmark-history.json', 'utf8'));
+  const bundled = { history, releases: {} };
+  const data = JSON.parse(await readFile('docs/conformance/performance.json', 'utf8'));
+  for (const change of [
+    item => { item.results.Java.zip.n--; },
+    item => { item.assetMiB = ['<span>']; },
+    item => { item.history[0].results.Java.revision = 'wrong'; },
+    item => { item.history.at(-1).results.Java.ms++; },
+    item => { item.history[0].run = 'bad'; },
+    item => { item.history.reverse(); },
+    item => { delete item.results.Rust; },
+  ]) {
+    const copy = structuredClone({ ...data, history });
+    change(copy);
+    assert.throws(() => renderBenchmark(copy, bundled, true));
+  }
 });
 
 test('the performance table covers each timed runtime and both package forms', async () => {

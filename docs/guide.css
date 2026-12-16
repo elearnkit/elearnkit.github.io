@@ -70,6 +70,7 @@ code { font-size: .91em }
 article :not(pre) > code { background: #e7eee6; color: #154d3e; padding: .1rem .25rem; border-radius: .2rem }
 .code { position: relative; background: #103d37; color: #f3faf3; border-radius: .85rem; margin: 1.25rem 0; padding: 1rem }
 pre { overflow: auto; margin: 0; line-height: 1.6; tab-size: 2 }
+.code span { color: inherit }
 .code :is(.hljs-keyword, .hljs-literal, .hljs-meta, .hljs-selector-tag) { color: #ffbfa8 }
 .code :is(.hljs-title, .hljs-name, .hljs-built_in, .hljs-type) { color: #8de7ff }
 .code :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #c6ef9d }

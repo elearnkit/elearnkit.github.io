@@ -1,5 +1,6 @@
 import { renderJson } from './json-view.js?v=2';
 import { diagnostics } from './diagnostics.js';
+import { enabled, host, website } from '../metrics.js';
 
 const byId = id => document.getElementById(id);
 const formats = {
@@ -16,6 +17,31 @@ const report = byId('report');
 const status = byId('status');
 const samples = document.querySelectorAll('[data-sample]');
 let source;
+let countFile = false;
+
+// Never load the tracker or replay scripts in a document that can read files.
+function countInspection(result) {
+  if (!countFile) return;
+  countFile = false;
+  if (!enabled()) return;
+  const format = Object.hasOwn(formats, result?.moduleType) ? result.moduleType : 'UNKNOWN';
+  const outcome = result && !result.error ? 'success' : 'failure';
+  void fetch(host + '/api/send', {
+    method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'event',
+      payload: {
+        website, hostname: 'elearnkit.dev', url: '/inspector/',
+        name: 'inspection', data: { format, outcome },
+      },
+    }),
+  }).catch(() => {});
+}
+
 let exportJson = '';
 let available = false;
 
@@ -111,6 +137,7 @@ function inspect(file, sample) {
   setAvailable(false);
   source = file?.name ?? formats[sample] + ' sample';
   status.textContent = 'Reading ' + source + ' locally…';
+  countFile = Boolean(file);
   worker.postMessage({ file, sample });
 }
 
@@ -118,11 +145,16 @@ const worker = new Worker('./vendor/parser.js?v=0.4.2');
 worker.onmessage = ({ data }) => {
   if (data.ready) setAvailable(true);
   else if (data.failed) {
+    countInspection();
     status.textContent = 'Could not inspect this package. Choose another ZIP.';
     setAvailable(true);
-  } else showReport(data);
+  } else {
+    showReport(data);
+    countInspection(data.result);
+  }
 };
 worker.onerror = () => {
+  countInspection();
   setAvailable(false);
   status.textContent = 'The parser could not start. Reload this page to try again.';
 };

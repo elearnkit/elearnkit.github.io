@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self'; connect-src https://s.elearnkit.dev/api/send; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Inspect SCORM, AICC, cmi5 and Tin Can ZIPs before import. Read course metadata and check for manifest issues locally, with no upload.">
   <title>Course package inspector · eLearnKit</title>
@@ -101,7 +101,7 @@
       <svg viewBox="0 0 20 22" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <rect x="2" y="9" width="16" height="11" rx="2"/><path d="M5 9V7a5 5 0 0 1 10 0v2M10 13v3"/>
       </svg>
-      Your file stays in this browser. Nothing is uploaded or played.
+      Your ZIP stays in this browser. We count the format and whether parsing succeeded. No filenames, course content or session recordings are sent.
     </p>
     <p class="scope">Checks cover selected metadata and manifest rules. Full standards conformance requires additional testing.
       ZIPs can contain up to 16 MiB of XML and AICC metadata.</p>

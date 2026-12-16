@@ -59,6 +59,7 @@ async function page(path, label, title, description, content, script) {
   <link rel="icon" href="${base}mark.svg">
   <link rel="stylesheet" href="${base}style.css">
   <link rel="stylesheet" href="${base}guide.css">
+  <script type="module" src="${base}analytics.js"></script>
   ${script ? `<script type="module" src="${base}${script}"></script>` : ''}
 </head>
 <body>

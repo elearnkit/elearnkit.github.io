@@ -3,6 +3,26 @@
 GitHub Pages serves the static site from the `docs/` folder on `main`.
 Run `python3 -m http.server 8080 --directory docs` and open http://localhost:8080 to preview.
 
+## Analytics
+
+Production pages use the public Umami host and website ID in `docs/metrics.js`.
+The homepage, guides, specifications and dashboard send events directly to
+Umami's JSON API. The proxy currently rejects two headers used by the standard
+tracker. The recorder loads after Umami accepts the pageview and provides a
+session, except on URLs with a query string. Umami controls replay sampling
+and input masking. The site records
+navigation destinations, outbound domains and code-copy languages. Local
+previews, Do Not Track and Global Privacy Control disable analytics.
+
+The inspector loads no third-party scripts. For each user-selected ZIP it sends a single
+`inspection` event with a fixed format label (or `UNKNOWN`) and parse outcome
+(`success` or `failure`). Success means parsing returned metadata, even when
+validation found issues. The request uses a fixed page path and omits credentials,
+referrer, filenames, package contents, parser output and error details. Like any
+HTTP request, the server receives standard connection information. Sample ZIPs
+and offline inspections send nothing. If the analytics host changes, update
+the inspector's `connect-src` endpoint and the browser test too.
+
 ## Course package inspector
 
 Open [the inspector](https://elearnkit.dev/inspector/) or use
@@ -10,7 +30,7 @@ Open [the inspector](https://elearnkit.dev/inspector/) or use
 local worker. The worker reads selected ZIPs, runs the eLearnKit TypeScript
 parser and returns metadata and diagnostics. The page renders course values
 as text, including launch paths. It never renders course HTML, runs course
-scripts, uploads a file or sends analytics. The five sample ZIPs are generated
+scripts or uploads a file. The five sample ZIPs are generated
 from original examples in `scripts/samples.mjs` and included in the worker.
 
 The SCORM tree is a display aid built from the full parser response.

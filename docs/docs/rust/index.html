@@ -56,6 +56,9 @@ with <code>brew install elearnkit/tap/elearning-parser</code>. Homebrew uses pre
 Choose <code>macos-arm64</code> for Apple Silicon, <code>macos-x86_64</code> for Intel, <code>linux-arm64</code> or
 <code>linux-x86_64</code> for Linux, and <code>windows-x86_64</code> for Windows. Verify the archive
 against <code>SHA256SUMS</code> before extracting it.</p>
+<p>If you downloaded an archive, open a terminal in the extracted directory.
+Use <code>./elearning-parser</code> on Linux or macOS, or <code>.\elearning-parser.exe</code> in
+PowerShell, in place of <code>elearning-parser</code> in the commands below.</p>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code>. Skip the first line
 if you installed with Homebrew or downloaded the CLI.</p>
 <div class="code"><pre><code class="language-sh"><span class="hljs-built_in">cargo</span> install elearning-parser <span class="hljs-attr">--version</span> 0.2.0 <span class="hljs-attr">--locked</span>
@@ -129,7 +132,7 @@ during the call. Protocol 4 returns full JSON and protocol 3 returns the summary
 </code></pre>
 </div><p>See the <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/tests/consumer.c">complete C example</a>
 and <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#limits-and-checks">input limits</a>.</p>
-<h2 id="use-custom-storage">Use custom storage</h2>
+<div id="preview-custom-storage"></div><h2 id="use-custom-storage">Use custom storage</h2>
 <p>The <a href="https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#caller-provided-storage">storage API</a>
 supports caller-provided packages. <code>parse_access</code> borrows a provider that implements the <code>FileAccess</code> trait.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache

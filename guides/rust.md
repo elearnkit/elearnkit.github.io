@@ -8,6 +8,10 @@ Choose `macos-arm64` for Apple Silicon, `macos-x86_64` for Intel, `linux-arm64` 
 `linux-x86_64` for Linux, and `windows-x86_64` for Windows. Verify the archive
 against `SHA256SUMS` before extracting it.
 
+If you downloaded an archive, open a terminal in the extracted directory.
+Use `./elearning-parser` on Linux or macOS, or `.\elearning-parser.exe` in
+PowerShell, in place of `elearning-parser` in the commands below.
+
 Save [the sample ZIP](../reading-maps.zip) as `course.zip`. Skip the first line
 if you installed with Homebrew or downloaded the CLI.
 
@@ -102,6 +106,8 @@ void inspect(const uint8_t *bytes, size_t length) {
 
 See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/tests/consumer.c)
 and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#limits-and-checks).
+
+<div id="preview-custom-storage"></div>
 
 ## Use custom storage
 

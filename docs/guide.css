@@ -137,3 +137,9 @@ caption { text-align: left; font-weight: 600; font-size: 1.12rem }
   #performance th:first-child { position: sticky; left: 0; background: var(--mint); min-width: 8rem }
   #performance .latency { min-width: 5rem }
 }
+#performance #history th:first-child { min-width: 13rem }
+#performance #history small { margin-top: .25rem }
+#performance #history td { min-width: 6rem }
+@media (max-width: 600px) {
+  #performance #history th:first-child { min-width: 9rem; max-width: 9rem }
+}

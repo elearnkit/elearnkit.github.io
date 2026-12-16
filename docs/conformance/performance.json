@@ -1,0 +1,127 @@
+{
+  "host": [
+    "Linux",
+    "x86_64",
+    "AMD EPYC 9V45 96-Core Processor"
+  ],
+  "rounds": 5,
+  "spec": "8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a",
+  "packages": 378,
+  "results": {
+    "Java": {
+      "runtime": "openjdk 17.0.21.1 2026-11-17",
+      "revision": "aa51b7ec1cdced4d3ba70cac547f8f4cd37e7c0e",
+      "first": {
+        "n": 5,
+        "medianMs": 522.15028,
+        "p95Ms": 542.45671
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.79653,
+        "p95Ms": 2.69227
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.71159,
+        "p95Ms": 2.4063
+      }
+    },
+    "Python": {
+      "runtime": "Python 3.14.4",
+      "revision": "bc1f44d41de86b18125198c6e661dd65a52db1de",
+      "first": {
+        "n": 5,
+        "medianMs": 44.04657,
+        "p95Ms": 46.77743
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.64628,
+        "p95Ms": 1.06427
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.61821,
+        "p95Ms": 0.92151
+      }
+    },
+    "TypeScript / Node": {
+      "runtime": "v24.22.3",
+      "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+      "first": {
+        "n": 5,
+        "medianMs": 71.84973,
+        "p95Ms": 77.10094
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.37005,
+        "p95Ms": 0.75008
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.67093,
+        "p95Ms": 1.64735
+      }
+    },
+    "TypeScript / Deno": {
+      "runtime": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+      "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+      "first": {
+        "n": 5,
+        "medianMs": 57.36408,
+        "p95Ms": 103.8875
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.43068,
+        "p95Ms": 0.75978
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.64531,
+        "p95Ms": 1.40861
+      }
+    },
+    "TypeScript / Bun": {
+      "runtime": "1.4.5",
+      "revision": "ecfdec2dea85fe684c1e37cccfa38343cdb9d799",
+      "first": {
+        "n": 5,
+        "medianMs": 50.65261,
+        "p95Ms": 62.66638
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.28981,
+        "p95Ms": 0.54127
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.45001,
+        "p95Ms": 1.2676
+      }
+    },
+    "Rust": {
+      "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "revision": "04950d8e426140dcefbd3031bb69589dcca417db",
+      "first": {
+        "n": 5,
+        "medianMs": 1.46875,
+        "p95Ms": 1.62335
+      },
+      "directory": {
+        "n": 1890,
+        "medianMs": 0.07566,
+        "p95Ms": 0.2032
+      },
+      "zip": {
+        "n": 1890,
+        "medianMs": 0.07784,
+        "p95Ms": 0.20192
+      }
+    }
+  },
+  "workload": "34ca5e8fd13229ce62383b533fbdc007588bff26f07ef01e78a7f715e6837aef"
+}

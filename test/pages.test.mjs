@@ -112,3 +112,33 @@ test('pages have valid local links, responsive navigation, search, copy and live
   }
   assert.deepEqual(failures, []);
 });
+
+test('the performance table covers each timed runtime and both package forms', async () => {
+  const data = JSON.parse(await readFile('docs/conformance/performance.json', 'utf8'));
+  const page = await readFile('docs/conformance/index.html', 'utf8');
+  assert.deepEqual(Object.keys(data.results).sort(), [
+    'Java', 'Python', 'Rust', 'TypeScript / Bun', 'TypeScript / Deno', 'TypeScript / Node',
+  ]);
+  for (const [name, row] of Object.entries(data.results)) {
+    assert.ok(page.includes(name + '<small>'));
+    assert.equal(row.first.n, data.rounds);
+    assert.match(row.revision, /^[a-f0-9]{40}$/);
+    for (const kind of ['directory', 'zip']) {
+      const stats = row[kind];
+      assert.equal(stats.n, data.rounds * data.packages);
+      assert.ok(stats.medianMs > 0 && stats.p95Ms >= stats.medianMs);
+      assert.ok(page.includes(stats.medianMs.toFixed(3)));
+    }
+  }
+});
+
+test('inspector release link and worker cache key match the installed parser', async () => {
+  const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+  const version = pkg.dependencies['@elearnkit/elearning-parser'];
+  const page = await readFile('docs/inspector/index.html', 'utf8');
+  const script = await readFile('docs/inspector/inspector.js', 'utf8');
+  assert.ok(page.includes(`releases/tag/v${version}"`));
+  assert.ok(page.includes(`TypeScript parser ${version} `));
+  assert.ok(page.includes(`inspector.js?v=${version}"`));
+  assert.ok(script.includes(`vendor/parser.js?v=${version}'`));
+});

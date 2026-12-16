@@ -1,13 +1,13 @@
 ## Install the wheel
 
 Use Python 3.11 or later. Install the tested wheel from the
-[0.1.0 release](https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.0).
+[0.1.1 release](https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.1).
 The parser uses the standard library at runtime.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.0/elearnkit_parser-0.1.0-py3-none-any.whl#sha256=2b9efac0fa5ba4ea54a78da42427e52c5470f25d18d84398cf8a2d78f085cf59
+python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.1/elearnkit_parser-0.1.1-py3-none-any.whl#sha256=5210b9543e2e294ee196467d5b3a3c0ce19933b2dfeea4b2abbe6e9a868cdc14
 ```
 
 ## Inspect a package

@@ -13,15 +13,17 @@
 }
 :root[data-theme="light"] { color-scheme: light }
 :root[data-theme="dark"] { color-scheme: dark }
-#theme {
-  font: inherit;
+.nav-actions { display: flex; align-items: center; gap: .25rem }
+.nav-actions a, #theme {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
   color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--control);
-  border-radius: .5rem;
-  cursor: pointer;
-  padding: .4rem .55rem;
 }
+.nav-actions a, #theme:not([hidden]) { display: grid; place-items: center }
+#theme { padding: 0; background: var(--paper); border: 1px solid var(--line); cursor: pointer }
+.nav-actions a:hover, #theme:hover { color: var(--accent); background: var(--mint) }
+#theme[aria-pressed="false"] .sun, #theme[aria-pressed="true"] .moon { display: none }
 .skip {
   position: absolute;
   z-index: 1;
@@ -70,4 +72,9 @@ header nav a[aria-current] { text-decoration: underline 3px var(--highlight); te
 @media(max-width: 790px) {
   header { flex-direction: column; align-items: start; gap: .9rem; padding: 1rem 0 }
   header nav { gap: .6rem 1rem; font-size: .89rem }
+}
+@media (max-width: 790px) {
+  header { position: relative }
+  .nav-actions { position: absolute; top: .75rem; right: 0 }
+  header nav { font-size: clamp(.8rem, 4vw, .89rem); column-gap: clamp(.45rem, 3vw, 1rem) }
 }

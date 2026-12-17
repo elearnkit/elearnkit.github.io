@@ -32,10 +32,11 @@ the inspector's `connect-src` endpoint and the browser test too.
 
 ## Appearance and accessibility
 
-The header follows the system color scheme by default. Choosing light or dark
-stores only the theme preference in this browser under `elearnkit-theme`.
-Selecting the system theme clears the override. If storage is blocked, the
-selection applies to the current page.
+The header follows the system color scheme by default. The moon switches to
+dark mode and the sun switches to light mode. The toggle saves the chosen
+theme under `elearnkit-theme` in this browser. With storage blocked the
+choice applies to the current page. Clearing the preference restores system
+behavior.
 
 Run `node --test test/accessibility.test.mjs` after installing the test
 dependencies and Chromium. The existing `npm test` CI step includes these

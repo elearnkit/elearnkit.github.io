@@ -90,9 +90,9 @@
   </div></div>
   <h2>Reading the results</h2>
   <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
-  <p>The matrix counts directory and ZIP checks. Draft 7 separately tests
-    <a href="../spec/0.6.0-draft.7/#independent-parser-operations-draft">independent parser operations</a>
-    and <a href="../spec/0.6.0-draft.7/#file-access-profile-draft">custom storage and caching</a>.
+  <p>The matrix counts directory and ZIP checks. The specification also defines separate checks for
+    <a href="../spec/0.6.0-draft.8/#independent-parser-operations-draft">independent parser operations</a>
+    and <a href="../spec/0.6.0-draft.8/#file-access-profile-draft">custom storage and caching</a>.
     Those checks are outside the totals above.</p>
   <p>Results apply to the linked source commits and the tested cases. Registry releases may differ. Passing the matrix does not certify standards compliance.</p>
   <p><a href="../spec/">Read the specification →</a></p>
@@ -167,8 +167,9 @@
   </tr></tbody>
       </table>
   </div>
-  <p>The median is the middle time. For example, Java’s warm ZIP median was 0.350 ms.
-      Its p95 was 1.245 ms, meaning 95% of ZIP requests finished within that time.</p>
+  <p>The median is the middle time. The 95th percentile (p95) shows how long it took
+    to complete 95% of requests. For example, a p95 of 2 ms means that 95% of requests
+    finished in 2 ms or less.</p>
   <p>First ZIP includes startup and one SCORM 1.2 response. Each of 3 fresh processes
       ran 15 warm-up passes and 5 measured passes over 381 small synthetic packages, including invalid inputs.
       Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.</p>

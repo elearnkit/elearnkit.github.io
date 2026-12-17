@@ -102,9 +102,9 @@ course = parse_path(<span class="hljs-string">&quot;course.zip&quot;</span>)
 </tr>
 </tbody></table>
 </div><h2 id="export-json">Export JSON</h2>
-<p>Use <code>parse_path_json(&quot;course.zip&quot;)</code> from <code>elearnkit_parser</code> for the complete
-Java-compatible JSON, including the nested manifest and validation. Write the
-returned string directly to preserve the exact bytes in UTF-8.</p>
+<p>Use <code>parse_path_json(&quot;course.zip&quot;)</code> from <code>elearnkit_parser</code> to export the full
+JSON record, including the nested manifest and validation results. Write the
+returned string directly as UTF-8 to preserve field order and decimal formatting.</p>
 <p>Use <code>to_dict()</code> to get the summary for either metadata or a
 parse failure. This example works with the same local archive.</p>
 <div class="code"><pre><code class="language-python"><span class="hljs-keyword">import</span> json
@@ -125,7 +125,7 @@ or compare its output with the <a href="../../spec/">shared specification</a>.</
 adds a storage API beyond version 0.1.2 used in this guide. <code>parse_access_json</code> accepts a <code>FileAccess</code> provider that opens binary streams.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
 when the package changes. <code>ParserRegistry</code> lets you register your own detectors
-and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>
+and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft">file access contract</a>.</p>
 
 
     </article>

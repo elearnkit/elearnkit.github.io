@@ -111,8 +111,9 @@ export function renderBenchmark(performance, bundled, live = false, apple = fals
         <tbody>${timings.map(timingRow).join('')}</tbody>
       </table>
   </div>
-  <p>The median is the middle time. For example, Java’s warm ZIP median was ${performance.results.Java.zip.medianMs.toFixed(3)} ms.
-      Its p95 was ${performance.results.Java.zip.p95Ms.toFixed(3)} ms, meaning 95% of ZIP requests finished within that time.</p>
+  <p>The median is the middle time. The 95th percentile (p95) shows how long it took
+    to complete 95% of requests. For example, a p95 of 2 ms means that 95% of requests
+    finished in 2 ms or less.</p>
   <p>First ZIP includes startup and one SCORM 1.2 response. Each of ${performance.forks} fresh processes
       ran ${performance.warmups} warm-up passes and ${performance.rounds} measured passes over ${performance.packages} small synthetic packages, including invalid inputs.
       ${apple ? 'Peak RSS is unavailable on macOS.' : 'Peak RSS is the largest resident memory reading across these processes, including startup and excluding the separate asset test.'}</p>

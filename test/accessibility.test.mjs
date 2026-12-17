@@ -44,7 +44,12 @@ for (const mode of ['light', 'dark']) {
     }
     for (const file of pages) {
       await page.goto(origin + '/' + file);
-      assert.equal(await page.locator('#theme').inputValue(), 'system');
+      const toggle = page.getByRole('button', { name: 'Dark mode' });
+      assert.equal(await toggle.getAttribute('aria-pressed'), String(mode === 'dark'));
+      assert.ok(await toggle.locator(mode === 'dark' ? '.sun' : '.moon').isVisible());
+      const github = page.getByRole('link', { name: 'eLearnKit on GitHub', exact: true });
+      assert.equal(await github.getAttribute('href'), 'https://github.com/elearnkit');
+      assert.ok(await github.locator('svg').isVisible());
       assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor),
         mode === 'dark' ? 'rgb(11, 32, 30)' : 'rgb(250, 249, 241)');
       await page.addScriptTag({ url: origin + '/axe.min.js' });
@@ -72,10 +77,10 @@ for (const mode of ['light', 'dark']) {
 test('theme follows the OS, persists overrides and supports keyboard navigation', async t => {
   const page = await openSite(t, 'light');
   await page.goto(origin + '/');
-  const theme = page.getByRole('combobox', { name: 'Color theme' });
+  const theme = page.getByRole('button', { name: 'Dark mode' });
   const background = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
   const light = await background();
-  assert.equal(await theme.inputValue(), 'system');
+  assert.equal(await theme.getAttribute('aria-pressed'), 'false');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
   await page.keyboard.press('Enter');
@@ -83,19 +88,20 @@ test('theme follows the OS, persists overrides and supports keyboard navigation'
   await page.emulateMedia({ colorScheme: 'dark' });
   const dark = await background();
   assert.notEqual(dark, light);
-  await theme.selectOption('light');
+  assert.equal(await theme.getAttribute('aria-pressed'), 'true');
+  await theme.press('Space');
   assert.equal(await background(), light);
   await page.goto(origin + '/inspector/');
-  assert.equal(await theme.inputValue(), 'light');
+  assert.equal(await theme.getAttribute('aria-pressed'), 'false');
   assert.equal(await background(), light);
-  await theme.selectOption('dark');
+  await theme.press('Enter');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(origin + '/conformance/');
   assert.equal(await background(), dark);
-  await theme.selectOption('system');
+  await theme.click();
   assert.equal(await background(), light);
   await page.reload();
-  assert.equal(await theme.inputValue(), 'system');
+  assert.equal(await theme.getAttribute('aria-pressed'), 'false');
 });
 
 test('a blocked preference store still allows a page-local theme', async t => {
@@ -104,6 +110,6 @@ test('a blocked preference store still allows a page-local theme', async t => {
     get() { throw new Error('Storage unavailable'); },
   }));
   await page.goto(origin + '/docs/');
-  await page.locator('#theme').selectOption('dark');
+  await page.locator('#theme').click();
   assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
 });

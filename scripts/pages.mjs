@@ -28,18 +28,24 @@ const source = (draft, file) => git('show', draft.revision + ':' + file);
 const from = path => readFile(path, 'utf8');
 const navigation = { docs: 'Docs', inspector: 'Inspector', spec: 'Spec', conformance: 'Conformance' };
 
+const githubMark = (await from('scripts/octicons/mark-github-24.svg')).trim()
+  .replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ');
+
 function header(base, current) {
   return `<header>
     <a href="${base}" class="brand"><img src="${base}mark.svg" alt="" width="36" height="36">eLearnKit</a>
     <nav aria-label="Main">
       ${Object.entries(navigation).map(([path, label]) =>
         `<a href="${base}${path}/"${path === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
-      <a href="https://github.com/elearnkit">GitHub ↗</a>
-      <select id="theme" aria-label="Color theme" hidden>
-        <option value="system">System theme</option>
-        <option value="light">Light theme</option>
-        <option value="dark">Dark theme</option>
-      </select>
+      <div class="nav-actions">
+        <a href="https://github.com/elearnkit" aria-label="eLearnKit on GitHub" title="eLearnKit on GitHub">${githubMark}</a>
+        <button type="button" id="theme" aria-label="Dark mode" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="moon" d="M21 13a9 9 0 1 1-10-10A7.5 7.5 0 0 0 21 13Z"/>
+          </svg>
+        </button>
+      </div>
     </nav>
   </header>`;
 }

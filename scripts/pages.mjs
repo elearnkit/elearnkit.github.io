@@ -11,6 +11,7 @@ import { renderReport } from '../docs/conformance/report.js';
 const specRepo = 'https://github.com/elearnkit/elearning-parser-spec';
 const specRoot = process.env.PARSER_SPEC ?? '../elearning-parser-spec';
 const drafts = [
+  { version: '0.6.0-draft.8', revision: '89dd7561b5d35dfb190e346fad4a697b78ae8445', protocol: 4, profiles: true },
   { version: '0.6.0-draft.7', revision: '145598a621b1f3fcc4ccf386b421fc02fe7ec97f', protocol: 4, profiles: true },
   { version: '0.6.0-draft.6', revision: 'aa2e8474a955216b39f850b7551de6689d603372', protocol: 4 },
   { version: '0.6.0-draft.5', revision: '8101f55eb5c6dc0d0ee1fdb1d5ebaaeef9a49f0a', protocol: 4 },
@@ -99,10 +100,10 @@ async function page(path, label, title, description, content, script) {
 }
 
 const guides = [
-  ['java', 'Java', 'Maven Central · 1.2.3', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
-  ['typescript', 'TypeScript', 'TypeScript 0.4.2', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
-  ['rust', 'Rust', 'Rust 0.2.0', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
+  ['java', 'Java', 'Java 1.2.3', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
   ['python', 'Python', 'Python 0.1.2', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
+  ['rust', 'Rust', 'Rust 0.2.0', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.4.2', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
 ];
 
 // Shell grammars recognize built-ins but leave external programs such as cargo plain.
@@ -218,6 +219,12 @@ for (const draft of drafts) {
     if (version === '0.6.0-draft.7' && (name === 'contract' || name === 'coverage')) {
       text = text.replace('0.6.0-draft.6', version);
     }
+    // Keep the archived draft's source link and use the corrected terminology in its web edition.
+    if (version === '0.6.0-draft.7' && name === 'capabilities') {
+      text = text.replace('the Java output', 'the expected protocol 4 response')
+        .replace('default Java fixture outputs', 'default fixture outputs')
+        .replace('whose Java response', 'whose expected protocol 4 response');
+    }
     if (name === 'capabilities' || name === 'storage') {
       const setup = `From the [pinned spec checkout](${specRepo}/tree/${revision}), ` +
         `[install the runner dependencies](${specRepo}/blob/${revision}/README.md#run-the-checks) with Python 3.11 or later. Run the command from the repository root.`;
@@ -229,7 +236,7 @@ for (const draft of drafts) {
   const credit = `<div class="credit">“eLearnKit Parser Specification” by eLearnKit contributors.
     <a href="${specRepo}/tree/${revision}/specification">Source at ${revision.slice(0, 8)} ↗</a>.
     Prose licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-    Combined and reformatted for the web with section links and updated navigation.
+    Combined and reformatted for the web with section links and updated navigation.${version === '0.6.0-draft.7' ? ' The web edition corrects the draft labels and clarifies references to expected responses.' : ''}
     <a href="../../docs/Apache-2.0.txt">Apache 2.0</a> covers examples, fixtures, schemas and code.</div>`;
   await page('spec/' + version, `<a href="../">All drafts</a> / Protocol ${protocol}`,
     'Parser specification', `${version} · ${draft.cases} course packages · ${draft.cases * (protocol >= 4 ? 4 : 2)} directory and ZIP checks per implementation`,
@@ -284,9 +291,9 @@ await page('conformance', 'Compatibility matrix', 'Parser conformance',
   <div id="report">${renderReport(snapshot)}</div>
   <h2>Reading the results</h2>
   <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
-  <p>The matrix counts directory and ZIP checks. Draft 7 separately tests
-    <a href="../spec/0.6.0-draft.7/#independent-parser-operations-draft">independent parser operations</a>
-    and <a href="../spec/0.6.0-draft.7/#file-access-profile-draft">custom storage and caching</a>.
+  <p>The matrix counts directory and ZIP checks. The specification also defines separate checks for
+    <a href="../spec/${latest.version}/#independent-parser-operations-draft">independent parser operations</a>
+    and <a href="../spec/${latest.version}/#file-access-profile-draft">custom storage and caching</a>.
     Those checks are outside the totals above.</p>
   <p>Results apply to the linked source commits and the tested cases. Registry releases may differ. Passing the matrix does not certify standards compliance.</p>
   <p><a href="../spec/">Read the specification →</a></p>

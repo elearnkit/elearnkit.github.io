@@ -112,7 +112,7 @@ overwriting a newer selection.</p>
 </code></pre>
 </div><p><a href="../../inspector/">Try the full inspector</a> for the same flow with drag and drop,
 course structure and a JSON download.</p>
-<p>For the complete Java-compatible record, import <code>parseZipJson</code> from
+<p>To export the full JSON record, import <code>parseZipJson</code> from
 <code>@elearnkit/elearning-parser/zip</code> and call <code>await parseZipJson(file)</code>.
 Save the returned string directly to preserve the exact JSON, including
 nested manifest data, validation and decimal formatting.</p>
@@ -200,7 +200,7 @@ If metadata is available, check <code>errors</code> before accepting the package
 adds a storage API beyond version 0.4.2 used in this guide. <code>parseRemoteJson</code> accepts a <code>FileAccess</code> provider with asynchronous reads. The existing <code>PackageStorage</code> adapter still works.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
 when the package changes. <code>ParserRegistry</code> lets you register your own detectors
-and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft">file access contract</a>.</p>
+and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft">file access contract</a>.</p>
 
 
     </article>

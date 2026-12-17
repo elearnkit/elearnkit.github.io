@@ -764,7 +764,7 @@ able to distinguish skipped validation from a successful validation result.</p>
 maps package-relative names to decoded text. Return one LF-terminated array
 containing the detected type (or null), metadata JSON string and validation
 JSON string. Call each public operation individually. The runner checks detection
-only when the Java output identifies a type. For both other operations it checks
+only when the expected protocol 4 response identifies a type. For both other operations it checks
 every record, retaining the original numeric spelling and field order.</p>
 <h3 id="options">Options</h3>
 <p>Options are per invocation. Defaults preserve existing responses. An explicit
@@ -776,7 +776,7 @@ error before loading external metadata. AICC tables retain their existing limits
 its total uncompressed size, return that byte count in <code>sizeOnDisk</code>. Retain -1
 for unknown sizes or disabled calculation. Never fetch media to estimate the
 size. The <a href="#file-access-profile-draft">storage runner</a> checks both options using a recording
-provider. These are draft requirements beyond the default Java fixture outputs.</p>
+provider. These are draft requirements beyond the default fixture outputs.</p>
 <h3 id="detector-and-parser-registration">Detector and parser registration</h3>
 <p>A registry owns its registrations. Default detectors run in descending priority
 order, with SCORM at 100, cmi5 at 90, AICC at 80 and Tin Can at 40. Preserve
@@ -791,7 +791,7 @@ Custom parsers receive the provider and current options. The application&#39;s
 custom type names are outside the canonical protocol 4 type set.</p>
 <p>Native tests cover registration, priority, stable ties, replacement, removal,
 failure and isolation. The storage runner checks default registry dispatch for
-every record whose Java response contains metadata.</p>
+every record whose expected protocol 4 response contains metadata.</p>
 <h2 id="file-access-profile-draft">File access profile (draft)</h2>
 <p>A parser advertising this profile must expose a public entry point for caller-owned
 storage. An application can supply a package root, recursive directory listing,
@@ -855,7 +855,7 @@ Native tests exercise eviction, failed reads, cancellation and byte limits.</p>
       <div class="credit">“eLearnKit Parser Specification” by eLearnKit contributors.
     <a href="https://github.com/elearnkit/elearning-parser-spec/tree/145598a621b1f3fcc4ccf386b421fc02fe7ec97f/specification">Source at 145598a6 ↗</a>.
     Prose licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-    Combined and reformatted for the web with section links and updated navigation.
+    Combined and reformatted for the web with section links and updated navigation. The web edition corrects the draft labels and clarifies references to expected responses.
     <a href="../../docs/Apache-2.0.txt">Apache 2.0</a> covers examples, fixtures, schemas and code.</div>
     </article>
   </div>

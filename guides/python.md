@@ -41,9 +41,9 @@ Expect **Reading maps** and the launch URL `units/map.html?view=grid&page=1`.
 
 ## Export JSON
 
-Use `parse_path_json("course.zip")` from `elearnkit_parser` for the complete
-Java-compatible JSON, including the nested manifest and validation. Write the
-returned string directly to preserve the exact bytes in UTF-8.
+Use `parse_path_json("course.zip")` from `elearnkit_parser` to export the full
+JSON record, including the nested manifest and validation results. Write the
+returned string directly as UTF-8 to preserve field order and decimal formatting.
 
 Use `to_dict()` to get the summary for either metadata or a
 parse failure. This example works with the same local archive.
@@ -72,4 +72,4 @@ The [development version](https://github.com/elearnkit/elearning-parser-python/b
 adds a storage API beyond version 0.1.2 used in this guide. `parse_access_json` accepts a `FileAccess` provider that opens binary streams.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
-and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft).
+and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft).

@@ -115,4 +115,4 @@ The [storage API](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0
 supports caller-provided packages. `parse_access` borrows a provider that implements the `FileAccess` trait.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
-and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft).
+and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft).

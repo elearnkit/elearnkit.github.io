@@ -69,7 +69,7 @@ overwriting a newer selection.
 [Try the full inspector](../../inspector/) for the same flow with drag and drop,
 course structure and a JSON download.
 
-For the complete Java-compatible record, import `parseZipJson` from
+To export the full JSON record, import `parseZipJson` from
 `@elearnkit/elearning-parser/zip` and call `await parseZipJson(file)`.
 Save the returned string directly to preserve the exact JSON, including
 nested manifest data, validation and decimal formatting.
@@ -149,4 +149,4 @@ The [development version](https://github.com/elearnkit/elearning-parser-typescri
 adds a storage API beyond version 0.4.2 used in this guide. `parseRemoteJson` accepts a `FileAccess` provider with asynchronous reads. The existing `PackageStorage` adapter still works.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
-and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.7/#file-access-profile-draft).
+and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft).

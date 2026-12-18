@@ -64,14 +64,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-java
-          ref: a09ebc723837a7540e43bd0ee75c3b679d503c0b
+          ref: b68f0be118a2a469a50c06dd0e098e5e29f8df15 # v1.2.4 Maven wrapper
           path: java-parser
           sparse-checkout: .mvn
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-typescript
-          ref: 607ff055b994fe7429270fe4da4676982a8a5728 # v0.4.2 workerd harness
+          ref: e5cdb4c1e3608d5b0d7411c47b4ca53510b3abcb # v0.5.2 workerd harness
           path: ts-parser
           persist-credentials: false
       - run: npm run test:guides

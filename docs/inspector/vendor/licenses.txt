@@ -1,4 +1,4 @@
-@elearnkit/elearning-parser 0.4.2
+@elearnkit/elearning-parser 0.5.2
 
                                  Apache License
                            Version 2.0, January 2004

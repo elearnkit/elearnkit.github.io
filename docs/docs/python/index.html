@@ -35,7 +35,7 @@
   </header>
   <main id="main">
     <div class="lead">
-      <p class="label"><a href="../">Docs</a> / Python 0.1.2</p>
+      <p class="label"><a href="../">Docs</a> / Python 0.2.0</p>
       <h1>Python parser<span>.</span></h1>
       <p>Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.</p>
     </div>
@@ -50,16 +50,16 @@
         <a class="level-2" href="#choose-an-input">Choose an input</a>
         <a class="level-2" href="#export-json">Export JSON</a>
         <a class="level-2" href="#handle-failures">Handle failures</a>
-        <a class="level-2" href="#preview-custom-storage">Preview custom storage</a>
+        <a class="level-2" href="#custom-storage">Custom storage</a>
       </nav>
     </aside>
     <article><h2 id="install-the-wheel">Install the wheel</h2>
 <p>Use Python 3.11 or later. Install the tested wheel from the
-<a href="https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.2">0.1.2 release</a>.
+<a href="https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.2.0">0.2.0 release</a>.
 The parser uses the standard library at runtime.</p>
 <div class="code"><pre><code class="language-sh"><span class="hljs-built_in">python3</span> <span class="hljs-attr">-m</span> venv .venv
 <span class="hljs-built_in">.</span> .venv/bin/activate
-<span class="hljs-built_in">python</span> <span class="hljs-attr">-m</span> pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.2/elearnkit_parser-0.1.2-py3-none-any.whl#sha256=13a8674856fafeaf2ff825c44356acf268547bf5000c04379d4cbd6b50a550d4
+<span class="hljs-built_in">python</span> <span class="hljs-attr">-m</span> pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.2.0/elearnkit_parser-0.2.0-py3-none-any.whl#sha256=b38f949a1c2c214519b39e629d6949ec3aeb8f0162f0ddb03a1683803cde885d
 </code></pre>
 </div><h2 id="inspect-a-package">Inspect a package</h2>
 <p>Save <a href="../reading-maps.zip">the sample ZIP</a> as <code>course.zip</code> next to this script.
@@ -120,9 +120,9 @@ course = parse_bytes(Path(<span class="hljs-string">&quot;course.zip&quot;</span
 can still report errors, so check <code>errors</code> before importing a course.</p>
 <p>Read the <a href="https://github.com/elearnkit/elearning-parser-python">Python source</a>
 or compare its output with the <a href="../../spec/">shared specification</a>.</p>
-<h2 id="preview-custom-storage">Preview custom storage</h2>
-<p>The <a href="https://github.com/elearnkit/elearning-parser-python/blob/f4979704727d409c10f11664308953208d36bdcb/README.md#caller-provided-storage">development version</a>
-adds a storage API beyond version 0.1.2 used in this guide. <code>parse_access_json</code> accepts a <code>FileAccess</code> provider that opens binary streams.
+<div id="preview-custom-storage"></div><h2 id="custom-storage">Custom storage</h2>
+<p>The <a href="https://github.com/elearnkit/elearning-parser-python/blob/v0.2.0/README.md#caller-provided-storage">storage API</a> lets you read a package from your own storage.
+<code>parse_access_json</code> accepts a <code>FileAccess</code> provider that opens binary streams.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache
 when the package changes. <code>ParserRegistry</code> lets you register your own detectors
 and parsers. See the <a href="https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft">file access contract</a>.</p>

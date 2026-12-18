@@ -44,7 +44,7 @@
   <div id="report"><div class="summary">
     <div><p class="label">Matching implementations</p><b>4 of 4</b></div>
     <div><p class="label">Checks per parser</p><b>1524</b></div>
-    <div><p class="label">Specification</p><a href="https://github.com/elearnkit/elearning-parser-spec/tree/145598a621b1f3fcc4ccf386b421fc02fe7ec97f">0.6.0-draft.7 ↗</a></div>
+    <div><p class="label">Specification</p><a href="https://github.com/elearnkit/elearning-parser-spec/tree/89dd7561b5d35dfb190e346fad4a697b78ae8445">0.6.0-draft.8 ↗</a></div>
   </div>
   <div class="scroll" tabindex="0" role="region" aria-label="Scrollable results">
     <table>
@@ -81,12 +81,12 @@
     <span aria-hidden="true">✓</span> 1524 / 1524</td><td class="match">
     <span aria-hidden="true">✓</span> 1524 / 1524</td><td class="match">
     <span aria-hidden="true">✓</span> 1524 / 1524</td></tr>
-      <tr><th scope="row">Source commit</th><td><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0"><code>ae3ad899</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb"><code>f4979704</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-rust/commit/7d64783c46d350e412b0a7e779cd49d378a83895"><code>7d64783c</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e"><code>f01a5416</code></a></td></tr></tfoot>
+      <tr><th scope="row">Source commit</th><td><a href="https://github.com/elearnkit/elearning-parser-java/commit/b6608a3fc1584782750e270a69b43b2ff745b133"><code>b6608a3f</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-python/commit/fc999289949de8aa52018bd4582d89360ba4e0da"><code>fc999289</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-rust/commit/3f4ee91e81dd3a43b160e883dfc7da8eefb002ba"><code>3f4ee91e</code></a></td><td><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ec93e6e4f67c8c1c37753a1ea31b3e3f810ece45"><code>ec93e6e4</code></a></td></tr></tfoot>
     </table>
   </div>
-  <div class="provenance"><time datetime="2026-12-16T20:06:55Z">2026-12-16 · 20:06:55 UTC</time>
-    <span>Spec <a href="https://github.com/elearnkit/elearning-parser-spec/commit/145598a621b1f3fcc4ccf386b421fc02fe7ec97f"><code>145598a6</code></a></span>
-    <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892628219">Workflow #49892628219 ↗</a>
+  <div class="provenance"><time datetime="2026-12-18T13:10:15Z">2026-12-18 · 13:10:15 UTC</time>
+    <span>Spec <a href="https://github.com/elearnkit/elearning-parser-spec/commit/89dd7561b5d35dfb190e346fad4a697b78ae8445"><code>89dd7561</code></a></span>
+    <a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/50301868288">Workflow #50301868288 ↗</a>
   </div></div>
   <h2>Reading the results</h2>
   <p>Each cell shows passed checks out of total checks. Protocol 4 checks the summary and full JSON for both a directory and a ZIP, giving four checks per package. Earlier drafts check only the summary for each input form. Detection includes ambiguous and unsupported inputs.</p>
@@ -105,10 +105,10 @@
     </select>
   </label>
   <p id="benchmark-status" role="status">Bundled benchmark</p>
-  <div id="benchmark" data-run="49892633612">
+  <div id="benchmark" data-run="50284742740">
 
   <p>Each timing includes reading one course package, parsing it and returning the complete JSON response. Every response matched the expected bytes.</p>
-  <p><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a> · Linux · x86_64 · AMD EPYC 9V45 96-Core Processor</p>
+  <p><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/50284742740">2026-12-18 11:21 UTC</a> · Linux · x86_64 · Intel(R) Xeon(R) 6975P-C</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Runtime performance">
       <table>
         <caption>Time to return full JSON for one package
@@ -124,46 +124,46 @@
         </tr></thead>
         <tbody><tr>
       <th scope="row">Java<small>openjdk 17.0.21.1 2026-11-17</small></th>
-      <td>560.94 ms</td>
-      <td>0.392 ms</td>
-      <td><span class="latency" style="--width:47.82%">0.350 ms</span></td>
-      <td>1.245 ms</td>
-      <td>475.0 MiB</td>
+      <td>517.16 ms</td>
+      <td>0.396 ms</td>
+      <td><span class="latency" style="--width:46.30%">0.384 ms</span></td>
+      <td>0.961 ms</td>
+      <td>444.3 MiB</td>
   </tr><tr>
       <th scope="row">Python<small>Python 3.14.4</small></th>
-      <td>51.97 ms</td>
-      <td>0.639 ms</td>
-      <td><span class="latency" style="--width:89.42%">0.654 ms</span></td>
-      <td>1.008 ms</td>
-      <td>19.1 MiB</td>
+      <td>43.95 ms</td>
+      <td>0.621 ms</td>
+      <td><span class="latency" style="--width:76.79%">0.637 ms</span></td>
+      <td>0.959 ms</td>
+      <td>19.2 MiB</td>
   </tr><tr>
-      <th scope="row">TypeScript / Node<small>v24.22.3</small></th>
-      <td>84.79 ms</td>
-      <td>0.399 ms</td>
-      <td><span class="latency" style="--width:93.96%">0.688 ms</span></td>
-      <td>1.539 ms</td>
-      <td>244.3 MiB</td>
+      <th scope="row">TypeScript / Node<small>v24.24.0</small></th>
+      <td>78.49 ms</td>
+      <td>0.423 ms</td>
+      <td><span class="latency" style="--width:88.21%">0.732 ms</span></td>
+      <td>1.535 ms</td>
+      <td>245.6 MiB</td>
   </tr><tr>
       <th scope="row">TypeScript / Deno<small>deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)</small></th>
-      <td>63.37 ms</td>
-      <td>0.450 ms</td>
-      <td><span class="latency" style="--width:100.00%">0.732 ms</span></td>
-      <td>1.499 ms</td>
-      <td>186.8 MiB</td>
+      <td>60.79 ms</td>
+      <td>0.500 ms</td>
+      <td><span class="latency" style="--width:100.00%">0.830 ms</span></td>
+      <td>1.578 ms</td>
+      <td>189.5 MiB</td>
   </tr><tr>
       <th scope="row">TypeScript / Bun<small>1.4.5</small></th>
-      <td>54.98 ms</td>
-      <td>0.327 ms</td>
-      <td><span class="latency" style="--width:67.13%">0.491 ms</span></td>
-      <td>1.239 ms</td>
-      <td>124.1 MiB</td>
+      <td>53.12 ms</td>
+      <td>0.319 ms</td>
+      <td><span class="latency" style="--width:61.44%">0.510 ms</span></td>
+      <td>1.213 ms</td>
+      <td>122.8 MiB</td>
   </tr><tr>
       <th scope="row">Rust<small>rustc 1.100.1 (20ddd0171 2026-11-25)</small></th>
-      <td>1.97 ms</td>
-      <td>0.081 ms</td>
-      <td><span class="latency" style="--width:11.45%">0.084 ms</span></td>
-      <td>0.219 ms</td>
-      <td>5.4 MiB</td>
+      <td>1.58 ms</td>
+      <td>0.096 ms</td>
+      <td><span class="latency" style="--width:12.29%">0.102 ms</span></td>
+      <td>0.260 ms</td>
+      <td>5.7 MiB</td>
   </tr></tbody>
       </table>
   </div>
@@ -179,7 +179,7 @@
   <div class="scroll" tabindex="0" role="region" aria-label="Asset size comparison">
       <table id="assets"><caption>Warm ZIP median by added asset size <small>Milliseconds per package · Lower is faster</small></caption>
         <thead><tr><th scope="col">Runtime</th><th scope="col">1 MiB</th><th scope="col">10 MiB</th><th scope="col">100 MiB</th></tr></thead>
-        <tbody><tr><th scope="row">Java</th><td>0.121 ms</td><td>0.121 ms</td><td>0.120 ms</td></tr><tr><th scope="row">Python</th><td>0.520 ms</td><td>0.516 ms</td><td>0.524 ms</td></tr><tr><th scope="row">TypeScript / Node</th><td>0.890 ms</td><td>0.867 ms</td><td>0.877 ms</td></tr><tr><th scope="row">TypeScript / Deno</th><td>0.872 ms</td><td>0.842 ms</td><td>0.850 ms</td></tr><tr><th scope="row">TypeScript / Bun</th><td>0.640 ms</td><td>0.674 ms</td><td>0.700 ms</td></tr><tr><th scope="row">Rust</th><td>0.060 ms</td><td>0.060 ms</td><td>0.060 ms</td></tr></tbody>
+        <tbody><tr><th scope="row">Java</th><td>0.141 ms</td><td>0.123 ms</td><td>0.128 ms</td></tr><tr><th scope="row">Python</th><td>0.544 ms</td><td>0.539 ms</td><td>0.549 ms</td></tr><tr><th scope="row">TypeScript / Node</th><td>0.977 ms</td><td>1.010 ms</td><td>1.018 ms</td></tr><tr><th scope="row">TypeScript / Deno</th><td>0.970 ms</td><td>1.008 ms</td><td>0.978 ms</td></tr><tr><th scope="row">TypeScript / Bun</th><td>0.568 ms</td><td>0.552 ms</td><td>0.538 ms</td></tr><tr><th scope="row">Rust</th><td>0.071 ms</td><td>0.072 ms</td><td>0.071 ms</td></tr></tbody>
       </table>
   </div>
   <h3>Benchmark history</h3>
@@ -189,7 +189,39 @@
   <div class="scroll" tabindex="0" role="region" aria-label="Benchmark history">
       <table id="history"><caption>Warm ZIP median by run <small>Milliseconds per package · Newest first</small></caption>
         <thead><tr><th scope="col">Run and workload</th><th scope="col">Java</th><th scope="col">Python</th><th scope="col">TypeScript / Node</th><th scope="col">TypeScript / Deno</th><th scope="col">TypeScript / Bun</th><th scope="col">Rust</th></tr></thead>
-        <tbody><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a>
+        <tbody><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/50284742740">2026-12-18 11:21 UTC</a>
+          <small>Intel(R) Xeon(R) 6975P-C · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.384 ms<small>-2.3%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/b6608a3fc1584782750e270a69b43b2ff745b133">b6608a3</a></small></td><td>0.637 ms<small>+0.2%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/fc999289949de8aa52018bd4582d89360ba4e0da">v0.2.0</a></small></td><td>0.732 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ec93e6e4f67c8c1c37753a1ea31b3e3f810ece45">v0.5.0</a></small></td><td>0.830 ms<small>+0.4%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ec93e6e4f67c8c1c37753a1ea31b3e3f810ece45">v0.5.0</a></small></td><td>0.510 ms<small>+1.7%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/ec93e6e4f67c8c1c37753a1ea31b3e3f810ece45">v0.5.0</a></small></td><td>0.102 ms<small>+4.5%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/3f4ee91e81dd3a43b160e883dfc7da8eefb002ba">3f4ee91</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/50044660944">2026-12-17 11:42 UTC</a>
+          <small>AMD EPYC 7763 64-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.483 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/56c88ce266aabbe3ec875dfc8e284341ee3d521b">56c88ce</a></small></td><td>0.970 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb">f497970</a></small></td><td>1.009 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>1.046 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.693 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.135 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/288c76ab708f8b384b9c945b51a0344c6e7d2789">v0.2.0</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49910289082">2026-12-16 21:33 UTC</a>
+          <small>Intel(R) Xeon(R) 6975P-C · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.393 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.636 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb">f497970</a></small></td><td>0.770 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.826 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.501 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.098 ms
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/288c76ab708f8b384b9c945b51a0344c6e7d2789">v0.2.0</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49898823367">2026-12-16 20:36 UTC</a>
+          <small>AMD EPYC 9V45 96-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
+          <td>0.266 ms<small>-24.0%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.552 ms<small>-15.6%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-python/commit/f4979704727d409c10f11664308953208d36bdcb">f497970</a></small></td><td>0.600 ms<small>-12.7%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.644 ms<small>-12.0%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.409 ms<small>-16.7%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-typescript/commit/f01a54164072adbb2c4602e449c58330e2b4779e">f01a541</a></small></td><td>0.070 ms<small>-16.9%</small>
+      <small><a href="https://github.com/elearnkit/elearning-parser-rust/commit/7d64783c46d350e412b0a7e779cd49d378a83895">7d64783</a></small></td></tr><tr><th scope="row"><a href="https://github.com/elearnkit/elearning-parser-conformance/actions/runs/49892633612">2026-12-16 20:06 UTC</a>
           <small>AMD EPYC 9V45 96-Core Processor · 381 packages · 3 × 5 passes · 15 warm-up</small></th>
           <td>0.350 ms
       <small><a href="https://github.com/elearnkit/elearning-parser-java/commit/ae3ad8996e7e4b3425d7b85ecd3710e509ea72c0">ae3ad89</a></small></td><td>0.654 ms

@@ -86,6 +86,8 @@ test('theme follows the OS, persists overrides and supports keyboard navigation'
   await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash, '#main');
   await page.emulateMedia({ colorScheme: 'dark' });
+  // CSS updates before the media query change event synchronizes the button.
+  await page.locator('#theme[aria-pressed="true"]').waitFor({ timeout: 5000 });
   const dark = await background();
   assert.notEqual(dark, light);
   assert.equal(await theme.getAttribute('aria-pressed'), 'true');

@@ -1,14 +1,14 @@
 ## Install the parser
 
 For Node.js 24, Bun, browser projects and Cloudflare Workers, install
-[0.4.2 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.4.2)
+[0.5.2 from npm](https://www.npmjs.com/package/@elearnkit/elearning-parser/v/0.5.2)
 in your project directory.
 
 ```sh
-npm install @elearnkit/elearning-parser@0.4.2
+npm install @elearnkit/elearning-parser@0.5.2
 ```
 
-The [Deno example](#deno) imports [0.4.2 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.4.2)
+The [Deno example](#deno) imports [0.5.2 from JSR](https://jsr.io/@elearnkit/elearning-parser@0.5.2)
 directly. It needs no npm install.
 
 Save [the sample ZIP](../reading-maps.zip) as `course.zip` alongside your example
@@ -82,7 +82,7 @@ If Deno reports a minimum dependency age, wait until the release meets that poli
 Deno reads the archive and the portable ZIP entry point accepts its bytes.
 
 ```ts
-import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.4.2/zip';
+import { parseZip } from 'jsr:@elearnkit/elearning-parser@0.5.2/zip';
 
 const result = await parseZip(await Deno.readFile('./course.zip'));
 console.log(JSON.stringify(result));
@@ -141,12 +141,14 @@ If metadata is available, check `errors` before accepting the package. The
 
 Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
-[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.4.2/src/types.ts).
+[full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.2/src/types.ts).
 
-## Preview custom storage
+<div id="preview-custom-storage"></div>
 
-The [development version](https://github.com/elearnkit/elearning-parser-typescript/blob/f01a54164072adbb2c4602e449c58330e2b4779e/README.md#remote-storage)
-adds a storage API beyond version 0.4.2 used in this guide. `parseRemoteJson` accepts a `FileAccess` provider with asynchronous reads. The existing `PackageStorage` adapter still works.
+## Custom storage
+
+The [storage API](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.2/README.md#remote-storage) lets you read a package from your own storage.
+`parseRemoteJson` accepts a `FileAccess` provider with asynchronous reads. The existing `PackageStorage` adapter still works.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
 and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft).

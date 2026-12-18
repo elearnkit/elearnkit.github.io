@@ -103,7 +103,7 @@ const guides = [
   ['java', 'Java', 'Java 1.2.4', 'Parse course ZIPs or directories on the server with Java 17 or later.'],
   ['python', 'Python', 'Python 0.2.0', 'Inspect archives from a script or export course metadata as JSON with Python 3.11 or later.'],
   ['rust', 'Rust', 'Rust 0.2.1', 'Inspect ZIPs with the CLI, embed a native library or parse in the browser with WebAssembly.'],
-  ['typescript', 'TypeScript', 'TypeScript 0.5.1', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
+  ['typescript', 'TypeScript', 'TypeScript 0.5.2', 'Read a course in the browser, Node.js, Deno, Bun or Cloudflare Workers.'],
 ];
 
 // Shell grammars recognize built-ins but leave external programs such as cargo plain.

@@ -3,7 +3,7 @@
 On macOS or Linux, use the [eLearnKit Homebrew tap](https://github.com/elearnkit/homebrew-tap)
 with `brew install elearnkit/tap/elearning-parser`. Homebrew uses prebuilt bottles on supported platforms. If you already have Rust stable, you can install with Cargo instead.
 
-You can also download a [native archive](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0).
+You can also download a [native archive](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.1).
 Choose `macos-arm64` for Apple Silicon, `macos-x86_64` for Intel, `linux-arm64` or
 `linux-x86_64` for Linux, and `windows-x86_64` for Windows. Verify the archive
 against `SHA256SUMS` before extracting it.
@@ -16,7 +16,7 @@ Save [the sample ZIP](../reading-maps.zip) as `course.zip`. Skip the first line
 if you installed with Homebrew or downloaded the CLI.
 
 ```sh
-cargo install elearning-parser --version 0.2.0 --locked
+cargo install elearning-parser --version 0.2.1 --locked
 elearning-parser --summary course.zip
 elearning-parser course.zip
 ```
@@ -32,7 +32,7 @@ Create a Cargo binary project and add the crate.
 ```sh
 cargo new inspect-course
 cd inspect-course
-cargo add elearning-parser@=0.2.0
+cargo add elearning-parser@=0.2.1
 ```
 
 Save the sample as `course.zip` in the project directory, replace `src/main.rs`
@@ -54,7 +54,7 @@ Use the returned JSON strings directly to preserve decimal precision.
 
 ## Select a ZIP in the browser
 
-Get the web archive from [the Rust release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0).
+Get the web archive from [the Rust release](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.1).
 Extract the `pkg` directory next to this HTML page and serve both over HTTP.
 After initialization the browser reads the file locally, before any upload.
 
@@ -87,7 +87,7 @@ Pass `true` for the summary. Move parsing to a Web Worker for large inputs.
 
 ## Call the C ABI
 
-Each [native archive](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.0)
+Each [native archive](https://github.com/elearnkit/elearning-parser-rust/releases/tag/v0.2.1)
 includes a header, static library and shared library. Keep the ZIP buffer readable
 during the call. Protocol 4 returns full JSON and protocol 3 returns the summary.
 
@@ -104,14 +104,14 @@ void inspect(const uint8_t *bytes, size_t length) {
 }
 ```
 
-See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/tests/consumer.c)
-and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#limits-and-checks).
+See the [complete C example](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.1/tests/consumer.c)
+and [input limits](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.1/README.md#limits-and-checks).
 
 <div id="preview-custom-storage"></div>
 
 ## Use custom storage
 
-The [storage API](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.0/README.md#caller-provided-storage)
+The [storage API](https://github.com/elearnkit/elearning-parser-rust/blob/v0.2.1/README.md#caller-provided-storage)
 supports caller-provided packages. `parse_access` borrows a provider that implements the `FileAccess` trait.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors

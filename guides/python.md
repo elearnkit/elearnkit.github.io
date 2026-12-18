@@ -1,13 +1,13 @@
 ## Install the wheel
 
 Use Python 3.11 or later. Install the tested wheel from the
-[0.1.2 release](https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.1.2).
+[0.2.0 release](https://github.com/elearnkit/elearning-parser-python/releases/tag/v0.2.0).
 The parser uses the standard library at runtime.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.1.2/elearnkit_parser-0.1.2-py3-none-any.whl#sha256=13a8674856fafeaf2ff825c44356acf268547bf5000c04379d4cbd6b50a550d4
+python -m pip install https://github.com/elearnkit/elearning-parser-python/releases/download/v0.2.0/elearnkit_parser-0.2.0-py3-none-any.whl#sha256=b38f949a1c2c214519b39e629d6949ec3aeb8f0162f0ddb03a1683803cde885d
 ```
 
 ## Inspect a package
@@ -66,10 +66,10 @@ can still report errors, so check `errors` before importing a course.
 Read the [Python source](https://github.com/elearnkit/elearning-parser-python)
 or compare its output with the [shared specification](../../spec/).
 
-## Preview custom storage
+## Custom storage
 
-The [development version](https://github.com/elearnkit/elearning-parser-python/blob/f4979704727d409c10f11664308953208d36bdcb/README.md#caller-provided-storage)
-adds a storage API beyond version 0.1.2 used in this guide. `parse_access_json` accepts a `FileAccess` provider that opens binary streams.
+The [storage API](https://github.com/elearnkit/elearning-parser-python/blob/v0.2.0/README.md#caller-provided-storage) lets you read a package from your own storage.
+`parse_access_json` accepts a `FileAccess` provider that opens binary streams.
 Use `CachedFileAccess` for repeated reads of the same package and clear the cache
 when the package changes. `ParserRegistry` lets you register your own detectors
 and parsers. See the [file access contract](https://elearnkit.dev/spec/0.6.0-draft.8/#file-access-profile-draft).

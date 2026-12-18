@@ -1,21 +1,21 @@
 ## Install with Maven
 
 Use Java 17 or later. Add this dependency inside `<dependencies>` in your Maven project's
-`pom.xml`. [Version 1.2.3 on Maven Central](https://central.sonatype.com/artifact/dev.jcputney/elearning-module-parser/1.2.3)
+`pom.xml`. [Version 1.2.4 on Maven Central](https://central.sonatype.com/artifact/dev.jcputney/elearning-module-parser/1.2.4)
 uses the original group and artifact IDs.
 
 ```xml
 <dependency>
   <groupId>dev.jcputney</groupId>
   <artifactId>elearning-module-parser</artifactId>
-  <version>1.2.3</version>
+  <version>1.2.4</version>
 </dependency>
 ```
 
 For Gradle with the Kotlin DSL, use the same coordinates in `dependencies`.
 
 ```kotlin
-implementation("dev.jcputney:elearning-module-parser:1.2.3")
+implementation("dev.jcputney:elearning-module-parser:1.2.4")
 ```
 
 ## Inspect a ZIP or folder
@@ -90,7 +90,7 @@ content you actually import.
 
 ## Source and version
 
-[Java API reference](https://javadoc.io/doc/dev.jcputney/elearning-module-parser/1.2.3/)
+[Java API reference](https://javadoc.io/doc/dev.jcputney/elearning-module-parser/1.2.4/)
 and [library repository](https://github.com/elearnkit/elearning-parser-java).
 The [conformance report](../../conformance/) identifies the source commit used
 for each run. Those results may include changes made after the Maven release.

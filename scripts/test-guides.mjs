@@ -55,7 +55,7 @@ function java() {
     check(run(cwd, wrapper, '-q', 'compile', 'org.codehaus.mojo:exec-maven-plugin:3.5.0:java',
       '-Dexec.mainClass=InspectCourse', '-Dexec.args=' + path));
   }
-  console.log('Java 1.2.3 ZIP and directory examples passed');
+  console.log('Java 1.2.4 ZIP and directory examples passed');
 }
 
 function python() {

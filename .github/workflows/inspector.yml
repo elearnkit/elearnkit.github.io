@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/elearning-parser-typescript
-          ref: ec93e6e4f67c8c1c37753a1ea31b3e3f810ece45 # v0.5.0 workerd harness
+          ref: ffbaf4dcff7fb113dba6af225e98781b5026e61e # v0.5.1 workerd harness
           path: ts-parser
           persist-credentials: false
       - run: npm run test:guides

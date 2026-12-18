@@ -143,6 +143,8 @@ Narrow by `moduleType` to read typed `details`. For example, SCORM 1.2 provides
 `masteryScores` and SCORM 2004 provides `sequencingLevel`. See the
 [full type definitions](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.0/src/types.ts).
 
+<div id="preview-custom-storage"></div>
+
 ## Custom storage
 
 The [storage API](https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.0/README.md#remote-storage) lets you read a package from your own storage.

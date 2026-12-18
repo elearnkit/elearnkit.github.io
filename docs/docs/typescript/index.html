@@ -195,7 +195,7 @@ If metadata is available, check <code>errors</code> before accepting the package
 <p>Narrow by <code>moduleType</code> to read typed <code>details</code>. For example, SCORM 1.2 provides
 <code>masteryScores</code> and SCORM 2004 provides <code>sequencingLevel</code>. See the
 <a href="https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.0/src/types.ts">full type definitions</a>.</p>
-<h2 id="custom-storage">Custom storage</h2>
+<div id="preview-custom-storage"></div><h2 id="custom-storage">Custom storage</h2>
 <p>The <a href="https://github.com/elearnkit/elearning-parser-typescript/blob/v0.5.0/README.md#remote-storage">storage API</a> lets you read a package from your own storage.
 <code>parseRemoteJson</code> accepts a <code>FileAccess</code> provider with asynchronous reads. The existing <code>PackageStorage</code> adapter still works.
 Use <code>CachedFileAccess</code> for repeated reads of the same package and clear the cache

@@ -66,6 +66,8 @@ can still report errors, so check `errors` before importing a course.
 Read the [Python source](https://github.com/elearnkit/elearning-parser-python)
 or compare its output with the [shared specification](../../spec/).
 
+<div id="preview-custom-storage"></div>
+
 ## Custom storage
 
 The [storage API](https://github.com/elearnkit/elearning-parser-python/blob/v0.2.0/README.md#caller-provided-storage) lets you read a package from your own storage.
